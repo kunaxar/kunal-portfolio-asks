@@ -81,14 +81,14 @@
     border-top:1px solid var(--line); border-bottom:1px solid var(--line);
     margin:0 0 28px;
   }
-  .stat{padding:20px 16px 22px 0; border-right:1px solid var(--line)}
+  .stat{padding:20px 16px 22px 0; border-right:1px solid var(--line); display:flex; flex-direction:column}
   .stat:last-child{border-right:0}
   .stat .num{
     font-family:var(--serif); font-size:clamp(22px,5.6vw,30px); font-weight:600;
     line-height:1.1; letter-spacing:-.01em; display:block; margin-bottom:6px;
   }
   .stat .lbl{font-size:13.5px; color:var(--muted); line-height:1.35; display:block}
-  .stat .src{font-family:var(--mono); font-size:11px; color:var(--muted); display:block; margin-top:8px; letter-spacing:.06em; text-transform:uppercase}
+  .stat .src{font-family:var(--mono); font-size:11px; color:var(--muted); display:block; margin-top:auto; padding-top:10px; letter-spacing:.06em; text-transform:uppercase}
 
   .cta{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; font-size:15.5px}
   .cta .primary{
@@ -147,14 +147,34 @@
   .panel p:last-child{margin-bottom:0}
 
   .flow{margin:6px 0 22px}
-  .flow svg{width:100%; height:auto; display:block; overflow:visible}
-  .flow .cap{font-family:var(--mono); font-size:11.5px; color:var(--muted); letter-spacing:.04em; margin-top:10px; line-height:1.5}
+  .flow .row-label{font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:0 0 8px}
+  .flow .row-label + .chips{margin-bottom:16px}
+  .chips{display:flex; flex-wrap:wrap; align-items:center; gap:7px}
+  .chip{
+    border:1px solid var(--line); background:#fff; border-radius:8px;
+    padding:8px 11px; font-size:14px; line-height:1.2; white-space:nowrap; color:#2A2A30;
+  }
+  .chip.solid{background:var(--accent); border-color:var(--accent); color:#F5F2EA}
+  .chip.outline{border-color:var(--accent); color:var(--accent); background:transparent}
+  .arw{color:var(--rust); font-size:13px; line-height:1}
+  .chips.after .arw{color:var(--accent)}
+  .bars{margin:2px 0 4px}
+  .bar-row{display:grid; grid-template-columns:52px 1fr auto; gap:10px; align-items:center; margin-bottom:11px}
+  .bar-row .k{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+  .bar{height:14px; border-radius:4px; display:block}
+  .bar-before{background:var(--rust); opacity:.9}
+  .bar-after{background:var(--accent)}
+  .bar-grey{background:#CFC8B8}
+  .bar-row .v{font-family:var(--mono); font-size:13px; white-space:nowrap}
+  .bar-row .v.r{color:var(--rust)} .bar-row .v.b{color:var(--accent)} .bar-row .v.m{color:var(--muted)}
+  .flow .note{font-size:13.5px; color:var(--muted); margin-top:6px}
+  .flow .cap{font-family:var(--mono); font-size:11.5px; color:var(--muted); letter-spacing:.04em; margin-top:12px; line-height:1.5}
 
   .big{
-    display:flex; flex-wrap:wrap; gap:10px 26px; align-items:baseline;
-    margin:0 0 20px; padding:16px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    display:flex; flex-wrap:wrap; gap:14px 26px; align-items:baseline;
+    margin:0 0 20px; padding:18px 0 16px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
   }
-  .big .n{font-family:var(--serif); font-size:clamp(26px,6vw,34px); font-weight:600; letter-spacing:-.01em; line-height:1}
+  .big .n{font-family:var(--serif); font-size:clamp(26px,6vw,32px); font-weight:600; letter-spacing:-.01em; line-height:1.25}
   .big .n small{font-family:var(--sans); font-size:14px; font-weight:400; color:var(--muted); letter-spacing:0; display:block; margin-top:6px; line-height:1.35}
 
   .slip{display:grid; gap:14px; margin:0}
@@ -287,49 +307,19 @@
           <p>I kept my scope to the publisher side. The rest of the product was other people's work, and I do not claim it.</p>
 
           <div class="flow">
-            <svg viewBox="0 0 640 190" role="img" aria-label="Before: a five step paper process. After: one issuing flow.">
-              <g font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#6E6C64">
-                <text x="0" y="14">BEFORE</text>
-                <text x="0" y="112">AFTER</text>
-              </g>
-              <g class="paper-row">
-                <g fill="#FBF9F3" stroke="#DCD6C7">
-                  <rect x="0" y="26" width="104" height="44" rx="8"/>
-                  <rect x="128" y="26" width="104" height="44" rx="8"/>
-                  <rect x="256" y="26" width="104" height="44" rx="8"/>
-                  <rect x="384" y="26" width="104" height="44" rx="8"/>
-                  <rect x="512" y="26" width="104" height="44" rx="8"/>
-                </g>
-                <g font-family="Inter, sans-serif" font-size="12" fill="#15151A" text-anchor="middle">
-                  <text x="52" y="53">Form</text>
-                  <text x="180" y="53">Sign</text>
-                  <text x="308" y="53">Make PDF</text>
-                  <text x="436" y="53">Email</text>
-                  <text x="564" y="53">Re-send</text>
-                </g>
-                <g stroke="#A6412A" stroke-width="1.2" fill="none">
-                  <path d="M106 48 h18" marker-end="url(#ar)"/>
-                  <path d="M234 48 h18" marker-end="url(#ar)"/>
-                  <path d="M362 48 h18" marker-end="url(#ar)"/>
-                  <path d="M490 48 h18" marker-end="url(#ar)"/>
-                </g>
-              </g>
-              <g class="after-row">
-                <rect x="0" y="124" width="240" height="46" rx="8" fill="#1D4ED8"/>
-                <text x="120" y="152" font-family="Inter, sans-serif" font-size="13" fill="#F5F2EA" text-anchor="middle">Issue a credential</text>
-                <path d="M252 147 h34" stroke="#1D4ED8" stroke-width="1.2" marker-end="url(#ar2)"/>
-                <rect x="296" y="124" width="196" height="46" rx="8" fill="#FBF9F3" stroke="#1D4ED8"/>
-                <text x="394" y="152" font-family="Inter, sans-serif" font-size="13" fill="#1D4ED8" text-anchor="middle">Publisher pays</text>
-              </g>
-              <defs>
-                <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M0 0 L10 5 L0 10 z" fill="#A6412A"/>
-                </marker>
-                <marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M0 0 L10 5 L0 10 z" fill="#1D4ED8"/>
-                </marker>
-              </defs>
-            </svg>
+            <p class="row-label">Before</p>
+            <div class="chips">
+              <span class="chip">Form</span><span class="arw">→</span>
+              <span class="chip">Sign</span><span class="arw">→</span>
+              <span class="chip">Make a PDF</span><span class="arw">→</span>
+              <span class="chip">Email it</span><span class="arw">→</span>
+              <span class="chip">Re-send it</span>
+            </div>
+            <p class="row-label">After</p>
+            <div class="chips after">
+              <span class="chip solid">Issue a credential</span><span class="arw">→</span>
+              <span class="chip outline">Publisher pays</span>
+            </div>
             <p class="cap">Redrawn from my own notes. Not a screenshot. No customer names or customer data anywhere on this page.</p>
           </div>
 
@@ -369,21 +359,11 @@
           <p>Then we measured it. Setup went from over five minutes to under two, and the numbers around it moved.</p>
 
           <div class="flow">
-            <svg viewBox="0 0 640 150" role="img" aria-label="Bar comparison: before 5 minutes plus, after under 2 minutes.">
-              <g font-family="Inter, sans-serif" font-size="12" fill="#6E6C64">
-                <text x="0" y="16">Time to finish setup</text>
-              </g>
-              <g>
-                <rect x="0" y="34" width="470" height="26" rx="6" fill="#A6412A" opacity=".85"/>
-                <text x="482" y="52" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#A6412A">5 min +</text>
-                <rect x="0" y="74" width="176" height="26" rx="6" fill="#1D4ED8"/>
-                <text x="188" y="92" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#1D4ED8">under 2 min</text>
-              </g>
-              <g font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#6E6C64">
-                <text x="0" y="124">BEFORE</text>
-                <text x="0" y="140">AFTER</text>
-              </g>
-            </svg>
+            <div class="bars">
+              <div class="bar-row"><span class="k">Before</span><span class="bar bar-before" style="width:100%"></span><span class="v r">5 min +</span></div>
+              <div class="bar-row"><span class="k">After</span><span class="bar bar-after" style="width:37%"></span><span class="v b">under 2 min</span></div>
+            </div>
+            <p class="note">Time from opening the product to finishing setup.</p>
           </div>
 
           <div class="big">
@@ -425,18 +405,11 @@
           <p>The base went from 8,000 to 24,000 over that period.</p>
 
           <div class="flow">
-            <svg viewBox="0 0 640 160" role="img" aria-label="Bar comparison: 8,000 users before, 24,000 after, with 900 from referrals in the first month.">
-              <g>
-                <rect x="0" y="26" width="150" height="30" rx="6" fill="#DCD6C7"/>
-                <text x="162" y="46" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#6E6C64">8,000</text>
-                <rect x="0" y="72" width="450" height="30" rx="6" fill="#1D4ED8"/>
-                <text x="462" y="92" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#1D4ED8">24,000</text>
-              </g>
-              <g>
-                <rect x="0" y="118" width="86" height="20" rx="4" fill="#1D4ED8" opacity=".35"/>
-                <text x="98" y="133" font-family="Inter, sans-serif" font-size="12" fill="#6E6C64">900 of them from referrals, in month one</text>
-              </g>
-            </svg>
+            <div class="bars">
+              <div class="bar-row"><span class="k">Start</span><span class="bar bar-grey" style="width:33%"></span><span class="v m">8,000</span></div>
+              <div class="bar-row"><span class="k">Later</span><span class="bar bar-after" style="width:100%"></span><span class="v b">24,000</span></div>
+            </div>
+            <p class="note">900 of the 24,000 came in through referrals, in the programme's first month.</p>
           </div>
 
           <div class="big">
@@ -518,10 +491,10 @@
           panel.hidden = false;
           btn.querySelector('span').textContent = 'Close';
           if (!reduce) {
-            panel.querySelectorAll('.paper-row, .after-row').forEach(function (g, i) {
+            panel.querySelectorAll('.chips, .bar-row').forEach(function (g, i) {
               g.style.opacity = '0';
               g.style.transform = 'translateY(6px)';
-              g.style.transition = 'opacity .45s ease ' + (i * 0.12) + 's, transform .45s ease ' + (i * 0.12) + 's';
+              g.style.transition = 'opacity .4s ease ' + (i * 0.08) + 's, transform .4s ease ' + (i * 0.08) + 's';
               requestAnimationFrame(function () {
                 g.style.opacity = '1';
                 g.style.transform = 'translateY(0)';
