@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kunal Vardani — the messy version, shipped</title>
+<meta name="description" content="Kunal Vardani, product. Three times I was handed a messy process and shipped the first working version: a paper credential process, a five minute onboarding, a user base that had stopped growing." />
+<meta property="og:title" content="Kunal Vardani — the messy version, shipped" />
+<meta property="og:description" content="A paper credential process. A five minute onboarding. A user base that stopped growing. Three asks, three shipped versions." />
+<meta property="og:type" content="profile" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315151A'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' fill='%23F5F2EA' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#F5F2EA;
+    --card:#FBF9F3;
+    --ink:#15151A;
+    --muted:#6E6C64;
+    --line:#DCD6C7;
+    --accent:#1D4ED8;
+    --rust:#A6412A;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --max: 780px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:18px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 22px}
+  a{color:inherit}
+  a.link{
+    color:var(--ink);
+    text-decoration:none;
+    border-bottom:1px solid rgba(21,21,26,.28);
+    padding-bottom:1px;
+  }
+  a.link:hover{border-bottom-color:var(--accent); color:var(--accent)}
+
+  /* top bar */
+  .bar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(245,242,234,.9);
+    backdrop-filter:saturate(140%) blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar .wrap{display:flex; align-items:center; justify-content:space-between; height:56px; gap:12px}
+  .bar .who{font-family:var(--serif); font-size:17px; letter-spacing:-.01em}
+  .bar nav{display:flex; gap:16px; font-size:14px}
+  .bar nav a{text-decoration:none; color:var(--muted)}
+  .bar nav a:hover{color:var(--ink)}
+
+  /* hero */
+  header.hero{padding:64px 0 40px}
+  .eyebrow{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--muted); margin:0 0 22px;
+  }
+  h1{
+    font-family:var(--serif); font-weight:600; font-size:clamp(34px, 7.4vw, 56px);
+    line-height:1.05; letter-spacing:-.02em; margin:0 0 20px;
+  }
+  h1 em{font-style:italic; font-weight:400}
+  .lede{font-size:clamp(17px,4.4vw,20px); color:#2C2C31; margin:0 0 34px; max-width:56ch}
+
+  /* stats */
+  .stats{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:0;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    margin:0 0 28px;
+  }
+  .stat{padding:20px 16px 22px 0; border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat .num{
+    font-family:var(--serif); font-size:clamp(22px,5.6vw,30px); font-weight:600;
+    line-height:1.1; letter-spacing:-.01em; display:block; margin-bottom:6px;
+  }
+  .stat .lbl{font-size:13.5px; color:var(--muted); line-height:1.35; display:block}
+  .stat .src{font-family:var(--mono); font-size:11px; color:var(--muted); display:block; margin-top:8px; letter-spacing:.06em; text-transform:uppercase}
+
+  .cta{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; font-size:15.5px}
+  .cta .primary{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--ink); color:var(--paper); text-decoration:none;
+    padding:12px 18px; border-radius:999px; font-weight:500;
+  }
+  .cta .primary:hover{background:var(--accent)}
+  .cta .ghost{color:var(--muted); text-decoration:none; border-bottom:1px solid rgba(21,21,26,.2); padding-bottom:2px}
+  .cta .ghost:hover{color:var(--ink)}
+
+  /* section headings */
+  .sec{padding:64px 0 8px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:8px}
+  .sec-head .k{font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+  h2{font-family:var(--serif); font-size:clamp(26px,5.6vw,34px); line-height:1.12; letter-spacing:-.015em; margin:0 0 10px; font-weight:600}
+  .sec p.sub{color:var(--muted); margin:0 0 26px; font-size:16.5px; max-width:58ch}
+
+  /* scene card */
+  .scene{
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:22px 20px 20px; margin:0 0 18px;
+  }
+  .scene .meta{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
+    margin-bottom:16px;
+  }
+  .scene .meta .idx{color:var(--ink)}
+  .scene .meta .dot{opacity:.5}
+
+  .ask{
+    border-left:3px solid var(--rust);
+    padding:2px 0 2px 16px;
+    margin:0 0 20px;
+  }
+  .ask .who{font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--rust); display:block; margin-bottom:6px}
+  .ask q{
+    font-family:var(--serif); font-style:italic; font-size:clamp(19px,4.8vw,23px); line-height:1.3;
+    quotes:"\201C" "\201D"; display:block;
+  }
+
+  button.toggle{
+    appearance:none; border:1px solid var(--ink); background:transparent; color:var(--ink);
+    font:500 15px/1 var(--sans); padding:13px 18px; border-radius:999px; cursor:pointer;
+    display:inline-flex; align-items:center; gap:10px; min-height:44px;
+  }
+  button.toggle:hover{background:var(--ink); color:var(--paper)}
+  button.toggle .chev{transition:transform .25s ease}
+  button.toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  button.toggle:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+
+  .panel[hidden]{display:none}
+  .panel{margin-top:22px; border-top:1px solid var(--line); padding-top:22px}
+  .panel p{margin:0 0 14px; font-size:16.5px}
+  .panel p:last-child{margin-bottom:0}
+
+  .flow{margin:6px 0 22px}
+  .flow svg{width:100%; height:auto; display:block; overflow:visible}
+  .flow .cap{font-family:var(--mono); font-size:11.5px; color:var(--muted); letter-spacing:.04em; margin-top:10px; line-height:1.5}
+
+  .big{
+    display:flex; flex-wrap:wrap; gap:10px 26px; align-items:baseline;
+    margin:0 0 20px; padding:16px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .big .n{font-family:var(--serif); font-size:clamp(26px,6vw,34px); font-weight:600; letter-spacing:-.01em; line-height:1}
+  .big .n small{font-family:var(--sans); font-size:14px; font-weight:400; color:var(--muted); letter-spacing:0; display:block; margin-top:6px; line-height:1.35}
+
+  .slip{display:grid; gap:14px; margin:0}
+  .slip .row{display:grid; grid-template-columns:104px 1fr; gap:12px; align-items:start}
+  .slip dt{
+    font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--muted); padding-top:3px;
+  }
+  .slip dd{margin:0; font-size:15.5px; color:#2A2A30}
+
+  .disclose{
+    font-size:13px; color:var(--muted); margin-top:16px; padding-top:12px;
+    border-top:1px dashed var(--line); line-height:1.5;
+  }
+
+  /* beat */
+  .beat{
+    margin:34px 0 0; padding:26px 0;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .beat p{
+    font-family:var(--serif); font-size:clamp(19px,4.6vw,23px); line-height:1.35; margin:0; letter-spacing:-.005em;
+  }
+  .beat span{color:var(--muted); font-family:var(--sans); font-size:15px; display:block; margin-top:10px}
+
+  /* range */
+  .range{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0}
+  .range .item{border:1px solid var(--line); border-radius:14px; padding:18px; background:var(--card)}
+  .range h3{font-size:16px; margin:0 0 6px; font-weight:600}
+  .range p{margin:0; font-size:14.5px; color:var(--muted); line-height:1.5}
+  .range .tag{font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:8px}
+
+  /* close */
+  .close{padding:56px 0 24px}
+  .close h2{margin-bottom:14px}
+  .close p{font-size:17px; color:#2A2A30; margin:0 0 26px; max-width:52ch}
+  .contact{display:flex; flex-wrap:wrap; gap:10px 20px; font-size:15.5px; margin-bottom:34px}
+  footer{border-top:1px solid var(--line); padding:20px 0 44px; font-size:13px; color:var(--muted)}
+  footer .wrap{display:flex; flex-wrap:wrap; gap:8px 18px; justify-content:space-between}
+
+  @media (max-width: 620px){
+    body{font-size:17px}
+    header.hero{padding:40px 0 30px}
+    .stats{grid-template-columns:1fr; border-bottom:0}
+    .stat{border-right:0; border-bottom:1px solid var(--line); padding:16px 0}
+    .stat:last-child{border-bottom:0}
+    .slip .row{grid-template-columns:1fr; gap:4px}
+    .range{grid-template-columns:1fr}
+    .bar nav a.secondary{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; animation:none !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="wrap">
+    <span class="who">Kunal Vardani</span>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#contact" class="secondary">Contact</a>
+      <a href="https://drive.google.com/file/d/1ac5SUlwzZrOEw0gNLW-ZJAZy_uFGGnIq/view" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Product · Jaipur, India</p>
+    <h1>I get handed the messy version, and I ship the first working one.</h1>
+    <p class="lede">Three times so far. A credential process that ran on paper. An onboarding that took over five minutes. A user base that had stopped growing.</p>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="num">0 → 4</span>
+        <span class="lbl">paying B2B publishers on a product side I built from zero</span>
+        <span class="src">Lumber · 2026</span>
+      </div>
+      <div class="stat">
+        <span class="num">5+ → &lt;2</span>
+        <span class="lbl">minutes to finish onboarding, after 15+ customer interviews</span>
+        <span class="src">Emendo AI · 2025</span>
+      </div>
+      <div class="stat">
+        <span class="num">8k → 24k</span>
+        <span class="lbl">users, with 900 of them from a referral programme in its first month</span>
+        <span class="src">Lumber · 2026</span>
+      </div>
+    </div>
+
+    <div class="cta">
+      <a class="primary" href="#work">Read the three asks ↓</a>
+      <a class="ghost" href="https://drive.google.com/file/d/1ac5SUlwzZrOEw0gNLW-ZJAZy_uFGGnIq/view" target="_blank" rel="noopener">Resume (PDF)</a>
+      <a class="ghost" href="https://cal.com/talk-with-kunal/15min" target="_blank" rel="noopener">15 minutes</a>
+      <a class="ghost" href="#contact">Skip to contact</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="sec-head"><span class="k">01 — 03</span></div>
+      <h2>Every one of these started as somebody else's sentence.</h2>
+      <p class="sub">Not a portfolio of things I felt like building. Three asks that landed on my desk, and what came out.</p>
+
+      <!-- SCENE 1 -->
+      <article class="scene">
+        <div class="meta">
+          <span class="idx">01</span><span class="dot">·</span>
+          <span>Lumber · BuilderFAX</span><span class="dot">·</span>
+          <span>Publisher workbench</span><span class="dot">·</span>
+          <span>2026</span>
+        </div>
+        <div class="ask">
+          <span class="who">The ask</span>
+          <q>Publishers still issue credentials on paper. Take the publisher side and make it software.</q>
+        </div>
+
+        <button class="toggle" type="button" aria-expanded="false" aria-controls="p1">
+          <span>What I did</span>
+          <span class="chev" aria-hidden="true">↓</span>
+        </button>
+
+        <div class="panel" id="p1" hidden>
+          <p>I sat with the paper path first: a form, a signature, a certificate made as a PDF, an email to the worker, and a re-send when someone lost it. Five handoffs for one credential.</p>
+          <p>Then I built the publisher side of the workbench from zero, so a publisher issues a credential in one flow instead of four tools.</p>
+          <p>I kept my scope to the publisher side. The rest of the product was other people's work, and I do not claim it.</p>
+
+          <div class="flow">
+            <svg viewBox="0 0 640 190" role="img" aria-label="Before: a five step paper process. After: one issuing flow.">
+              <g font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#6E6C64">
+                <text x="0" y="14">BEFORE</text>
+                <text x="0" y="112">AFTER</text>
+              </g>
+              <g class="paper-row">
+                <g fill="#FBF9F3" stroke="#DCD6C7">
+                  <rect x="0" y="26" width="104" height="44" rx="8"/>
+                  <rect x="128" y="26" width="104" height="44" rx="8"/>
+                  <rect x="256" y="26" width="104" height="44" rx="8"/>
+                  <rect x="384" y="26" width="104" height="44" rx="8"/>
+                  <rect x="512" y="26" width="104" height="44" rx="8"/>
+                </g>
+                <g font-family="Inter, sans-serif" font-size="12" fill="#15151A" text-anchor="middle">
+                  <text x="52" y="53">Form</text>
+                  <text x="180" y="53">Sign</text>
+                  <text x="308" y="53">Make PDF</text>
+                  <text x="436" y="53">Email</text>
+                  <text x="564" y="53">Re-send</text>
+                </g>
+                <g stroke="#A6412A" stroke-width="1.2" fill="none">
+                  <path d="M106 48 h18" marker-end="url(#ar)"/>
+                  <path d="M234 48 h18" marker-end="url(#ar)"/>
+                  <path d="M362 48 h18" marker-end="url(#ar)"/>
+                  <path d="M490 48 h18" marker-end="url(#ar)"/>
+                </g>
+              </g>
+              <g class="after-row">
+                <rect x="0" y="124" width="240" height="46" rx="8" fill="#1D4ED8"/>
+                <text x="120" y="152" font-family="Inter, sans-serif" font-size="13" fill="#F5F2EA" text-anchor="middle">Issue a credential</text>
+                <path d="M252 147 h34" stroke="#1D4ED8" stroke-width="1.2" marker-end="url(#ar2)"/>
+                <rect x="296" y="124" width="196" height="46" rx="8" fill="#FBF9F3" stroke="#1D4ED8"/>
+                <text x="394" y="152" font-family="Inter, sans-serif" font-size="13" fill="#1D4ED8" text-anchor="middle">Publisher pays</text>
+              </g>
+              <defs>
+                <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0 0 L10 5 L0 10 z" fill="#A6412A"/>
+                </marker>
+                <marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M0 0 L10 5 L0 10 z" fill="#1D4ED8"/>
+                </marker>
+              </defs>
+            </svg>
+            <p class="cap">Redrawn process, not a screenshot. No company screens or customer data are shown anywhere on this page.</p>
+          </div>
+
+          <div class="big">
+            <div class="n"><span data-count="4">4</span><small>paying B2B publishers, up from zero</small></div>
+          </div>
+
+          <dl class="slip">
+            <div class="row"><dt>The call</dt><dd>Scope myself to the publisher side, where the credential actually gets created, instead of adding features to the side that already worked.</dd></div>
+            <div class="row"><dt>My part</dt><dd>The publisher side, from zero to shipped. Not the whole product, and not the worker side.</dd></div>
+            <div class="row"><dt>Where it breaks</dt><dd>It is a B2B workflow tool, so there is no habit loop to show. And these numbers are as of my last day there.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- SCENE 2 -->
+      <article class="scene">
+        <div class="meta">
+          <span class="idx">02</span><span class="dot">·</span>
+          <span>Emendo AI</span><span class="dot">·</span>
+          <span>Onboarding</span><span class="dot">·</span>
+          <span>2025</span>
+        </div>
+        <div class="ask">
+          <span class="who">The ask</span>
+          <q>Onboarding takes over five minutes. People leave before they finish. Fix it.</q>
+        </div>
+
+        <button class="toggle" type="button" aria-expanded="false" aria-controls="p2">
+          <span>What I did</span>
+          <span class="chev" aria-hidden="true">↓</span>
+        </button>
+
+        <div class="panel" id="p2" hidden>
+          <p>Fifteen customer interviews before I touched the flow. The people who quit were not confused about the product. They were being asked to sit through an explanation before they could do anything.</p>
+          <p>I rebuilt the onboarding around where people actually stopped, and moved the explaining out of the setup path.</p>
+          <p>Then we measured it. Setup went from over five minutes to under two, and the numbers around it moved.</p>
+
+          <div class="flow">
+            <svg viewBox="0 0 640 150" role="img" aria-label="Bar comparison: before 5 minutes plus, after under 2 minutes.">
+              <g font-family="Inter, sans-serif" font-size="12" fill="#6E6C64">
+                <text x="0" y="16">Time to finish setup</text>
+              </g>
+              <g>
+                <rect x="0" y="34" width="470" height="26" rx="6" fill="#A6412A" opacity=".85"/>
+                <text x="482" y="52" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#A6412A">5 min +</text>
+                <rect x="0" y="74" width="176" height="26" rx="6" fill="#1D4ED8"/>
+                <text x="188" y="92" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#1D4ED8">under 2 min</text>
+              </g>
+              <g font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#6E6C64">
+                <text x="0" y="124">BEFORE</text>
+                <text x="0" y="140">AFTER</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="big">
+            <div class="n">5+ → &lt;2<small>minutes on the onboarding flow</small></div>
+            <div class="n">−70%<small>CAC</small></div>
+            <div class="n">+25%<small>paid users</small></div>
+            <div class="n">−20%<small>churn</small></div>
+          </div>
+
+          <dl class="slip">
+            <div class="row"><dt>The call</dt><dd>Talk to fifteen people before redesigning anything, then rebuild the flow around where they actually stopped.</dd></div>
+            <div class="row"><dt>My part</dt><dd>The interviews and the onboarding flow, inside a team.</dd></div>
+            <div class="row"><dt>Where it breaks</dt><dd>The CAC, paid-user and churn numbers belong to the product and were measured by the team. I can speak to the flow and the interviews; I would not put those three on my own name alone.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- SCENE 3 -->
+      <article class="scene">
+        <div class="meta">
+          <span class="idx">03</span><span class="dot">·</span>
+          <span>Lumber · Consumer app</span><span class="dot">·</span>
+          <span>Growth</span><span class="dot">·</span>
+          <span>2026</span>
+        </div>
+        <div class="ask">
+          <span class="who">The ask</span>
+          <q>We are stuck at 8,000 users and growth is flat. What do we do?</q>
+        </div>
+
+        <button class="toggle" type="button" aria-expanded="false" aria-controls="p3">
+          <span>What I did</span>
+          <span class="chev" aria-hidden="true">↓</span>
+        </button>
+
+        <div class="panel" id="p3" hidden>
+          <p>The lever we picked was a referral programme. Simple enough that a user could explain it to one friend without being taught.</p>
+          <p>I ran it from launch and watched the first month closely. 900 users came in through it.</p>
+          <p>The base went from 8,000 to 24,000 over that period.</p>
+
+          <div class="flow">
+            <svg viewBox="0 0 640 160" role="img" aria-label="Bar comparison: 8,000 users before, 24,000 after, with 900 from referrals in the first month.">
+              <g>
+                <rect x="0" y="26" width="150" height="30" rx="6" fill="#DCD6C7"/>
+                <text x="162" y="46" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#6E6C64">8,000</text>
+                <rect x="0" y="72" width="450" height="30" rx="6" fill="#1D4ED8"/>
+                <text x="462" y="92" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#1D4ED8">24,000</text>
+              </g>
+              <g>
+                <rect x="0" y="118" width="86" height="20" rx="4" fill="#1D4ED8" opacity=".35"/>
+                <text x="98" y="133" font-family="Inter, sans-serif" font-size="12" fill="#6E6C64">900 of them from referrals, in month one</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="big">
+            <div class="n">8k → 24k<small>users</small></div>
+            <div class="n">900<small>referral users in the first month</small></div>
+          </div>
+
+          <dl class="slip">
+            <div class="row"><dt>The call</dt><dd>Try a referral loop before spending on acquisition.</dd></div>
+            <div class="row"><dt>My part</dt><dd>The referral programme, from launch.</dd></div>
+            <div class="row"><dt>Where it breaks</dt><dd>The base grew for more than one reason. I can claim the referral piece and the 900, not the whole curve.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <div class="beat">
+        <p>Before the products: I got a fest running again after five years, and built an alumni directory with about seventy juniors.</p>
+        <span>That is where I learned to ask people for things and then actually deliver them.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="range">
+    <div class="wrap">
+      <div class="sec-head"><span class="k">Also</span></div>
+      <h2>Two problems nobody handed me.</h2>
+      <p class="sub">Built from scratch, because I wanted to know if I could.</p>
+      <div class="range">
+        <div class="item">
+          <span class="tag">Fintech · research</span>
+          <h3>CredPe</h3>
+          <p>A bill-payment nudge prototype, built on 30+ user interviews across four personas.</p>
+        </div>
+        <div class="item">
+          <span class="tag">Product · 0 to 1</span>
+          <h3>MapIt</h3>
+          <p>A location-based reminder app, taken from an idea to a working MVP in three months.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" id="contact">
+    <div class="wrap">
+      <div class="sec-head"><span class="k">Now</span></div>
+      <h2>I start as an APM at Digii in January 2027.</h2>
+      <p>Before that, I am happy to talk about any of the three, including the parts that did not work. Fifteen minutes is usually enough to tell whether there is a fit.</p>
+      <div class="contact">
+        <a class="link" href="https://cal.com/talk-with-kunal/15min" target="_blank" rel="noopener">Book 15 minutes</a>
+        <a class="link" href="mailto:vardanikunal2004@gmail.com">vardanikunal2004@gmail.com</a>
+        <a class="link" href="https://drive.google.com/file/d/1ac5SUlwzZrOEw0gNLW-ZJAZy_uFGGnIq/view" target="_blank" rel="noopener">Resume</a>
+        <a class="link" href="https://www.linkedin.com/in/kunalvardani" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="link" href="https://github.com/kunaxar" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Kunal Vardani · Jaipur, India</span>
+    <span>Built by me, December 2026</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll('button.toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var panel = document.getElementById(btn.getAttribute('aria-controls'));
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        if (open) {
+          panel.hidden = true;
+          btn.querySelector('span').textContent = 'What I did';
+        } else {
+          panel.hidden = false;
+          btn.querySelector('span').textContent = 'Close';
+          if (!reduce) {
+            panel.querySelectorAll('.paper-row, .after-row').forEach(function (g, i) {
+              g.style.opacity = '0';
+              g.style.transform = 'translateY(6px)';
+              g.style.transition = 'opacity .45s ease ' + (i * 0.12) + 's, transform .45s ease ' + (i * 0.12) + 's';
+              requestAnimationFrame(function () {
+                g.style.opacity = '1';
+                g.style.transform = 'translateY(0)';
+              });
+            });
+          }
+        }
+      });
+    });
+
+    // nothing counts, nothing loads twice, no tracking
+  })();
+</script>
+</body>
+</html>
