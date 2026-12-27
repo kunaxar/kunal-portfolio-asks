@@ -192,7 +192,7 @@
   html.js .art svg .fig .sh{fill:var(--ink); opacity:0}
   .scene.in .art svg .fig .sh{animation:inkfade .6s ease forwards; animation-delay:1s}
   /* scroll-linked: the figure walks on as the scene passes, the wash drifts */
-  html.js .art svg .fig{translate:calc((var(--p,0) - .45) * 26px) 0}
+  html.js .art svg .fig{translate:calc((var(--p,0) - .45) * 150px) calc((var(--p,0) - .45) * -10px); rotate:calc((var(--p,0) - .45) * 2.5deg)}
   html.js .art svg .stage{translate:0 calc((var(--p,0) - .5) * -12px)}
   html.js .art svg .wash{animation:drift 11s ease-in-out infinite alternate}
   @keyframes drift{from{translate:0 0}to{translate:6px -4px}}
@@ -202,7 +202,7 @@
     .art svg .f{opacity:1 !important; animation:none !important}
     .art svg .figm{opacity:1 !important; transform:none !important; animation:none !important}
     .art svg .fig .sh{opacity:1 !important; animation:none !important}
-    .art svg .fig, .art svg .stage, .art svg .wash{translate:none !important; animation:none !important}
+    .art svg .fig, .art svg .stage, .art svg .wash{translate:none !important; rotate:none !important; animation:none !important}
   }
 
   .art{margin:18px 0 2px}
@@ -773,11 +773,12 @@
     function paint() {
       var vh = window.innerHeight || 800;
       progScenes.forEach(function (sc) {
-        var r = sc.getBoundingClientRect();
-        var p = (vh * 0.88 - r.top) / (vh * 0.8);
+        var art = sc.querySelector('.art') || sc;
+        var r = art.getBoundingClientRect();
+        var p = (vh * 0.9 - r.top) / (vh * 0.75);
         p = Math.max(0, Math.min(1, p));
         sc.style.setProperty('--p', p.toFixed(3));
-        if (p > 0.02) sc.classList.add('in');
+        if (p > 0.04) sc.classList.add('in');
       });
       ticking = false;
     }
