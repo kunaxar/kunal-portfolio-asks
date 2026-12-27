@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="nojs">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -108,101 +108,6 @@
   h2{font-family:var(--serif); font-size:clamp(26px,5.6vw,34px); line-height:1.12; letter-spacing:-.015em; margin:0 0 10px; font-weight:600}
   .sec p.sub{color:var(--muted); margin:0 0 26px; font-size:16.5px; max-width:58ch}
 
-  /* scene card */
-  .scene{
-    background:var(--card); border:0; border-radius:0; --pad:22px;
-    padding:26px var(--pad) 20px; margin:0 calc(-1 * var(--pad)) 0;
-  }
-  .scene .meta{
-    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
-    font-family:var(--mono); font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
-    margin-bottom:16px;
-  }
-  .scene .meta .idx{color:var(--ink)}
-  .scene .meta .dot{opacity:.5}
-
-  .ask{
-    border-left:3px solid var(--rust);
-    padding:2px 0 2px 16px;
-    margin:0 0 20px;
-  }
-  .ask .who{font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--rust); display:block; margin-bottom:6px}
-  .ask q{
-    font-family:var(--serif); font-style:italic; font-size:clamp(19px,4.8vw,23px); line-height:1.3;
-    quotes:"\201C" "\201D"; display:block;
-  }
-
-  button.toggle{
-    appearance:none; border:1px solid var(--ink); background:transparent; color:var(--ink);
-    font:500 15px/1 var(--sans); padding:13px 18px; border-radius:999px; cursor:pointer;
-    display:inline-flex; align-items:center; gap:10px; min-height:44px;
-  }
-  button.toggle:hover{background:var(--ink); color:var(--paper)}
-  button.toggle .chev{transition:transform .25s ease}
-  button.toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
-  button.toggle:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
-
-  .panel[hidden]{display:none}
-  .panel{margin-top:22px; border-top:1px solid var(--line); padding-top:22px}
-  .panel p{margin:0 0 14px; font-size:16.5px}
-  .panel p:last-child{margin-bottom:0}
-
-  .flow{margin:6px 0 22px}
-  .flow .row-label{font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:0 0 8px}
-  .flow .row-label + .chips{margin-bottom:16px}
-  .chips{display:flex; flex-wrap:wrap; align-items:center; gap:7px}
-  .chip{
-    border:1px solid var(--line); background:#fff; border-radius:8px;
-    padding:8px 11px; font-size:14px; line-height:1.2; white-space:nowrap; color:#2A2A30;
-  }
-  .chip.solid{background:var(--accent); border-color:var(--accent); color:#F5F2EA}
-  .chip.outline{border-color:var(--accent); color:var(--accent); background:transparent}
-  .arw{color:var(--rust); font-size:13px; line-height:1}
-  .chips.after .arw{color:var(--accent)}
-  .bars{margin:2px 0 4px}
-  .bar-row{display:grid; grid-template-columns:52px 1fr auto; gap:10px; align-items:center; margin-bottom:11px}
-  .bar-row .k{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
-  .bar-row .bar{height:14px; border-radius:4px; display:block}
-  .bar-before{background:var(--rust); opacity:.9}
-  .bar-after{background:var(--accent)}
-  .bar-grey{background:#CFC8B8}
-  .bar-row .v{font-family:var(--mono); font-size:13px; white-space:nowrap}
-  .bar-row .v.r{color:var(--rust)} .bar-row .v.b{color:var(--accent)} .bar-row .v.m{color:var(--muted)}
-  .flow .note{font-size:13.5px; color:var(--muted); margin-top:6px}
-  .flow .cap{font-family:var(--mono); font-size:11.5px; color:var(--muted); letter-spacing:.04em; margin-top:12px; line-height:1.5}
-
-  /* four rooms: one palette per scene */
-  .scene{--art-bg:#F6EFE0; --sheet:#FDF8EC; --ink:#221E1A; --wash-a:#C9D9C2; --wash-b:#EBCBA4; --tan:#E8DCC2; --lbl1:#5E5749; --lbl2:#4A4438}
-  .scene.s1{--card:#FDFBF5}
-  .scene.s2{--art-bg:#E9EFF3; --sheet:#FBFDFE; --ink:#1B242E; --wash-a:#BFD3E3; --wash-b:#D8D2E7; --tan:#DCE4EB; --lbl1:#4C5A66; --lbl2:#3C4852; --card:#FBFCFD}
-  .scene.s3{--art-bg:#EBF0E2; --sheet:#FBFDF3; --ink:#1D2A1B; --wash-a:#C4D8B6; --wash-b:#E8D9A6; --tan:#DFE5C9; --lbl1:#4F5A45; --lbl2:#3F4838; --card:#FCFDF8}
-  .scene.s4{--art-bg:#EFEAF0; --sheet:#FDFAFB; --ink:#241E2B; --wash-a:#D7C8DE; --wash-b:#F0C9A8; --tan:#E6DCE8; --lbl1:#544A5C; --lbl2:#453C4C; --card:#FDFBFD}
-
-  /* the drawing draws itself when the scene comes into view */
-  /* scroll-scrubbed: every mark is a function of the scene's progress, so it draws and un-draws */
-  html.js .art svg .d{stroke-dasharray:1; stroke-dashoffset:calc(1 - clamp(0, calc((var(--p,0) - var(--t,0) * .45) / .38), 1))}
-  html.js .art svg .f{opacity:clamp(0, calc((var(--p,0) - var(--t,0) * .40 - .03) / .25), 1)}
-  .art svg .floor{fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round; opacity:.4}
-      html.js .art svg .wash{opacity:clamp(0, calc(var(--p,0) * 2 - .15), 1); animation:drift 11s ease-in-out infinite alternate}
-    html.js .art svg .stage{translate:0 calc((var(--p,0) - .5) * -12px)}
-  @keyframes drift{from{translate:0 0}to{translate:6px -4px}}
-
-  @media (prefers-reduced-motion: reduce){
-    .art svg .d{stroke-dashoffset:0 !important; animation:none !important}
-    .art svg .f{opacity:1 !important; animation:none !important}
-    .art svg .stage, .art svg .wash{translate:none !important; rotate:none !important; animation:none !important; opacity:1 !important}
-  }
-
-  /* the walker: one drawn person, fixed to the viewport, on the page's floor line */
-  .walker{position:fixed; left:0; top:0; width:0; height:0; z-index:6; pointer-events:none;
-    transform:translate3d(-200px,-300px,0); will-change:transform}
-  .walker svg{position:absolute; left:-60px; top:-152px; width:120px; height:160px; overflow:visible;
-    fill:none; stroke:var(--ink); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round}
-  .walker .leg{transform-origin:0 -44px}
-  @media (prefers-reduced-motion: reduce){ .walker{transition:none} }
-  .art{margin:20px calc(-1 * var(--pad)) 2px}
-  .art svg{display:block; width:100%; height:auto; border-radius:10px; background:#F7F1E3}
-  .ink-defs{position:absolute; width:0; height:0; overflow:hidden}
   .big{
     display:flex; flex-wrap:wrap; gap:14px 26px; align-items:baseline;
     margin:0 0 20px; padding:18px 0 16px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
@@ -219,12 +124,101 @@
   }
   .slip dd{margin:0; font-size:15.5px; color:#2A2A30}
 
-  .disclose{
-    font-size:13px; color:var(--muted); margin-top:16px; padding-top:12px;
-    border-top:1px dashed var(--line); line-height:1.5;
+  
+  /* ===== the four scenes: full-bleed illustration on a sticky stage ===== */
+  html{scrollbar-gutter:stable}
+  :root{ --track:100svh; --walker:18vh; --floor:0.6vh; }
+  main{position:relative}
+  .scene{position:relative;height:calc(100svh + var(--track))}
+  .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--paper);isolation:isolate}
+  .stage picture{position:absolute;inset:0 0;display:block}
+  .stage img.art{
+    display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom;
+    transform:translate3d(calc(var(--p,0) * -2.6vw),calc((var(--p,0) - .5) * 1.8vh),0) scale(1.06);
+    transform-origin:center bottom;will-change:transform;
   }
+  .shade{position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:
+      linear-gradient(to top, var(--paper) 0%, rgba(245,242,234,.92) 14%, rgba(245,242,234,.34) 30%, rgba(245,242,234,0) 44%);
+  }
+  .copy{position:absolute;opacity:calc(1 - var(--q,0));z-index:2;left:max(22px,6vw);right:max(22px,6vw);
+    bottom:calc(var(--walker) + 4vh);max-width:660px}
+  .copy::before{content:"";position:absolute;z-index:-1;pointer-events:none;
+    inset:-8vh -10vw -7vh -12vw;filter:blur(7px);
+    background:radial-gradient(120% 110% at 22% 58%, rgba(245,242,234,.94) 0%, rgba(245,242,234,.86) 42%, rgba(245,242,234,.42) 72%, rgba(245,242,234,0) 100%);}
+  .scene .meta{
+    display:flex;flex-wrap:wrap;gap:0 8px;align-items:center;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 11px;
+  }
+  .scene .meta .idx{color:var(--ink)}
+  .scene .meta .dot{opacity:.45}
+  .ask{margin:0 0 13px}
+  .ask .who{
+    display:block;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--rust);margin-bottom:10px;
+  }
+  .ask q{
+    display:block;quotes:none;font-family:var(--serif);font-style:italic;font-weight:400;
+    font-size:clamp(18px,1.95vw,26px);line-height:1.26;letter-spacing:-.005em;max-width:40ch;
+  }
+  .ask q::before,.ask q::after{content:""}
+  .stat-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 11px;margin:0 0 15px}
+  .stat-line .n{
+    font-family:var(--serif);font-weight:600;font-size:clamp(19px,1.9vw,25px);letter-spacing:-.01em;
+    font-variant-numeric:lining-nums;
+  }
+  .stat-line .l{font-size:14px;color:var(--muted);max-width:30ch;line-height:1.35}
+  button.more{
+    font-family:var(--sans);font-size:13.5px;font-weight:500;color:var(--ink);
+    background:transparent;border:1px solid rgba(21,21,26,.34);border-radius:999px;
+    padding:8px 16px;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease;
+  }
+  button.more:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  button.more:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-  /* beat */
+  /* the sheet that opens over a scene */
+  .sheet{position:fixed;inset:0;z-index:60;background:var(--paper);overflow-y:auto;overscroll-behavior:contain;
+    transform:translateY(101%);visibility:hidden;transition:transform .55s cubic-bezier(.22,.68,.24,1),visibility .55s}
+  .sheet.on{transform:none;visibility:visible}
+  .sheet-in{max-width:680px;margin:0 auto;padding:0 22px 96px}
+  .sheet-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;
+    gap:14px;padding:14px 0 12px;background:var(--paper);border-bottom:1px solid var(--line)}
+  .sheet-bar .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  button.x{font-family:var(--sans);font-size:14px;background:transparent;border:1px solid rgba(21,21,26,.3);
+    border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--ink)}
+  button.x:hover{background:var(--ink);color:var(--paper)}
+  .prose{padding:26px 0 4px}
+  .prose p{font-size:17.5px;line-height:1.62;margin:0 0 18px;color:#26262B}
+  .prose p:last-child{margin-bottom:22px}
+  html.locked{overflow:hidden}
+
+  /* the walker: one drawn person, fixed to the page, walking the whole width */
+  .walker{position:fixed;inset:0;z-index:20;pointer-events:none}
+  .fig{position:absolute;left:0;bottom:var(--floor);height:var(--walker);
+    transform:translate3d(var(--wx,6vw),calc(var(--bob,0) * 1px),0);will-change:transform;
+    opacity:var(--wo,1);transition:opacity .4s linear}
+  .fig img{position:absolute;bottom:0;left:0;height:100%;width:auto;display:block;opacity:0}
+
+  body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.055;
+    mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:260px 260px;}
+
+  @media (max-width:720px){
+    :root{ --track:62svh; --walker:20vh; --floor:calc(46svh + 1svh); }
+    .stage picture{inset:0 0 auto 0;height:54svh}
+    .stage img.art{height:100%;object-position:center top;transform:none}
+    .shade{background:linear-gradient(to bottom, rgba(245,242,234,0) 0%, rgba(245,242,234,0) 44%, var(--paper) 56%)}
+    .copy{bottom:0;top:54svh;left:18px;right:18px;max-width:none;
+      display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+    .copy::before{inset:-4vh -6vw}
+    .scene .meta{font-size:10.5px;gap:0 6px}
+    .scene .meta .dot{display:none}
+    .ask q{font-size:clamp(19px,5.4vw,26px)}
+    .stat-line{margin-bottom:16px}
+  }
+/* beat */
   .beat{
     margin:34px 0 0; padding:26px 0;
     border-top:1px solid var(--line); border-bottom:1px solid var(--line);
@@ -262,26 +256,11 @@
   @media (prefers-reduced-motion: reduce){
     *{transition:none !important; animation:none !important}
   }
+
+  html.js .nojs-hide{display:none}
 </style>
-<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-<svg class="ink-defs" aria-hidden="true" focusable="false" width="0" height="0">
-  <defs>
-    <filter id="inkWash" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="12"/></filter>
-    <filter id="inkWobble" x="-8%" y="-8%" width="116%" height="116%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.013" numOctaves="2" seed="9" result="w"/>
-      <feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <filter id="inkGrain">
-      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" seed="5" result="n"/>
-      <feColorMatrix type="saturate" values="0"/>
-      <feComponentTransfer><feFuncA type="linear" slope="0.55"/></feComponentTransfer>
-    </filter>
-  </defs>
-</svg>
-
-
 <div class="bar">
   <div class="wrap">
     <span class="who">Kunal Vardani</span>
@@ -291,6 +270,7 @@
     </nav>
   </div>
 </div>
+
 
 <header class="hero">
   <div class="wrap">
@@ -324,306 +304,93 @@
   </div>
 </header>
 
+
 <main>
   <section class="sec" id="work">
     <div class="wrap">
       <div class="sec-head"><span class="k">01 — 04</span></div>
       <h2>Every one of these started as somebody else's sentence.</h2>
       <p class="sub">Not a portfolio of things I felt like building. Four asks that landed on my desk, and what came out.</p>
+    </div>
+  </section>
 
-      <article class="scene s1" style="--tr:90px">
-        <div class="meta">
-          <span class="idx">01</span><span class="dot">·</span>
-          <span>Lumber · BuilderFAX</span><span class="dot">·</span>
-          <span>Publisher workbench</span><span class="dot">·</span>
-          <span>2026</span>
-        </div>
-        <div class="ask">
-          <span class="who">The ask</span>
-          <q>Publishers still issue credentials on paper. Take the publisher side and make it software.</q>
-        </div>
+  <section class="scene" id="scene1">
+    <div class="stage">
+      <picture>
+        <source media="(max-width:720px)" srcset="assets/m1.webp" />
+        <img class="art" src="assets/s1.webp" alt="A hand-drawn publisher's desk: a crooked stack of paper forms and envelopes, a rubber stamp and ink pad, a bound stack of certificates sealed with wax, a closed laptop and a wall clock, on cream paper." decoding="async" />
+      </picture>
+      <div class="shade"></div>
+      <div class="copy">
+        <div class="meta"><span class="idx">01</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Lumber · BuilderFAX</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Publisher workbench</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>2026</span></div>
+        <div class="ask"><span class="who">The ask</span><q>Publishers still issue credentials on paper. Take the publisher side and make it software.</q></div>
+        <p class="stat-line"><span class="n">0 → 4</span><span class="l">paying B2B publishers</span></p>
+        <button class="more" type="button" data-sheet="sh1">What I did <span aria-hidden="true">&rarr;</span></button>
+      </div>
+    </div>
+  </section>
 
-        <figure class="art"><svg viewBox="0 0 760 640" role="img" aria-label="A hand-drawn scene: before and after, with the same figure walking through it"><rect width="760" height="640" fill="var(--art-bg)"/><rect width="760" height="640" fill="url(#surface-1)"/><g class="stage" transform="translate(10,6)"><g class="wash" filter="url(#inkWash)">
-      <path class="f" style="--i:0" d="M34,230 C40,140 128,96 206,118 C284,140 312,216 294,286 C276,356 168,386 92,358 C42,340 28,294 34,230 Z" fill="var(--wash-a)" opacity=".72"/>
-      <path class="f" style="--i:1" d="M470,240 C466,152 560,100 638,120 C716,140 742,222 724,292 C706,364 602,388 528,362 C478,346 472,300 470,240 Z" fill="var(--wash-b)" opacity=".68"/>
-    </g><g filter="url(#inkWobble)" fill="none" stroke="var(--ink)" strokeLinecap="round" strokeLinejoin="round" stroke-width="3.4">
-      <path class="f" style="--i:2" d="M34,286 C104,276 186,274 242,280 L248,392 C186,402 100,404 30,394 Z" fill="var(--sheet)"/>
-      <path class="f" style="--i:3" d="M48,258 C118,248 200,246 256,252 L262,364 C200,374 114,376 44,366 Z" fill="var(--sheet)"/>
-      <path class="f" style="--i:4" d="M62,118 C130,108 208,106 264,112 L270,246 C208,256 122,258 56,248 Z" fill="var(--sheet)"/>
-      <path class="d" pathLength="1" style="--i:5" d="M92,150 C142,144 200,142 250,146" stroke-width="2.6"/>
-      <path class="d" pathLength="1" style="--i:6" d="M92,172 C134,167 182,165 226,168" stroke-width="2.6"/>
-      <path class="d" pathLength="1" style="--i:7" d="M92,194 C122,190 152,188 178,190" stroke-width="2.6"/>
-      <path class="d" pathLength="1" style="--i:8" d="M92,232 C106,218 116,242 130,228 C144,214 152,238 168,226 C180,217 188,232 198,228" stroke-width="2.8"/>
-      <circle class="d" pathLength="1" style="--i:9" cx="238" cy="222" r="19" stroke-width="2.8"/>
-      <path class="d" pathLength="1" style="--i:10" d="M230,222 C233,229 240,232 246,224" stroke-width="2.6"/>
-      <path class="d f" pathLength="1" style="--i:11" d="M20,214 L74,158 L86,170 L32,226 Z" fill="var(--tan)" stroke-width="3"/>
-      <path class="f" style="--i:12" d="M288,270 L376,264 L382,326 L294,332 Z" fill="var(--sheet)"/>
-      <path d="M288,270 L332,302 L376,264"/>
-      <path class="f" style="--i:13" d="M294,378 L382,372 L388,434 L300,440 Z" fill="var(--sheet)"/>
-      <path d="M294,378 L338,410 L382,372"/>
-      <circle class="d" pathLength="1" style="--i:14" cx="392" cy="368" r="17" stroke-width="2.8"/>
-      <path class="d" pathLength="1" style="--i:15" d="M392,358 L392,369 L400,373" stroke-width="2.6"/>
-      <path class="d" pathLength="1" style="--i:16" d="M414,226 C432,222 448,222 466,224" stroke-width="3.6"/>
-      <path class="d" pathLength="1" style="--i:17" d="M456,212 L470,225 L456,238" stroke-width="3.6"/>
-      <path class="f" style="--i:18" d="M482,104 C572,96 660,96 730,102 L734,410 C660,416 570,416 478,408 Z" fill="var(--sheet)"/>
-      <path d="M482,146 C572,139 660,139 732,144"/>
-      <circle class="d f" pathLength="1" style="--i:19" cx="506" cy="124" r="4" fill="var(--ink)" stroke="none"/>
-      <circle class="d f" pathLength="1" style="--i:20" cx="522" cy="124" r="4" fill="var(--ink)" stroke="none"/>
-      <circle class="d f" pathLength="1" style="--i:20" cx="538" cy="124" r="4" fill="var(--ink)" stroke="none"/>
-      <path class="f" style="--i:20" d="M512,206 C574,198 640,198 700,204 L704,318 C642,324 574,324 508,318 Z" fill="var(--sheet)"/>
-      <path class="d" pathLength="1" style="--i:20" d="M534,236 C578,232 630,232 672,235" stroke-width="2.6"/>
-      <path class="d" pathLength="1" style="--i:20" d="M534,258 C568,255 606,255 636,257" stroke-width="2.6"/>
-      <path class="d" pathLength="1" style="--i:20" d="M534,280 C560,278 584,278 604,280" stroke-width="2.6"/>
-      <circle class="d" pathLength="1" style="--i:20" cx="678" cy="296" r="17" stroke-width="2.8"/>
-      <path class="d" pathLength="1" style="--i:20" d="M670,296 C673,303 681,306 687,298" stroke-width="2.6"/>
-      <path class="f" style="--i:20" d="M512,348 L604,344 L608,380 L516,384 Z" fill="var(--tan)"/>
-    </g>
-    <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl1)" font-size="22"><text x="36" y="92">before</text><text x="482" y="84">after</text></g>
-    <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl2)" font-size="20"><text x="528" y="370">paid</text></g></g><rect width="760" height="640" filter="url(#inkGrain)" opacity=".32" style="mix-blend-mode:multiply"/><path class="floor" d="M28,596 C180,591 420,601 734,593"/></svg></figure>
+  <section class="scene" id="scene2">
+    <div class="stage">
+      <picture>
+        <source media="(max-width:720px)" srcset="assets/m2.webp" />
+        <img class="art" src="assets/s2.webp" alt="A hand-drawn worker's profile: a pinned sheet with ruled fields and a portrait box, a clipboard with a pencil on it, a stack of loose forms, a cup of tea, on cream paper." decoding="async" />
+      </picture>
+      <div class="shade"></div>
+      <div class="copy">
+        <div class="meta"><span class="idx">02</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Lumber · BuilderFAX</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Profile setup</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>2026</span></div>
+        <div class="ask"><span class="who">The ask</span><q>Getting a worker set up takes over five minutes of typing before the app does anything for them. Get that down.</q></div>
+        <p class="stat-line"><span class="n">5+ → &lt;2</span><span class="l">minutes to set up a worker profile</span></p>
+        <button class="more" type="button" data-sheet="sh2">What I did <span aria-hidden="true">&rarr;</span></button>
+      </div>
+    </div>
+  </section>
 
-        <button class="toggle" type="button" aria-expanded="false" aria-controls="p01">
-          <span>What I did</span>
-          <span class="chev" aria-hidden="true">↓</span>
-        </button>
+  <section class="scene" id="scene3">
+    <div class="stage">
+      <picture>
+        <source media="(max-width:720px)" srcset="assets/m3.webp" />
+        <img class="art" src="assets/s3.webp" alt="A hand-drawn growth chart on a paper wall: an inked axis and a line that runs flat for a while and then climbs steeply, with a potted plant and a leaning ladder beside it." decoding="async" />
+      </picture>
+      <div class="shade"></div>
+      <div class="copy">
+        <div class="meta"><span class="idx">03</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Lumber · Consumer app</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Growth</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>2026</span></div>
+        <div class="ask"><span class="who">The ask</span><q>We are stuck at 8,000 users and growth is flat. What do we do?</q></div>
+        <p class="stat-line"><span class="n">8k → 24k</span><span class="l">users</span></p>
+        <button class="more" type="button" data-sheet="sh3">What I did <span aria-hidden="true">&rarr;</span></button>
+      </div>
+    </div>
+  </section>
 
-        <div class="panel" id="p01" hidden>
-          <p>I sat with the paper path first: a form, a signature, a certificate made as a PDF, an email to the worker, and a re-send when someone lost it. Five handoffs for one credential.</p>
-          <p>Then I built the publisher side of the workbench from zero, so a publisher issues a credential in one flow instead of four tools.</p>
-          <p>I kept my scope to the publisher side. The rest of the product was other people’s work, and I do not claim it.</p>
+  <section class="scene" id="scene4">
+    <div class="stage">
+      <picture>
+        <source media="(max-width:720px)" srcset="assets/m4.webp" />
+        <img class="art" src="assets/s4.webp" alt="A hand-drawn funnel on paper, cracked at one side, with drops and coins escaping into a bucket below and a magnifying glass lying beside it." decoding="async" />
+      </picture>
+      <div class="shade"></div>
+      <div class="copy">
+        <div class="meta"><span class="idx">04</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Emendo AI</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Acquisition and retention</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>2025</span></div>
+        <div class="ask"><span class="who">The ask</span><q>We pay too much for each user and lose too many of them. Find out where it goes wrong.</q></div>
+        <p class="stat-line"><span class="n">−70%</span><span class="l">cost of acquiring a customer</span></p>
+        <button class="more" type="button" data-sheet="sh4">What I did <span aria-hidden="true">&rarr;</span></button>
+      </div>
+    </div>
+  </section>
 
-          <div class="big">
-            <div class="n">0 → 4<small>paying B2B publishers</small></div>
-          </div>
-
-          <dl class="slip">
-            <div class="row"><dt>The call</dt><dd>Scope myself to the publisher side, where the credential actually gets created, rather than adding features to the side that already worked.</dd></div>
-            <div class="row"><dt>My part</dt><dd>The publisher side, from zero to shipped. Not the whole product, and not the worker side.</dd></div>
-            <div class="row"><dt>Where it breaks</dt><dd>It is a B2B workflow tool, so there is no habit loop to show. And these numbers are as of my last day there.</dd></div>
-          </dl>
-        </div>
-      </article>
-
-      <article class="scene s2">
-        <div class="meta">
-          <span class="idx">02</span><span class="dot">·</span>
-          <span>Lumber · BuilderFAX</span><span class="dot">·</span>
-          <span>Profile setup</span><span class="dot">·</span>
-          <span>2026</span>
-        </div>
-        <div class="ask">
-          <span class="who">The ask</span>
-          <q>Getting a worker set up takes over five minutes of typing before the app does anything for them. Get that down.</q>
-        </div>
-
-        <figure class="art"><svg viewBox="0 0 760 640" role="img" aria-label="A hand-drawn scene: before and after, with the same figure walking through it"><rect width="760" height="640" fill="var(--art-bg)"/><rect width="760" height="640" fill="url(#surface-2)"/><g class="stage" transform="translate(10,6)"><g class="wash" filter="url(#inkWash)">
-      <path class="f" style="--i:0" d="M34,230 C40,140 128,96 206,118 C284,140 312,216 294,286 C276,356 168,386 92,358 C42,340 28,294 34,230 Z" fill="var(--wash-a)" opacity=".72"/>
-      <path class="f" style="--i:1" d="M470,240 C466,152 560,100 638,120 C716,140 742,222 724,292 C706,364 602,388 528,362 C478,346 472,300 470,240 Z" fill="var(--wash-b)" opacity=".68"/>
-    </g><g filter="url(#inkWobble)" fill="none" stroke="var(--ink)" strokeLinecap="round" strokeLinejoin="round" stroke-width="3.4">
-      <path class="f" style="--i:2" d="M40,58 C110,50 200,48 262,54 L268,330 C204,338 112,340 36,332 Z" fill="var(--sheet)"/>
-      <g stroke-width="2.4">
-        <path d="M62,92 C104,88 156,88 196,90"/><path d="M62,124 C96,120 140,120 172,122"/>
-        <path d="M62,156 C110,152 160,152 200,154"/><path d="M62,188 C94,185 132,185 160,187"/>
-        <path d="M62,220 C112,216 166,216 206,218"/><path d="M62,252 C98,249 140,249 172,251"/>
-        <path d="M62,284 C106,281 152,281 188,283"/>
-      </g>
-      <circle class="d f" pathLength="1" style="--i:3" cx="56" cy="92" r="4" fill="var(--ink)" stroke="none"/><circle class="d f" pathLength="1" style="--i:4" cx="56" cy="124" r="4" fill="var(--ink)" stroke="none"/>
-      <circle class="d f" pathLength="1" style="--i:5" cx="56" cy="156" r="4" fill="var(--ink)" stroke="none"/><circle class="d f" pathLength="1" style="--i:6" cx="56" cy="188" r="4" fill="var(--ink)" stroke="none"/>
-      <circle class="d f" pathLength="1" style="--i:7" cx="56" cy="220" r="4" fill="var(--ink)" stroke="none"/><circle class="d f" pathLength="1" style="--i:8" cx="56" cy="252" r="4" fill="var(--ink)" stroke="none"/>
-      <circle class="d f" pathLength="1" style="--i:9" cx="56" cy="284" r="4" fill="var(--ink)" stroke="none"/>
-      <path class="d f" pathLength="1" style="--i:10" d="M196,196 L214,150 L226,162 L208,208 Z" fill="var(--tan)" stroke-width="3"/>
-      <circle class="d" pathLength="1" style="--i:11" cx="286" cy="96" r="26" stroke-width="3"/>
-      <path class="d" pathLength="1" style="--i:12" d="M286,78 L286,98 L300,106" stroke-width="2.8"/>
-      <path class="d" pathLength="1" style="--i:13" d="M330,206 C348,202 362,202 380,204" stroke-width="3.6"/>
-      <path class="d" pathLength="1" style="--i:14" d="M370,192 L384,205 L370,218" stroke-width="3.6"/>
-      <path class="f" style="--i:15" d="M404,96 C440,88 486,88 520,94 L524,286 C486,292 440,292 400,286 Z" fill="var(--sheet)"/>
-      <g stroke-width="2.4">
-        <path d="M422,126 C452,123 484,123 504,125"/><path d="M422,154 C446,152 470,152 490,154"/>
-        <path d="M422,182 C450,180 476,180 498,182"/><path d="M422,210 C444,208 466,208 484,210"/>
-        <path d="M422,238 C452,236 480,236 502,238"/>
-      </g>
-      <rect class="d f" pathLength="1" style="--i:16" x="422" y="102" width="34" height="14" rx="3" fill="var(--tan)" stroke-width="2.4"/>
-      <path class="d" pathLength="1" style="--i:17" d="M548,206 C566,202 580,202 598,204" stroke-width="3.6"/>
-      <path class="d" pathLength="1" style="--i:18" d="M588,192 L602,205 L588,218" stroke-width="3.6"/>
-      <path class="f" style="--i:19" d="M622,90 C672,84 716,84 744,88 L746,318 C716,322 672,322 618,316 Z" fill="var(--sheet)"/>
-      <g stroke-width="2.4">
-        <path d="M640,124 C668,121 700,121 720,123"/><path d="M640,154 C664,152 690,152 710,154"/>
-        <path d="M640,184 C668,182 696,182 716,184"/><path d="M640,214 C664,212 690,212 708,214"/>
-      </g>
-      <g stroke-width="2.8">
-        <path d="M660,244 C666,252 674,254 682,244"/><path d="M660,274 C666,282 674,284 682,274"/>
-      </g>
-      <circle class="d" pathLength="1" style="--i:20" cx="700" cy="248" r="13" stroke-width="2.6"/>
-      <path class="d" pathLength="1" style="--i:20" d="M694,248 C697,254 703,256 707,249" stroke-width="2.4"/>
-      <circle class="d" pathLength="1" style="--i:20" cx="700" cy="278" r="13" stroke-width="2.6"/>
-      <path class="d" pathLength="1" style="--i:20" d="M694,278 C697,284 703,286 707,279" stroke-width="2.4"/>
-      <circle class="d" pathLength="1" style="--i:20" cx="726" cy="352" r="22" stroke-width="3"/>
-      <path class="d" pathLength="1" style="--i:20" d="M726,338 L726,354 L738,360" stroke-width="2.8"/>
-    </g>
-    <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl1)" font-size="22"><text x="42" y="42">before</text><text x="622" y="72">after</text></g>
-    <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl2)" font-size="20"><text x="126" y="44">5 min +</text><text x="694" y="372" text-anchor="end">under 2 min</text></g></g><rect width="760" height="640" filter="url(#inkGrain)" opacity=".32" style="mix-blend-mode:multiply"/><path class="floor" d="M28,596 C180,591 420,601 734,593"/></svg></figure>
-
-        <button class="toggle" type="button" aria-expanded="false" aria-controls="p02">
-          <span>What I did</span>
-          <span class="chev" aria-hidden="true">↓</span>
-        </button>
-
-        <div class="panel" id="p02" hidden>
-          <p>A worker profile has six things to fill: credentials, work experience, education, skills, an about section, and the basic details. Done by hand, that is a typing job before the worker has seen anything useful.</p>
-          <p>So the setup path starts with an import. The worker hands over a resume, the profile fills itself, and they are in.</p>
-          <p>Setup went from over five minutes to under two.</p>
-
-          <div class="big">
-            <div class="n">5+ → &lt;2<small>minutes to set up a worker profile</small></div>
-          </div>
-
-          <dl class="slip">
-            <div class="row"><dt>The call</dt><dd>Put the import at the front of setup, so the profile fills itself before the worker types anything.</dd></div>
-            <div class="row"><dt>My part</dt><dd>The import flow and the setup path it lands in. The model behind it is not mine to explain.</dd></div>
-            <div class="row"><dt>Where it breaks</dt><dd>The number measures time, not accuracy. A fast import that fills the wrong field is not a win.</dd></div>
-          </dl>
-        </div>
-      </article>
-
-      <article class="scene s3">
-        <div class="meta">
-          <span class="idx">03</span><span class="dot">·</span>
-          <span>Lumber · Consumer app</span><span class="dot">·</span>
-          <span>Growth</span><span class="dot">·</span>
-          <span>2026</span>
-        </div>
-        <div class="ask">
-          <span class="who">The ask</span>
-          <q>We are stuck at 8,000 users and growth is flat. What do we do?</q>
-        </div>
-
-        <figure class="art"><svg viewBox="0 0 760 640" role="img" aria-label="A hand-drawn scene: before and after, with the same figure walking through it"><rect width="760" height="640" fill="var(--art-bg)"/><rect width="760" height="640" fill="url(#surface-3)"/><g class="stage" transform="translate(10,6)"><g class="wash" filter="url(#inkWash)">
-      <path class="f" style="--i:0" d="M34,230 C40,140 128,96 206,118 C284,140 312,216 294,286 C276,356 168,386 92,358 C42,340 28,294 34,230 Z" fill="var(--wash-a)" opacity=".72"/>
-      <path class="f" style="--i:1" d="M470,240 C466,152 560,100 638,120 C716,140 742,222 724,292 C706,364 602,388 528,362 C478,346 472,300 470,240 Z" fill="var(--wash-b)" opacity=".68"/>
-    </g><g filter="url(#inkWobble)" fill="none" stroke="var(--ink)" strokeLinecap="round" strokeLinejoin="round" stroke-width="3.4">
-      <path d="M70,344 L720,344"/>
-      <path d="M70,344 L70,60"/>
-      <path class="d" pathLength="1" style="--i:2" d="M92,296 C140,292 200,290 268,290 C300,289 320,278 356,262 C420,232 520,150 690,96" stroke-width="4"/>
-      <g stroke-width="2.6" fill="var(--art-bg)">
-        <circle cx="110" cy="294" r="6"/><circle cx="146" cy="292" r="6"/><circle cx="182" cy="291" r="6"/>
-        <circle cx="218" cy="290" r="6"/><circle cx="252" cy="290" r="6"/>
-      </g>
-      <g stroke-width="2.6" fill="var(--wash-a)">
-        <circle cx="392" cy="240" r="7"/><circle cx="424" cy="216" r="7"/><circle cx="458" cy="192" r="7"/>
-        <circle cx="494" cy="168" r="7"/><circle cx="532" cy="146" r="7"/><circle cx="572" cy="126" r="7"/>
-      </g>
-      <path class="d" pathLength="1" style="--i:3" d="M352,262 C372,250 376,244 384,238" stroke-width="2.4" stroke-dasharray="6 7"/>
-      <path class="d" pathLength="1" style="--i:4" d="M352,262 C372,268 378,268 386,266" stroke-width="2.4" stroke-dasharray="6 7"/>
-      <path class="d" pathLength="1" style="--i:5" d="M470,268 C500,258 520,240 536,222" stroke-width="2.2" stroke-dasharray="5 7"/>
-      <path class="d" pathLength="1" style="--i:6" d="M470,268 C498,278 514,282 534,280" stroke-width="2.2" stroke-dasharray="5 7"/>
-      <circle class="d" pathLength="1" style="--i:7" cx="470" cy="268" r="8" stroke-width="2.6"/>
-      <path class="d" pathLength="1" style="--i:8" d="M690,96 L700,88" stroke-width="3"/>
-      <circle class="d f" pathLength="1" style="--i:9" cx="690" cy="96" r="7" fill="var(--ink)" stroke="none"/>
-    </g>
-    <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl2)" font-size="21">
-      <text x="88" y="330">8,000</text><text x="642" y="76">24,000</text><text x="360" y="320">900 from referrals</text>
-    </g>
-    <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl2)" font-size="15"><text x="70" y="40">flat, then not flat</text></g></g><rect width="760" height="640" filter="url(#inkGrain)" opacity=".32" style="mix-blend-mode:multiply"/><path class="floor" d="M28,596 C180,591 420,601 734,593"/></svg></figure>
-
-        <button class="toggle" type="button" aria-expanded="false" aria-controls="p03">
-          <span>What I did</span>
-          <span class="chev" aria-hidden="true">↓</span>
-        </button>
-
-        <div class="panel" id="p03" hidden>
-          <p>The lever we picked was a referral programme. Simple enough that a user could explain it to one friend without being taught.</p>
-          <p>I ran it from launch and watched the first month closely. 900 users came in through it.</p>
-          <p>The base went from 8,000 to 24,000 over that period.</p>
-
-          <div class="big">
-            <div class="n">8k → 24k<small>users</small></div>
-            <div class="n">900<small>referral users in the first month</small></div>
-          </div>
-
-          <dl class="slip">
-            <div class="row"><dt>The call</dt><dd>Put the growth bet on a referral programme, and keep it simple enough for one user to explain to one friend.</dd></div>
-            <div class="row"><dt>My part</dt><dd>The referral programme, from launch.</dd></div>
-            <div class="row"><dt>Where it breaks</dt><dd>The base grew for more than one reason. I can claim the referral piece and the 900, not the whole curve.</dd></div>
-          </dl>
-        </div>
-      </article>
-
-      <article class="scene s4" style="--tr:110px">
-        <div class="meta">
-          <span class="idx">04</span><span class="dot">·</span>
-          <span>Emendo AI</span><span class="dot">·</span>
-          <span>Acquisition and retention</span><span class="dot">·</span>
-          <span>2025</span>
-        </div>
-        <div class="ask">
-          <span class="who">The ask</span>
-          <q>We pay too much for each user and lose too many of them. Find out where it goes wrong.</q>
-        </div>
-
-        <figure class="art"><svg viewBox="0 0 760 640" role="img" aria-label="A hand-drawn scene: before and after, with the same figure walking through it"><rect width="760" height="640" fill="var(--art-bg)"/><rect width="760" height="640" fill="url(#surface-4)"/><g class="stage" transform="translate(10,6)"><g class="wash" filter="url(#inkWash)">
-      <path class="f" style="--i:0" d="M34,230 C40,140 128,96 206,118 C284,140 312,216 294,286 C276,356 168,386 92,358 C42,340 28,294 34,230 Z" fill="var(--wash-a)" opacity=".72"/>
-      <path class="f" style="--i:1" d="M470,240 C466,152 560,100 638,120 C716,140 742,222 724,292 C706,364 602,388 528,362 C478,346 472,300 470,240 Z" fill="var(--wash-b)" opacity=".68"/>
-    </g><g filter="url(#inkWobble)" fill="none" stroke="var(--ink)" strokeLinecap="round" strokeLinejoin="round" stroke-width="3.4">
-      <circle cx="112" cy="150" r="28"/>
-      <path d="M60,286 C64,232 86,206 112,206 C138,206 160,232 164,286"/>
-      <path class="f" style="--i:2" d="M176,118 C214,110 258,110 292,116 L296,164 C258,170 214,170 172,164 Z" fill="var(--sheet)"/>
-      <path d="M176,118 L162,132 L176,140"/>
-      <path class="d" pathLength="1" style="--i:3" d="M200,136 C230,133 262,133 280,135" stroke-width="2.4"/>
-      <path class="d" pathLength="1" style="--i:4" d="M176,182 C210,176 250,176 282,180" stroke-width="2.8"/>
-      <path class="f" style="--i:5" d="M300,212 C332,206 366,206 394,210 L392,258 C362,262 330,262 298,258 Z" fill="var(--sheet)"/>
-      <path d="M298,258 L282,272 L298,278"/>
-      <path class="d" pathLength="1" style="--i:6" d="M320,230 C346,227 372,227 386,229" stroke-width="2.4"/>
-      <path class="f" style="--i:7" d="M300,86 L372,80 L352,180 L318,180 Z" fill="var(--sheet)"/>
-      <path d="M318,180 L334,206 L352,180"/>
-      <g stroke-width="2.6" fill="var(--ink)">
-        <circle cx="342" cy="228" r="5"/><circle cx="362" cy="252" r="5"/><circle cx="330" cy="266" r="5"/>
-      </g>
-      <path class="d" pathLength="1" style="--i:8" d="M410,206 C430,202 446,202 464,204" stroke-width="3.6"/>
-      <path class="d" pathLength="1" style="--i:9" d="M454,192 L468,205 L454,218" stroke-width="3.6"/>
-      <path class="f" style="--i:10" d="M492,80 L724,80 L664,232 L552,232 Z" fill="var(--sheet)"/>
-      <path class="f" style="--i:11" d="M552,232 L664,232 L640,300 L576,300 Z" fill="var(--sheet)"/>
-      <path class="d" pathLength="1" style="--i:12" d="M536,222 L682,222" stroke-width="4"/>
-      <path class="d" pathLength="1" style="--i:13" d="M596,300 L596,318" stroke-width="4"/>
-      <g stroke-width="2.6" fill="var(--wash-a)">
-        <circle cx="600" cy="338" r="7"/><circle cx="626" cy="338" r="7"/><circle cx="652" cy="338" r="7"/>
-      </g>
-      <circle class="d" pathLength="1" style="--i:14" cx="700" cy="120" r="20" stroke-width="2.8"/>
-      <path class="d" pathLength="1" style="--i:15" d="M690,120 C694,128 704,130 710,120" stroke-width="2.6"/>
-    </g>
-    <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl1)" font-size="22"><text x="44" y="46">before</text><text x="596" y="60">after</text></g>
-    <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl2)" font-size="20"><text x="286" y="316">the leak</text></g></g><rect width="760" height="640" filter="url(#inkGrain)" opacity=".32" style="mix-blend-mode:multiply"/><path class="floor" d="M28,596 C180,591 420,601 734,593"/></svg></figure>
-
-        <button class="toggle" type="button" aria-expanded="false" aria-controls="p04">
-          <span>What I did</span>
-          <span class="chev" aria-hidden="true">↓</span>
-        </button>
-
-        <div class="panel" id="p04" hidden>
-          <p>I started with the customers, not the dashboard. Fifteen-plus interviews, because a chart can tell you what is happening and not why.</p>
-          <p>Then I worked the two ends those interviews pointed at: what we paid to bring someone in, and what happened to them in their first stretch on the product.</p>
-          <p>Acquisition cost came down 70%. Paying users went up 25%. Churn came down 20%.</p>
-
-          <div class="big">
-            <div class="n">−70%<small>cost of acquiring a customer</small></div>
-            <div class="n">+25%<small>paying users</small></div>
-            <div class="n">−20%<small>churn</small></div>
-          </div>
-
-          <dl class="slip">
-            <div class="row"><dt>The call</dt><dd>Talk to fifteen-plus customers before touching the funnel, and treat acquisition and retention as one problem instead of two.</dd></div>
-            <div class="row"><dt>My part</dt><dd>The interviews, and the changes we shipped off the back of them, inside a team.</dd></div>
-            <div class="row"><dt>Where it breaks</dt><dd>Those three numbers belong to the product and were measured by the team. I can speak to the interviews and what we changed; I would not put the numbers on my own name alone.</dd></div>
-          </dl>
-        </div>
-      </article>
-
-      <div class="beat">
+  <div class="wrap">
+    <div class="beat">
         <p>Before the products: I got a fest running again after five years, and built an alumni directory with about seventy juniors.</p>
         <span>That is where I learned to ask people for things and then actually deliver them.</span>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="range">
+  
+  </div>
+</main>
+
+<section class="sec" id="range">
     <div class="wrap">
       <div class="sec-head"><span class="k">Also</span></div>
       <h2>Two I picked myself.</h2>
@@ -643,7 +410,8 @@
     </div>
   </section>
 
-  <section class="close" id="contact">
+  
+<section class="close" id="contact">
     <div class="wrap">
       <div class="sec-head"><span class="k">Now</span></div>
       <h2>I am looking for APM and product roles from January 2027.</h2>
@@ -657,9 +425,50 @@
       </div>
     </div>
   </section>
-</main>
 
-<div class="walker" aria-hidden="true"><svg viewBox="-60 -152 120 160" focusable="false"><g class="walkerBody"><ellipse class="sh" cx="0" cy="1" rx="22" ry="4" fill="var(--ink)" opacity=".10" stroke="none"/><g class="leg legA"><path d="M-7,-44 C-9,-34 -10,-24 -11,-14 C-12,-9 -12,-6 -12,-3"/><path d="M-12,-3 C-16,-2 -20,-1 -23,0 C-20,1 -16,1 -12,0"/></g><g class="leg legB"><path d="M7,-44 C10,-35 11,-25 12,-15 C12,-10 12,-6 12,-3"/><path d="M12,-3 C17,-2 21,-1 24,0 C21,1 16,1 12,0"/></g><path d="M-18,-86 C-21,-72 -21,-58 -19,-45 C-8,-42 8,-42 19,-45 C21,-58 21,-72 18,-86"/><path d="M-18,-86 C-10,-90 -3,-91 0,-91 C3,-91 10,-90 18,-86"/><path d="M-2,-90 C-3,-83 -3,-75 -1,-68"/><path d="M3,-90 C4,-84 4,-77 2,-71"/><path d="M-3,-92 C-3,-96 -3,-99 -3,-102"/><path d="M6,-93 C6,-97 6,-100 6,-103"/><path d="M-3,-104 C-9,-108 -13,-114 -13,-121 C-13,-131 -6,-138 3,-138 C13,-138 19,-131 19,-123"/><path d="M19,-123 C20,-120 21,-118 19,-117 C21,-116 21,-114 19,-113"/><path d="M19,-113 C20,-110 18,-108 15,-108 C13,-105 10,-104 7,-103"/><path d="M7,-103 C2,-102 -1,-103 -3,-104"/><path d="M-13,-124 C-16,-134 -10,-142 1,-142 C12,-142 19,-134 18,-126"/><path d="M-13,-129 C-15,-124 -15,-120 -13,-116"/><path d="M-6,-127 C-4,-129 -2,-129 0,-127"/><path d="M8,-131 C10,-133 13,-133 15,-131"/><circle cx="11" cy="-124" r="1.6" fill="var(--ink)" stroke="none"/><path d="M15,-116 C16,-115 16,-114 15,-114"/><g class="pose pose1"><path d="M-17,-84 C-24,-79 -27,-72 -26,-65 C-25,-62 -25,-60 -26,-58"/><path d="M17,-84 C24,-80 29,-74 32,-68 C33,-65 34,-63 35,-61"/><path d="M30,-78 L58,-78 L58,-58 L30,-58 Z" fill="var(--paper)" stroke-width="2.4"/><path d="M30,-78 L44,-68 L58,-78" stroke-width="2.4"/></g><g class="pose pose2" style="display:none"><path d="M-17,-84 C-24,-79 -27,-72 -27,-64 C-26,-61 -27,-59 -28,-57"/><path d="M17,-84 C24,-80 27,-72 24,-64 C22,-61 20,-60 18,-60"/><rect x="4" y="-78" width="30" height="22" rx="1.5" transform="rotate(-6 19 -67)" fill="var(--paper)" stroke-width="2.4"/><path d="M9,-71 L29,-73"/><path d="M9,-65 L26,-67"/></g><g class="pose pose3" style="display:none"><path d="M-17,-84 C-25,-79 -30,-72 -28,-64 C-25,-61 -19,-62 -16,-66"/><path d="M17,-84 C25,-88 30,-95 34,-102 C36,-105 37,-108 38,-111"/><path d="M38,-111 C38,-113 38,-115 38,-117"/></g><g class="pose pose4" style="display:none"><path d="M-17,-84 C-24,-78 -28,-70 -30,-62 C-31,-58 -32,-55 -33,-52"/><path d="M17,-84 C24,-90 27,-97 22,-104 C20,-107 17,-109 14,-110"/><circle cx="-38" cy="-46" r="8"/><path d="M-33,-52 L-30,-58"/></g></g></svg></div>
+
+<div class="walker" aria-hidden="true"><div class="fig">
+  <img src="assets/w1.webp" alt="" />
+  <img src="assets/w2.webp" alt="" />
+  <img src="assets/w3.webp" alt="" />
+  <img src="assets/w4.webp" alt="" />
+</div></div>
+
+<div class="sheet" id="sh1" role="dialog" aria-modal="true" aria-label="Scene 1: what I did">
+  <div class="sheet-in">
+    <div class="sheet-bar"><span class="k">01 · · · Lumber · BuilderFAX · · · Publisher workbench · · · 2026</span><button class="x" type="button" data-close>Close</button></div>
+    <div class="prose"><p>I sat with the paper path first: a form, a signature, a certificate made as a PDF, an email to the worker, and a re-send when someone lost it. Five handoffs for one credential.</p><p>Then I built the publisher side of the workbench from zero, so a publisher issues a credential in one flow instead of four tools.</p><p>I kept my scope to the publisher side. The rest of the product was other people’s work, and I do not claim it.</p></div>
+    <div class="big"><div class="n">0 → 4<small>paying B2B publishers</small></div></div>
+    <dl class="slip"><div class="row"><dt>The call</dt><dd>Scope myself to the publisher side, where the credential actually gets created, rather than adding features to the side that already worked.</dd></div><div class="row"><dt>My part</dt><dd>The publisher side, from zero to shipped. Not the whole product, and not the worker side.</dd></div><div class="row"><dt>Where it breaks</dt><dd>It is a B2B workflow tool, so there is no habit loop to show. And these numbers are as of my last day there.</dd></div></dl>
+  </div>
+</div>
+
+<div class="sheet" id="sh2" role="dialog" aria-modal="true" aria-label="Scene 2: what I did">
+  <div class="sheet-in">
+    <div class="sheet-bar"><span class="k">02 · · · Lumber · BuilderFAX · · · Profile setup · · · 2026</span><button class="x" type="button" data-close>Close</button></div>
+    <div class="prose"><p>A worker profile has six things to fill: credentials, work experience, education, skills, an about section, and the basic details. Done by hand, that is a typing job before the worker has seen anything useful.</p><p>So the setup path starts with an import. The worker hands over a resume, the profile fills itself, and they are in.</p><p>Setup went from over five minutes to under two.</p></div>
+    <div class="big"><div class="n">5+ → &lt;2<small>minutes to set up a worker profile</small></div></div>
+    <dl class="slip"><div class="row"><dt>The call</dt><dd>Put the import at the front of setup, so the profile fills itself before the worker types anything.</dd></div><div class="row"><dt>My part</dt><dd>The import flow and the setup path it lands in. The model behind it is not mine to explain.</dd></div><div class="row"><dt>Where it breaks</dt><dd>The number measures time, not accuracy. A fast import that fills the wrong field is not a win.</dd></div></dl>
+  </div>
+</div>
+
+<div class="sheet" id="sh3" role="dialog" aria-modal="true" aria-label="Scene 3: what I did">
+  <div class="sheet-in">
+    <div class="sheet-bar"><span class="k">03 · · · Lumber · Consumer app · · · Growth · · · 2026</span><button class="x" type="button" data-close>Close</button></div>
+    <div class="prose"><p>The lever we picked was a referral programme. Simple enough that a user could explain it to one friend without being taught.</p><p>I ran it from launch and watched the first month closely. 900 users came in through it.</p><p>The base went from 8,000 to 24,000 over that period.</p></div>
+    <div class="big"><div class="n">8k → 24k<small>users</small></div><div class="n">900<small>referral users in the first month</small></div></div>
+    <dl class="slip"><div class="row"><dt>The call</dt><dd>Put the growth bet on a referral programme, and keep it simple enough for one user to explain to one friend.</dd></div><div class="row"><dt>My part</dt><dd>The referral programme, from launch.</dd></div><div class="row"><dt>Where it breaks</dt><dd>The base grew for more than one reason. I can claim the referral piece and the 900, not the whole curve.</dd></div></dl>
+  </div>
+</div>
+
+<div class="sheet" id="sh4" role="dialog" aria-modal="true" aria-label="Scene 4: what I did">
+  <div class="sheet-in">
+    <div class="sheet-bar"><span class="k">04 · · · Emendo AI · · · Acquisition and retention · · · 2025</span><button class="x" type="button" data-close>Close</button></div>
+    <div class="prose"><p>I started with the customers, not the dashboard. Fifteen-plus interviews, because a chart can tell you what is happening and not why.</p><p>Then I worked the two ends those interviews pointed at: what we paid to bring someone in, and what happened to them in their first stretch on the product.</p><p>Acquisition cost came down 70%. Paying users went up 25%. Churn came down 20%.</p></div>
+    <div class="big"><div class="n">−70%<small>cost of acquiring a customer</small></div><div class="n">+25%<small>paying users</small></div><div class="n">−20%<small>churn</small></div></div>
+    <dl class="slip"><div class="row"><dt>The call</dt><dd>Talk to fifteen-plus customers before touching the funnel, and treat acquisition and retention as one problem instead of two.</dd></div><div class="row"><dt>My part</dt><dd>The interviews, and the changes we shipped off the back of them, inside a team.</dd></div><div class="row"><dt>Where it breaks</dt><dd>Those three numbers belong to the product and were measured by the team. I can speak to the interviews and what we changed; I would not put the numbers on my own name alone.</dd></div></dl>
+  </div>
+</div>
 
 <footer>
   <div class="wrap">
@@ -669,148 +478,104 @@
 </footer>
 
 <script>
-  (function () {
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function(){
+  var root=document.documentElement;
+  root.classList.remove('nojs');root.classList.add('js');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var scenes=[].slice.call(document.querySelectorAll('.scene'));
+  var stages=scenes.map(function(s){return s.querySelector('.stage');});
+  var figs=[].slice.call(document.querySelectorAll('.fig img'));
+  var fig=document.querySelector('.fig');
+  var N=scenes.length, tops=[], tracks=[], cur=[], tgt=[], out=[], outT=[], i;
+  for(i=0;i<N;i++){cur.push(0);tgt.push(0);out.push(0);outT.push(0);}
+  var wx=-1, wxT=0, bobT=0, bob=-1;
 
-    document.querySelectorAll('button.toggle').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var panel = document.getElementById(btn.getAttribute('aria-controls'));
-        var open = btn.getAttribute('aria-expanded') === 'true';
-        btn.setAttribute('aria-expanded', String(!open));
-        if (open) {
-          panel.hidden = true;
-          btn.querySelector('span').textContent = 'What I did';
-        } else {
-          panel.hidden = false;
-          btn.querySelector('span').textContent = 'Close';
-          if (!reduce) {
-            panel.querySelectorAll('.chips, .bar-row').forEach(function (g, i) {
-              g.style.opacity = '0';
-              g.style.transform = 'translateY(6px)';
-              g.style.transition = 'opacity .4s ease ' + (i * 0.08) + 's, transform .4s ease ' + (i * 0.08) + 's';
-              requestAnimationFrame(function () {
-                g.style.opacity = '1';
-                g.style.transform = 'translateY(0)';
-              });
-            });
-          }
-        }
-      });
-    });
+  function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+  function ease(v){return v*v*(3-2*v);}
+  function band(x,a,b){return ease(clamp((x-a)/(b-a),0,1));}
 
-    // each scene draws itself when it comes into view
-    var scenes = document.querySelectorAll('article.scene');
-    if (reduce || !('IntersectionObserver' in window)) {
-      scenes.forEach(function (s) { s.classList.add('in'); });
-    } else {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-        });
-      }, { rootMargin: '0px 0px -18% 0px', threshold: 0 });
-      scenes.forEach(function (s) { io.observe(s); });
+  function measure(){
+    var vh=window.innerHeight;
+    for(var k=0;k<N;k++){
+      var r=scenes[k].getBoundingClientRect();
+      tops[k]=r.top+window.pageYOffset;
+      tracks[k]=Math.max(1,scenes[k].offsetHeight-vh);
     }
+  }
 
-    // scroll progress per scene drives the figure and the wash
-    var progScenes = [].slice.call(document.querySelectorAll('article.scene'));
-    // stagger is normalised per scene so the last mark lands exactly at p = 1
-    progScenes.forEach(function (sc) {
-      var marks = [].slice.call(sc.querySelectorAll('[style*="--i:"]'));
-      var n = 0;
-      marks.forEach(function (m) { var v = parseInt((m.getAttribute('style') || '').match(/--i:\s*(\d+)/) ? (m.getAttribute('style') || '').match(/--i:\s*(\d+)/)[1] : '0', 10); if (v > n) n = v; });
-      if (!n) n = 1;
-      marks.forEach(function (m) {
-        var v = parseInt((m.getAttribute('style') || '').match(/--i:\s*(\d+)/) ? (m.getAttribute('style') || '').match(/--i:\s*(\d+)/)[1] : '0', 10);
-        m.style.setProperty('--t', (v / n).toFixed(4));
-      });
-    });
-
-    var ticking = false;
-    function paint() {
-      var vh = window.innerHeight || 800;
-      progScenes.forEach(function (sc) {
-        var art = sc.querySelector('.art') || sc;
-        var r = art.getBoundingClientRect();
-        var p = (vh - r.top) / (vh * 0.7);
-        p = Math.max(0, Math.min(1, p));
-        sc.style.setProperty('--p', p.toFixed(3));
-        if (p > 0.04) sc.classList.add('in');
-      });
-      walk(vh);
-      ticking = false;
+  function frame(){
+    var vh=window.innerHeight, y=window.pageYOffset, moved=false;
+    for(var k=0;k<N;k++){
+      tgt[k]=clamp((y-tops[k])/tracks[k],0,1);
+      cur[k]=reduce?tgt[k]:cur[k]+(tgt[k]-cur[k])*0.16;
+      if(Math.abs(tgt[k]-cur[k])<0.0004)cur[k]=tgt[k]; else moved=true;
+      stages[k].style.setProperty('--p',cur[k].toFixed(4));
+      outT[k]=clamp((y-(tops[k]+tracks[k]))/Math.max(1,vh),0,1);
+      out[k]=reduce?outT[k]:out[k]+(outT[k]-out[k])*0.16;
+      if(Math.abs(outT[k]-out[k])<0.002)out[k]=outT[k]; else moved=true;
+      stages[k].style.setProperty('--q',out[k].toFixed(3));
     }
-
-    // the walker: one drawn person on the page's floor line, driven by whole-document progress
-    var walker = document.querySelector('.walker');
-    var legA = document.querySelector('.walker .legA');
-    var legB = document.querySelector('.walker .legB');
-    var poses = [].slice.call(document.querySelectorAll('.walker .pose'));
-    function walk(vh) {
-      if (!walker) return;
-      var W = window.innerWidth, narrow = W < 720;
-      var band = (progScenes[0].querySelector('.art') || progScenes[0]).getBoundingClientRect();
-      var xMin = band.left + band.width * 0.12;
-      var xMax = band.left + band.width * 0.80;
-      var xEdge = Math.min(W - 12, band.right + 10);
-
-      // scene anchors: floor line and centre of each scene, in viewport coordinates
-      var f = [], c = [];
-      progScenes.forEach(function (sc) {
-        var art = sc.querySelector('.art') || sc;
-        var fl = art.querySelector('.floor');
-        var r = fl ? fl.getBoundingClientRect() : art.getBoundingClientRect();
-        var b = sc.getBoundingClientRect();
-        f.push(r.top + 2);
-        c.push(b.top + b.height / 2);
-      });
-      var n = f.length;
-      if (!n) return;
-
-      // pv: 0 at the first scene's centre, 1 at the last
-      var pv = (c[0] === c[n - 1]) ? 0 : (vh * 0.5 - c[0]) / (c[n - 1] - c[0]);
-      pv = Math.max(0, Math.min(1, pv));
-
-      var segs = n - 1, t = pv * segs, i = Math.min(segs - 1, Math.floor(t)), lt = t - i;
-      var x, y;
-      if (pv <= 0) { x = xMin; y = f[0]; }
-      else if (pv >= 1) { x = xMax; y = f[n - 1]; }
-      else if (lt >= 0.62) { x = (i === segs - 1) ? xMax : xEdge; y = f[i] + ((lt - 0.62) / 0.38) * (f[i + 1] - f[i]); }
-      else if (lt < 0.62) { x = xMin + (lt / 0.62) * (xMax - xMin); y = f[i]; }
-
-
-      var aw = (progScenes[0].querySelector('.art') || progScenes[0]).getBoundingClientRect().width || 824;
-      var sc = Math.max(0.30, Math.min(1.15, (band.width / 760) * 0.95));
-      walker.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + sc + ')';
-      var pi = (pv >= 1) ? n - 1 : (lt < 0.62 ? i : i + 1);
-      poses.forEach(function (g, k) { g.style.display = (k === pi) ? '' : 'none'; });
-      if (!reduce && legA && legB) {
-        var swing = Math.sin(pv * 46) * 13;
-        legA.style.transform = 'rotate(' + swing.toFixed(2) + 'deg)';
-        legB.style.transform = 'rotate(' + (-swing).toFixed(2) + 'deg)';
-      }
+    var start=tops[0];
+    var end=tops[N-1]+scenes[N-1].offsetHeight-vh;
+    var dp=clamp((y-start)/Math.max(1,end-start),0,1);
+    var ratio=figs[0].naturalWidth?figs[0].naturalWidth/figs[0].naturalHeight:0.513;
+    var figH=fig.offsetHeight||1;
+    var w=figH*ratio;
+    fig.style.width=w.toFixed(1)+'px';
+    var pad=Math.round(vh*0.03);
+    wxT=pad+dp*Math.max(0,window.innerWidth-w-pad*2);
+    bobT=Math.sin(dp*240)*1.3;
+    if(wx<0){wx=wxT;bob=bobT;}
+    wx=reduce?wxT:wx+(wxT-wx)*0.16;
+    bob=reduce?bobT:bob+(bobT-bob)*0.16;
+    fig.style.setProperty('--wx',wx.toFixed(2)+'px');
+    fig.style.setProperty('--bob',bob.toFixed(2));
+    var vis=clamp((y-(start-vh*0.55))/(vh*0.5),0,1)*clamp(((end+vh*0.6)-y)/(vh*0.5),0,1);
+    fig.style.setProperty('--wo',vis.toFixed(3));
+    var f=dp*N;
+    for(var k=0;k<N;k++){
+      var lo=k===0?1:band(f,k-0.05,k+0.05);
+      var hi=k===N-1?1:1-band(f,k+1-0.05,k+1+0.05);
+      figs[k].style.opacity=(lo*hi).toFixed(3);
     }
+    requestAnimationFrame(frame);
+  }
 
-    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    paint();
+  var lockY=0;
+  function openSheet(id){
+    var sh=document.getElementById(id); if(!sh) return;
+    lockY=window.pageYOffset;
+    root.classList.add('locked');
+    document.body.style.top=(-lockY)+'px';
+    document.body.style.position='fixed';
+    document.body.style.width='100%';
+    sh.classList.add('on');
+    sh.scrollTop=0;
+    var btn=sh.querySelector('button.x'); if(btn) btn.focus({preventScroll:true});
+  }
+  function closeSheet(sh){
+    sh.classList.remove('on');
+    root.classList.remove('locked');
+    document.body.style.position='';
+    document.body.style.top='';
+    document.body.style.width='';
+    window.scrollTo(0,lockY);
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('button.more'):null;
+    if(b){openSheet(b.getAttribute('data-sheet'));return;}
+    var c=e.target.closest?e.target.closest('[data-close]'):null;
+    if(c){var s=c.closest('.sheet');if(s)closeSheet(s);}
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){var s=document.querySelector('.sheet.on');if(s)closeSheet(s);}
+  });
 
-    // ink lines stay visible at phone width
-    var artSvgs = document.querySelectorAll('.art svg');
-    function inkWeight() {
-      var f = window.innerWidth < 560 ? 1.3 : 1;
-      artSvgs.forEach(function (s) {
-        s.querySelectorAll('[stroke-width]').forEach(function (el) {
-          if (!el.dataset.w0) el.dataset.w0 = el.getAttribute('stroke-width');
-          el.setAttribute('stroke-width', (parseFloat(el.dataset.w0) * f).toFixed(2));
-        });
-      });
-    }
-    inkWeight();
-    window.addEventListener('resize', inkWeight);
-
-    // nothing counts, nothing loads twice, no tracking
-  })();
+  measure();
+  addEventListener('resize',function(){measure();},{passive:true});
+  addEventListener('orientationchange',function(){setTimeout(measure,200);},{passive:true});
+  requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
