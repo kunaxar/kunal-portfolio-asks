@@ -110,8 +110,8 @@
 
   /* scene card */
   .scene{
-    background:var(--card); border:1px solid var(--line); border-radius:18px;
-    padding:22px 20px 20px; margin:0 0 18px;
+    background:var(--card); border:0; border-radius:0; --pad:22px;
+    padding:26px var(--pad) 20px; margin:0 calc(-1 * var(--pad)) 0;
   }
   .scene .meta{
     display:flex; flex-wrap:wrap; gap:8px; align-items:center;
@@ -179,22 +179,16 @@
   .scene.s4{--art-bg:#EFEAF0; --sheet:#FDFAFB; --ink:#241E2B; --wash-a:#D7C8DE; --wash-b:#F0C9A8; --tan:#E6DCE8; --lbl1:#544A5C; --lbl2:#453C4C; --card:#FDFBFD}
 
   /* the drawing draws itself when the scene comes into view */
-  html.js .art svg .d{stroke-dasharray:1; stroke-dashoffset:1}
-  html.js .art svg .f{opacity:0}
-  .scene.in .art svg .d{animation:inkdraw .9s cubic-bezier(.25,.8,.25,1) forwards; animation-delay:calc(var(--i,0)*65ms)}
-  .scene.in .art svg .f{animation:inkfade .7s ease forwards; animation-delay:calc(var(--i,0)*65ms + 140ms)}
-  @keyframes inkdraw{to{stroke-dashoffset:0}}
-  @keyframes inkfade{to{opacity:1}}
+  /* scroll-scrubbed: every mark is a function of the scene's progress, so it draws and un-draws */
+  html.js .art svg .d{stroke-dasharray:1; stroke-dashoffset:calc(1 - clamp(0, calc((var(--p,0) - var(--i,0) * .045) / .30), 1))}
+  html.js .art svg .f{opacity:clamp(0, calc((var(--p,0) - var(--i,0) * .045 - .06) / .10), 1)}
   .art svg .floor{fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round; opacity:.4}
-  html.js .art svg .figm{opacity:0; transform:translateX(-26px)}
-  .scene.in .art svg .figm{animation:walkin 1.1s cubic-bezier(.2,.7,.2,1) forwards; animation-delay:.35s}
-  @keyframes walkin{to{opacity:1; transform:translateX(0)}}
-  html.js .art svg .fig .sh{fill:var(--ink); opacity:0}
-  .scene.in .art svg .fig .sh{animation:inkfade .6s ease forwards; animation-delay:1s}
-  /* scroll-linked: the figure walks on as the scene passes, the wash drifts */
+  html.js .art svg .figm{opacity:clamp(0, calc((var(--p,0) - .26) / .12), 1);
+    transform:translateX(calc((1 - clamp(0, calc((var(--p,0) - .26) / .24), 1)) * -40px))}
+  html.js .art svg .fig .sh{opacity:clamp(0, calc((var(--p,0) - .34) / .10), 1)}
+  html.js .art svg .wash{opacity:clamp(0, calc(var(--p,0) * 2 - .15), 1); animation:drift 11s ease-in-out infinite alternate}
   html.js .art svg .fig{translate:calc((var(--p,0) - .45) * var(--tr,150px)) calc((var(--p,0) - .45) * -10px); rotate:calc((var(--p,0) - .45) * 2.5deg)}
   html.js .art svg .stage{translate:0 calc((var(--p,0) - .5) * -12px)}
-  html.js .art svg .wash{animation:drift 11s ease-in-out infinite alternate}
   @keyframes drift{from{translate:0 0}to{translate:6px -4px}}
 
   @media (prefers-reduced-motion: reduce){
@@ -202,10 +196,10 @@
     .art svg .f{opacity:1 !important; animation:none !important}
     .art svg .figm{opacity:1 !important; transform:none !important; animation:none !important}
     .art svg .fig .sh{opacity:1 !important; animation:none !important}
-    .art svg .fig, .art svg .stage, .art svg .wash{translate:none !important; rotate:none !important; animation:none !important}
+    .art svg .fig, .art svg .stage, .art svg .wash{translate:none !important; rotate:none !important; animation:none !important; opacity:1 !important}
   }
 
-  .art{margin:18px 0 2px}
+  .art{margin:20px calc(-1 * var(--pad)) 2px}
   .art svg{display:block; width:100%; height:auto; border-radius:10px; background:#F7F1E3}
   .ink-defs{position:absolute; width:0; height:0; overflow:hidden}
   .big{
@@ -384,20 +378,7 @@
       <path class="f" style="--i:20" d="M512,348 L604,344 L608,380 L516,384 Z" fill="var(--tan)"/>
     </g>
     <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl1)" font-size="22"><text x="36" y="92">before</text><text x="482" y="84">after</text></g>
-    <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl2)" font-size="20"><text x="528" y="370">paid</text></g></g><rect width="760" height="500" filter="url(#inkGrain)" opacity=".32" style="mix-blend-mode:multiply"/><path class="floor" d="M28,452 C180,447 420,457 734,449"/><g class="fig" transform="translate(335,462) scale(1.45)"><g class="figm" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-      <ellipse class="sh" cx="0" cy="2" rx="26" ry="4"/>
-      <circle class="d" pathLength="1" cx="0" cy="-96" r="13"/>
-      <path class="d" pathLength="1" d="M-12,-101 C-8,-113 9,-114 13,-101"/>
-      <path class="d" pathLength="1" d="M0,-83 L0,-77"/>
-      <path class="d" pathLength="1" d="M-15,-77 C-16,-61 -14,-49 -11,-41 L11,-41 C14,-49 16,-61 15,-77 Z"/>
-      <path class="d" pathLength="1" d="M-15,-73 C-24,-66 -27,-57 -25,-48"/>
-      <path class="d" pathLength="1" d="M15,-73 C24,-68 31,-60 36,-53"/>
-      <path class="d" pathLength="1" d="M36,-53 L43,-45"/>
-      <path class="d" pathLength="1" d="M-9,-41 L-13,-9"/>
-      <path class="d" pathLength="1" d="M9,-41 L13,-9"/>
-      <path class="d" pathLength="1" d="M-13,-9 L-21,-5"/>
-      <path class="d" pathLength="1" d="M13,-9 L21,-5"/>
-    </g></g></svg></figure>
+    <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl2)" font-size="20"><text x="528" y="370">paid</text></g></g><rect width="760" height="500" filter="url(#inkGrain)" opacity=".32" style="mix-blend-mode:multiply"/><path class="floor" d="M28,452 C180,447 420,457 734,449"/><g class="fig" transform="translate(300,452) scale(0.92)"><g class="figm" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><ellipse class="sh" cx="0" cy="1" rx="24" ry="4"/><path class="d" pathLength="1" d="M-7,-44 C-9,-34 -10,-24 -11,-14 C-12,-9 -12,-6 -12,-3"/><path class="d" pathLength="1" d="M7,-44 C10,-35 11,-25 12,-15 C12,-10 12,-6 12,-3"/><path class="d" pathLength="1" d="M-12,-3 C-16,-2 -20,-1 -23,0 C-20,1 -16,1 -12,0"/><path class="d" pathLength="1" d="M12,-3 C17,-2 21,-1 24,0 C21,1 16,1 12,0"/><path class="d" pathLength="1" d="M-18,-86 C-21,-72 -21,-58 -19,-45 C-8,-42 8,-42 19,-45 C21,-58 21,-72 18,-86"/><path class="d" pathLength="1" d="M-18,-86 C-10,-90 -3,-91 0,-91 C3,-91 10,-90 18,-86"/><path class="d" pathLength="1" d="M-2,-90 C-3,-83 -3,-75 -1,-68"/><path class="d" pathLength="1" d="M3,-90 C4,-84 4,-77 2,-71"/><path class="d" pathLength="1" d="M-3,-92 C-3,-96 -3,-99 -3,-102"/><path class="d" pathLength="1" d="M6,-93 C6,-97 6,-100 6,-103"/><path class="d" pathLength="1" d="M-3,-104 C-9,-108 -13,-114 -13,-121 C-13,-131 -6,-138 3,-138 C13,-138 19,-131 19,-123"/><path class="d" pathLength="1" d="M19,-123 C20,-120 21,-118 19,-117 C21,-116 21,-114 19,-113"/><path class="d" pathLength="1" d="M19,-113 C20,-110 18,-108 15,-108 C13,-105 10,-104 7,-103"/><path class="d" pathLength="1" d="M7,-103 C2,-102 -1,-103 -3,-104"/><path class="d" pathLength="1" d="M-13,-124 C-16,-134 -10,-142 1,-142 C12,-142 19,-134 18,-126"/><path class="d" pathLength="1" d="M-13,-129 C-15,-124 -15,-120 -13,-116"/><path class="d" pathLength="1" d="M-6,-127 C-4,-129 -2,-129 0,-127"/><path class="d" pathLength="1" d="M8,-131 C10,-133 13,-133 15,-131"/><circle class="f" style="--i:14" cx="11" cy="-124" r="1.6"/><path class="d" pathLength="1" d="M15,-116 C16,-115 16,-114 15,-114"/><path class="d" pathLength="1" d="M-17,-84 C-24,-79 -27,-72 -26,-65 C-25,-62 -25,-60 -26,-58"/><path class="d" pathLength="1" d="M17,-84 C24,-80 29,-74 32,-68 C33,-65 34,-63 35,-61"/><rect class="f" style="--i:15" x="32" y="-76" width="26" height="18" rx="1.5" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2.4"/><path class="d" pathLength="1" d="M32,-76 L45,-65 L58,-76"/></g></g></svg></figure>
 
         <button class="toggle" type="button" aria-expanded="false" aria-controls="p01">
           <span>What I did</span>
@@ -478,20 +459,7 @@
       <path class="d" pathLength="1" style="--i:20" d="M726,338 L726,354 L738,360" stroke-width="2.8"/>
     </g>
     <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl1)" font-size="22"><text x="42" y="42">before</text><text x="622" y="72">after</text></g>
-    <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl2)" font-size="20"><text x="126" y="44">5 min +</text><text x="694" y="372" text-anchor="end">under 2 min</text></g></g><rect width="760" height="500" filter="url(#inkGrain)" opacity=".32" style="mix-blend-mode:multiply"/><path class="floor" d="M28,452 C180,447 420,457 734,449"/><g class="fig" transform="translate(300,452) scale(1.45)"><g class="figm" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-      <ellipse class="sh" cx="0" cy="2" rx="26" ry="4"/>
-      <circle class="d" pathLength="1" cx="0" cy="-96" r="13"/>
-      <path class="d" pathLength="1" d="M-12,-101 C-8,-113 9,-114 13,-101"/>
-      <path class="d" pathLength="1" d="M0,-83 L0,-77"/>
-      <path class="d" pathLength="1" d="M-15,-77 C-16,-61 -14,-49 -11,-41 L11,-41 C14,-49 16,-61 15,-77 Z"/>
-      <path class="d" pathLength="1" d="M-15,-73 C-25,-69 -31,-63 -35,-57"/>
-      <path class="d" pathLength="1" d="M15,-73 C23,-81 27,-89 29,-95"/>
-      <rect class="d f" pathLength="1" x="20" y="-116" width="24" height="17" rx="1" transform="rotate(-9 32 -108)"/>
-      <path class="d" pathLength="1" d="M-8,-41 L-17,-7"/>
-      <path class="d" pathLength="1" d="M8,-41 L19,-7"/>
-      <path class="d" pathLength="1" d="M-17,-7 L-25,-3"/>
-      <path class="d" pathLength="1" d="M19,-7 L27,-3"/>
-    </g></g></svg></figure>
+    <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl2)" font-size="20"><text x="126" y="44">5 min +</text><text x="694" y="372" text-anchor="end">under 2 min</text></g></g><rect width="760" height="500" filter="url(#inkGrain)" opacity=".32" style="mix-blend-mode:multiply"/><path class="floor" d="M28,452 C180,447 420,457 734,449"/><g class="fig" transform="translate(300,452) scale(0.92)"><g class="figm" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><ellipse class="sh" cx="0" cy="1" rx="24" ry="4"/><path class="d" pathLength="1" d="M-7,-44 C-9,-34 -10,-24 -11,-14 C-12,-9 -12,-6 -12,-3"/><path class="d" pathLength="1" d="M7,-44 C10,-35 11,-25 12,-15 C12,-10 12,-6 12,-3"/><path class="d" pathLength="1" d="M-12,-3 C-16,-2 -20,-1 -23,0 C-20,1 -16,1 -12,0"/><path class="d" pathLength="1" d="M12,-3 C17,-2 21,-1 24,0 C21,1 16,1 12,0"/><path class="d" pathLength="1" d="M-18,-86 C-21,-72 -21,-58 -19,-45 C-8,-42 8,-42 19,-45 C21,-58 21,-72 18,-86"/><path class="d" pathLength="1" d="M-18,-86 C-10,-90 -3,-91 0,-91 C3,-91 10,-90 18,-86"/><path class="d" pathLength="1" d="M-2,-90 C-3,-83 -3,-75 -1,-68"/><path class="d" pathLength="1" d="M3,-90 C4,-84 4,-77 2,-71"/><path class="d" pathLength="1" d="M-3,-92 C-3,-96 -3,-99 -3,-102"/><path class="d" pathLength="1" d="M6,-93 C6,-97 6,-100 6,-103"/><path class="d" pathLength="1" d="M-3,-104 C-9,-108 -13,-114 -13,-121 C-13,-131 -6,-138 3,-138 C13,-138 19,-131 19,-123"/><path class="d" pathLength="1" d="M19,-123 C20,-120 21,-118 19,-117 C21,-116 21,-114 19,-113"/><path class="d" pathLength="1" d="M19,-113 C20,-110 18,-108 15,-108 C13,-105 10,-104 7,-103"/><path class="d" pathLength="1" d="M7,-103 C2,-102 -1,-103 -3,-104"/><path class="d" pathLength="1" d="M-13,-124 C-16,-134 -10,-142 1,-142 C12,-142 19,-134 18,-126"/><path class="d" pathLength="1" d="M-13,-129 C-15,-124 -15,-120 -13,-116"/><path class="d" pathLength="1" d="M-6,-127 C-4,-129 -2,-129 0,-127"/><path class="d" pathLength="1" d="M8,-131 C10,-133 13,-133 15,-131"/><circle class="f" style="--i:14" cx="11" cy="-124" r="1.6"/><path class="d" pathLength="1" d="M15,-116 C16,-115 16,-114 15,-114"/><path class="d" pathLength="1" d="M-17,-84 C-24,-79 -27,-72 -27,-64 C-26,-61 -27,-59 -28,-57"/><path class="d" pathLength="1" d="M17,-84 C24,-80 27,-72 24,-64 C22,-61 20,-60 18,-60"/><rect class="f" style="--i:15" x="4" y="-78" width="30" height="22" rx="1.5" transform="rotate(-6 19 -67)" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2.4"/><path class="d" pathLength="1" d="M9,-71 L29,-73"/><path class="d" pathLength="1" d="M9,-65 L26,-67"/></g></g></svg></figure>
 
         <button class="toggle" type="button" aria-expanded="false" aria-controls="p02">
           <span>What I did</span>
@@ -553,20 +521,7 @@
     <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl2)" font-size="21">
       <text x="88" y="330">8,000</text><text x="642" y="76">24,000</text><text x="360" y="320">900 from referrals</text>
     </g>
-    <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl2)" font-size="15"><text x="70" y="40">flat, then not flat</text></g></g><rect width="760" height="500" filter="url(#inkGrain)" opacity=".32" style="mix-blend-mode:multiply"/><path class="floor" d="M28,452 C180,447 420,457 734,449"/><g class="fig" transform="translate(470,452) scale(1.45)"><g class="figm" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-      <ellipse class="sh" cx="0" cy="2" rx="26" ry="4"/>
-      <circle class="d" pathLength="1" cx="0" cy="-96" r="13"/>
-      <path class="d" pathLength="1" d="M-12,-101 C-8,-113 9,-114 13,-101"/>
-      <path class="d" pathLength="1" d="M0,-83 L0,-77"/>
-      <path class="d" pathLength="1" d="M-15,-77 C-16,-61 -14,-49 -11,-41 L11,-41 C14,-49 16,-61 15,-77 Z"/>
-      <path class="d" pathLength="1" d="M15,-74 C26,-80 34,-88 40,-95"/>
-      <path class="d" pathLength="1" d="M40,-95 L47,-103"/>
-      <path class="d" pathLength="1" d="M-15,-74 C-25,-69 -24,-57 -15,-51"/>
-      <path class="d" pathLength="1" d="M-10,-41 L-11,-9"/>
-      <path class="d" pathLength="1" d="M10,-41 L11,-9"/>
-      <path class="d" pathLength="1" d="M-11,-9 L-19,-5"/>
-      <path class="d" pathLength="1" d="M11,-9 L19,-5"/>
-    </g></g></svg></figure>
+    <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl2)" font-size="15"><text x="70" y="40">flat, then not flat</text></g></g><rect width="760" height="500" filter="url(#inkGrain)" opacity=".32" style="mix-blend-mode:multiply"/><path class="floor" d="M28,452 C180,447 420,457 734,449"/><g class="fig" transform="translate(470,452) scale(0.92)"><g class="figm" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><ellipse class="sh" cx="0" cy="1" rx="24" ry="4"/><path class="d" pathLength="1" d="M-7,-44 C-9,-34 -10,-24 -11,-14 C-12,-9 -12,-6 -12,-3"/><path class="d" pathLength="1" d="M7,-44 C10,-35 11,-25 12,-15 C12,-10 12,-6 12,-3"/><path class="d" pathLength="1" d="M-12,-3 C-16,-2 -20,-1 -23,0 C-20,1 -16,1 -12,0"/><path class="d" pathLength="1" d="M12,-3 C17,-2 21,-1 24,0 C21,1 16,1 12,0"/><path class="d" pathLength="1" d="M-18,-86 C-21,-72 -21,-58 -19,-45 C-8,-42 8,-42 19,-45 C21,-58 21,-72 18,-86"/><path class="d" pathLength="1" d="M-18,-86 C-10,-90 -3,-91 0,-91 C3,-91 10,-90 18,-86"/><path class="d" pathLength="1" d="M-2,-90 C-3,-83 -3,-75 -1,-68"/><path class="d" pathLength="1" d="M3,-90 C4,-84 4,-77 2,-71"/><path class="d" pathLength="1" d="M-3,-92 C-3,-96 -3,-99 -3,-102"/><path class="d" pathLength="1" d="M6,-93 C6,-97 6,-100 6,-103"/><path class="d" pathLength="1" d="M-3,-104 C-9,-108 -13,-114 -13,-121 C-13,-131 -6,-138 3,-138 C13,-138 19,-131 19,-123"/><path class="d" pathLength="1" d="M19,-123 C20,-120 21,-118 19,-117 C21,-116 21,-114 19,-113"/><path class="d" pathLength="1" d="M19,-113 C20,-110 18,-108 15,-108 C13,-105 10,-104 7,-103"/><path class="d" pathLength="1" d="M7,-103 C2,-102 -1,-103 -3,-104"/><path class="d" pathLength="1" d="M-13,-124 C-16,-134 -10,-142 1,-142 C12,-142 19,-134 18,-126"/><path class="d" pathLength="1" d="M-13,-129 C-15,-124 -15,-120 -13,-116"/><path class="d" pathLength="1" d="M-6,-127 C-4,-129 -2,-129 0,-127"/><path class="d" pathLength="1" d="M8,-131 C10,-133 13,-133 15,-131"/><circle class="f" style="--i:14" cx="11" cy="-124" r="1.6"/><path class="d" pathLength="1" d="M15,-116 C16,-115 16,-114 15,-114"/><path class="d" pathLength="1" d="M-17,-84 C-25,-79 -30,-72 -28,-64 C-25,-61 -19,-62 -16,-66"/><path class="d" pathLength="1" d="M17,-84 C25,-88 30,-95 34,-102 C36,-105 37,-108 38,-111"/><path class="d" pathLength="1" d="M38,-111 C38,-113 38,-115 38,-117"/></g></g></svg></figure>
 
         <button class="toggle" type="button" aria-expanded="false" aria-controls="p03">
           <span>What I did</span>
@@ -634,21 +589,7 @@
       <path class="d" pathLength="1" style="--i:15" d="M690,120 C694,128 704,130 710,120" stroke-width="2.6"/>
     </g>
     <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl1)" font-size="22"><text x="44" y="46">before</text><text x="596" y="60">after</text></g>
-    <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl2)" font-size="20"><text x="286" y="316">the leak</text></g></g><rect width="760" height="500" filter="url(#inkGrain)" opacity=".32" style="mix-blend-mode:multiply"/><path class="floor" d="M28,452 C180,447 420,457 734,449"/><g class="fig" transform="translate(604,452) scale(1.45)"><g class="figm" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-      <ellipse class="sh" cx="0" cy="2" rx="26" ry="4"/>
-      <circle class="d" pathLength="1" cx="3" cy="-96" r="13"/>
-      <path class="d" pathLength="1" d="M-9,-101 C-5,-113 12,-114 16,-101"/>
-      <path class="d" pathLength="1" d="M3,-83 L2,-77"/>
-      <path class="d" pathLength="1" d="M-14,-77 C-15,-61 -13,-49 -10,-41 L12,-41 C15,-49 17,-61 16,-77 Z"/>
-      <path class="d" pathLength="1" d="M16,-73 C24,-70 22,-84 13,-88"/>
-      <path class="d" pathLength="1" d="M-14,-73 C-23,-66 -25,-56 -21,-47"/>
-      <circle class="d" pathLength="1" cx="-21" cy="-40" r="9"/>
-      <path class="d" pathLength="1" d="M-26,-33 L-33,-26"/>
-      <path class="d" pathLength="1" d="M-9,-41 L-13,-9"/>
-      <path class="d" pathLength="1" d="M9,-41 L13,-9"/>
-      <path class="d" pathLength="1" d="M-13,-9 L-21,-5"/>
-      <path class="d" pathLength="1" d="M13,-9 L21,-5"/>
-    </g></g></svg></figure>
+    <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl2)" font-size="20"><text x="286" y="316">the leak</text></g></g><rect width="760" height="500" filter="url(#inkGrain)" opacity=".32" style="mix-blend-mode:multiply"/><path class="floor" d="M28,452 C180,447 420,457 734,449"/><g class="fig" transform="translate(604,452) scale(0.92)"><g class="figm" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><ellipse class="sh" cx="0" cy="1" rx="24" ry="4"/><path class="d" pathLength="1" d="M-7,-44 C-9,-34 -10,-24 -11,-14 C-12,-9 -12,-6 -12,-3"/><path class="d" pathLength="1" d="M7,-44 C10,-35 11,-25 12,-15 C12,-10 12,-6 12,-3"/><path class="d" pathLength="1" d="M-12,-3 C-16,-2 -20,-1 -23,0 C-20,1 -16,1 -12,0"/><path class="d" pathLength="1" d="M12,-3 C17,-2 21,-1 24,0 C21,1 16,1 12,0"/><path class="d" pathLength="1" d="M-18,-86 C-21,-72 -21,-58 -19,-45 C-8,-42 8,-42 19,-45 C21,-58 21,-72 18,-86"/><path class="d" pathLength="1" d="M-18,-86 C-10,-90 -3,-91 0,-91 C3,-91 10,-90 18,-86"/><path class="d" pathLength="1" d="M-2,-90 C-3,-83 -3,-75 -1,-68"/><path class="d" pathLength="1" d="M3,-90 C4,-84 4,-77 2,-71"/><path class="d" pathLength="1" d="M-3,-92 C-3,-96 -3,-99 -3,-102"/><path class="d" pathLength="1" d="M6,-93 C6,-97 6,-100 6,-103"/><path class="d" pathLength="1" d="M-3,-104 C-9,-108 -13,-114 -13,-121 C-13,-131 -6,-138 3,-138 C13,-138 19,-131 19,-123"/><path class="d" pathLength="1" d="M19,-123 C20,-120 21,-118 19,-117 C21,-116 21,-114 19,-113"/><path class="d" pathLength="1" d="M19,-113 C20,-110 18,-108 15,-108 C13,-105 10,-104 7,-103"/><path class="d" pathLength="1" d="M7,-103 C2,-102 -1,-103 -3,-104"/><path class="d" pathLength="1" d="M-13,-124 C-16,-134 -10,-142 1,-142 C12,-142 19,-134 18,-126"/><path class="d" pathLength="1" d="M-13,-129 C-15,-124 -15,-120 -13,-116"/><path class="d" pathLength="1" d="M-6,-127 C-4,-129 -2,-129 0,-127"/><path class="d" pathLength="1" d="M8,-131 C10,-133 13,-133 15,-131"/><circle class="f" style="--i:14" cx="11" cy="-124" r="1.6"/><path class="d" pathLength="1" d="M15,-116 C16,-115 16,-114 15,-114"/><path class="d" pathLength="1" d="M-17,-84 C-24,-78 -28,-70 -30,-62 C-31,-58 -32,-55 -33,-52"/><path class="d" pathLength="1" d="M17,-84 C24,-90 27,-97 22,-104 C20,-107 17,-109 14,-110"/><circle class="d" pathLength="1" cx="-38" cy="-46" r="8"/><path class="d" pathLength="1" d="M-33,-52 L-30,-58"/></g></g></svg></figure>
 
         <button class="toggle" type="button" aria-expanded="false" aria-controls="p04">
           <span>What I did</span>
