@@ -180,25 +180,26 @@
 
   /* the drawing draws itself when the scene comes into view */
   /* scroll-scrubbed: every mark is a function of the scene's progress, so it draws and un-draws */
-  html.js .art svg .d{stroke-dasharray:1; stroke-dashoffset:calc(1 - clamp(0, calc((var(--p,0) - var(--t,0) * .5) / .45), 1))}
-  html.js .art svg .f{opacity:clamp(0, calc((var(--p,0) - var(--t,0) * .45 - .04) / .30), 1)}
+  html.js .art svg .d{stroke-dasharray:1; stroke-dashoffset:calc(1 - clamp(0, calc((var(--p,0) - var(--t,0) * .45) / .38), 1))}
+  html.js .art svg .f{opacity:clamp(0, calc((var(--p,0) - var(--t,0) * .40 - .03) / .25), 1)}
   .art svg .floor{fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round; opacity:.4}
-  html.js .art svg .figm{opacity:clamp(0, calc((var(--p,0) - .26) / .12), 1);
-    transform:translateX(calc((1 - clamp(0, calc((var(--p,0) - .26) / .24), 1)) * -40px))}
-  html.js .art svg .fig .sh{opacity:clamp(0, calc((var(--p,0) - .34) / .10), 1)}
-  html.js .art svg .wash{opacity:clamp(0, calc(var(--p,0) * 2 - .15), 1); animation:drift 11s ease-in-out infinite alternate}
-  html.js .art svg .fig{translate:calc((var(--p,0) - .45) * var(--tr,150px)) calc((var(--p,0) - .45) * -10px); rotate:calc((var(--p,0) - .45) * 2.5deg)}
-  html.js .art svg .stage{translate:0 calc((var(--p,0) - .5) * -12px)}
+      html.js .art svg .wash{opacity:clamp(0, calc(var(--p,0) * 2 - .15), 1); animation:drift 11s ease-in-out infinite alternate}
+    html.js .art svg .stage{translate:0 calc((var(--p,0) - .5) * -12px)}
   @keyframes drift{from{translate:0 0}to{translate:6px -4px}}
 
   @media (prefers-reduced-motion: reduce){
     .art svg .d{stroke-dashoffset:0 !important; animation:none !important}
     .art svg .f{opacity:1 !important; animation:none !important}
-    .art svg .figm{opacity:1 !important; transform:none !important; animation:none !important}
-    .art svg .fig .sh{opacity:1 !important; animation:none !important}
-    .art svg .fig, .art svg .stage, .art svg .wash{translate:none !important; rotate:none !important; animation:none !important; opacity:1 !important}
+    .art svg .stage, .art svg .wash{translate:none !important; rotate:none !important; animation:none !important; opacity:1 !important}
   }
 
+  /* the walker: one drawn person, fixed to the viewport, on the page's floor line */
+  .walker{position:fixed; left:0; top:0; width:0; height:0; z-index:6; pointer-events:none;
+    transform:translate3d(-200px,-300px,0); will-change:transform}
+  .walker svg{position:absolute; left:-60px; top:-152px; width:120px; height:160px; overflow:visible;
+    fill:none; stroke:var(--ink); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round}
+  .walker .leg{transform-origin:0 -44px}
+  @media (prefers-reduced-motion: reduce){ .walker{transition:none} }
   .art{margin:20px calc(-1 * var(--pad)) 2px}
   .art svg{display:block; width:100%; height:auto; border-radius:10px; background:#F7F1E3}
   .ink-defs{position:absolute; width:0; height:0; overflow:hidden}
@@ -342,7 +343,7 @@
           <q>Publishers still issue credentials on paper. Take the publisher side and make it software.</q>
         </div>
 
-        <figure class="art"><svg viewBox="0 0 760 500" role="img" aria-label="A hand-drawn scene: before and after, with the same figure walking through it"><rect width="760" height="500" fill="var(--art-bg)"/><rect width="760" height="500" fill="url(#surface-1)"/><g class="stage" transform="translate(40,-6) scale(0.9)"><g class="wash" filter="url(#inkWash)">
+        <figure class="art"><svg viewBox="0 0 760 500" role="img" aria-label="A hand-drawn scene: before and after, with the same figure walking through it"><rect width="760" height="500" fill="var(--art-bg)"/><rect width="760" height="500" fill="url(#surface-1)"/><g class="stage" transform="translate(40,-40) scale(0.78)"><g class="wash" filter="url(#inkWash)">
       <path class="f" style="--i:0" d="M34,230 C40,140 128,96 206,118 C284,140 312,216 294,286 C276,356 168,386 92,358 C42,340 28,294 34,230 Z" fill="var(--wash-a)" opacity=".72"/>
       <path class="f" style="--i:1" d="M470,240 C466,152 560,100 638,120 C716,140 742,222 724,292 C706,364 602,388 528,362 C478,346 472,300 470,240 Z" fill="var(--wash-b)" opacity=".68"/>
     </g><g filter="url(#inkWobble)" fill="none" stroke="var(--ink)" strokeLinecap="round" strokeLinejoin="round" stroke-width="3.4">
@@ -378,7 +379,7 @@
       <path class="f" style="--i:20" d="M512,348 L604,344 L608,380 L516,384 Z" fill="var(--tan)"/>
     </g>
     <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl1)" font-size="22"><text x="36" y="92">before</text><text x="482" y="84">after</text></g>
-    <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl2)" font-size="20"><text x="528" y="370">paid</text></g></g><rect width="760" height="500" filter="url(#inkGrain)" opacity=".32" style="mix-blend-mode:multiply"/><path class="floor" d="M28,452 C180,447 420,457 734,449"/><g class="fig" transform="translate(452,452) scale(0.92)"><g class="figm" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><ellipse class="sh" cx="0" cy="1" rx="24" ry="4"/><path class="d" pathLength="1" d="M-7,-44 C-9,-34 -10,-24 -11,-14 C-12,-9 -12,-6 -12,-3"/><path class="d" pathLength="1" d="M7,-44 C10,-35 11,-25 12,-15 C12,-10 12,-6 12,-3"/><path class="d" pathLength="1" d="M-12,-3 C-16,-2 -20,-1 -23,0 C-20,1 -16,1 -12,0"/><path class="d" pathLength="1" d="M12,-3 C17,-2 21,-1 24,0 C21,1 16,1 12,0"/><path class="d" pathLength="1" d="M-18,-86 C-21,-72 -21,-58 -19,-45 C-8,-42 8,-42 19,-45 C21,-58 21,-72 18,-86"/><path class="d" pathLength="1" d="M-18,-86 C-10,-90 -3,-91 0,-91 C3,-91 10,-90 18,-86"/><path class="d" pathLength="1" d="M-2,-90 C-3,-83 -3,-75 -1,-68"/><path class="d" pathLength="1" d="M3,-90 C4,-84 4,-77 2,-71"/><path class="d" pathLength="1" d="M-3,-92 C-3,-96 -3,-99 -3,-102"/><path class="d" pathLength="1" d="M6,-93 C6,-97 6,-100 6,-103"/><path class="d" pathLength="1" d="M-3,-104 C-9,-108 -13,-114 -13,-121 C-13,-131 -6,-138 3,-138 C13,-138 19,-131 19,-123"/><path class="d" pathLength="1" d="M19,-123 C20,-120 21,-118 19,-117 C21,-116 21,-114 19,-113"/><path class="d" pathLength="1" d="M19,-113 C20,-110 18,-108 15,-108 C13,-105 10,-104 7,-103"/><path class="d" pathLength="1" d="M7,-103 C2,-102 -1,-103 -3,-104"/><path class="d" pathLength="1" d="M-13,-124 C-16,-134 -10,-142 1,-142 C12,-142 19,-134 18,-126"/><path class="d" pathLength="1" d="M-13,-129 C-15,-124 -15,-120 -13,-116"/><path class="d" pathLength="1" d="M-6,-127 C-4,-129 -2,-129 0,-127"/><path class="d" pathLength="1" d="M8,-131 C10,-133 13,-133 15,-131"/><circle class="f" style="--i:14" cx="11" cy="-124" r="1.6"/><path class="d" pathLength="1" d="M15,-116 C16,-115 16,-114 15,-114"/><path class="d" pathLength="1" d="M-17,-84 C-24,-79 -27,-72 -26,-65 C-25,-62 -25,-60 -26,-58"/><path class="d" pathLength="1" d="M17,-84 C24,-80 29,-74 32,-68 C33,-65 34,-63 35,-61"/><rect class="f" style="--i:15" x="32" y="-76" width="26" height="18" rx="1.5" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2.4"/><path class="d" pathLength="1" d="M32,-76 L45,-65 L58,-76"/></g></g></svg></figure>
+    <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl2)" font-size="20"><text x="528" y="370">paid</text></g></g><rect width="760" height="500" filter="url(#inkGrain)" opacity=".32" style="mix-blend-mode:multiply"/><path class="floor" d="M28,452 C180,447 420,457 734,449"/></svg></figure>
 
         <button class="toggle" type="button" aria-expanded="false" aria-controls="p01">
           <span>What I did</span>
@@ -414,7 +415,7 @@
           <q>Getting a worker set up takes over five minutes of typing before the app does anything for them. Get that down.</q>
         </div>
 
-        <figure class="art"><svg viewBox="0 0 760 500" role="img" aria-label="A hand-drawn scene: before and after, with the same figure walking through it"><rect width="760" height="500" fill="var(--art-bg)"/><rect width="760" height="500" fill="url(#surface-2)"/><g class="stage" transform="translate(40,-6) scale(0.9)"><g class="wash" filter="url(#inkWash)">
+        <figure class="art"><svg viewBox="0 0 760 500" role="img" aria-label="A hand-drawn scene: before and after, with the same figure walking through it"><rect width="760" height="500" fill="var(--art-bg)"/><rect width="760" height="500" fill="url(#surface-2)"/><g class="stage" transform="translate(40,-40) scale(0.78)"><g class="wash" filter="url(#inkWash)">
       <path class="f" style="--i:0" d="M34,230 C40,140 128,96 206,118 C284,140 312,216 294,286 C276,356 168,386 92,358 C42,340 28,294 34,230 Z" fill="var(--wash-a)" opacity=".72"/>
       <path class="f" style="--i:1" d="M470,240 C466,152 560,100 638,120 C716,140 742,222 724,292 C706,364 602,388 528,362 C478,346 472,300 470,240 Z" fill="var(--wash-b)" opacity=".68"/>
     </g><g filter="url(#inkWobble)" fill="none" stroke="var(--ink)" strokeLinecap="round" strokeLinejoin="round" stroke-width="3.4">
@@ -459,7 +460,7 @@
       <path class="d" pathLength="1" style="--i:20" d="M726,338 L726,354 L738,360" stroke-width="2.8"/>
     </g>
     <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl1)" font-size="22"><text x="42" y="42">before</text><text x="622" y="72">after</text></g>
-    <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl2)" font-size="20"><text x="126" y="44">5 min +</text><text x="694" y="372" text-anchor="end">under 2 min</text></g></g><rect width="760" height="500" filter="url(#inkGrain)" opacity=".32" style="mix-blend-mode:multiply"/><path class="floor" d="M28,452 C180,447 420,457 734,449"/><g class="fig" transform="translate(300,452) scale(0.92)"><g class="figm" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><ellipse class="sh" cx="0" cy="1" rx="24" ry="4"/><path class="d" pathLength="1" d="M-7,-44 C-9,-34 -10,-24 -11,-14 C-12,-9 -12,-6 -12,-3"/><path class="d" pathLength="1" d="M7,-44 C10,-35 11,-25 12,-15 C12,-10 12,-6 12,-3"/><path class="d" pathLength="1" d="M-12,-3 C-16,-2 -20,-1 -23,0 C-20,1 -16,1 -12,0"/><path class="d" pathLength="1" d="M12,-3 C17,-2 21,-1 24,0 C21,1 16,1 12,0"/><path class="d" pathLength="1" d="M-18,-86 C-21,-72 -21,-58 -19,-45 C-8,-42 8,-42 19,-45 C21,-58 21,-72 18,-86"/><path class="d" pathLength="1" d="M-18,-86 C-10,-90 -3,-91 0,-91 C3,-91 10,-90 18,-86"/><path class="d" pathLength="1" d="M-2,-90 C-3,-83 -3,-75 -1,-68"/><path class="d" pathLength="1" d="M3,-90 C4,-84 4,-77 2,-71"/><path class="d" pathLength="1" d="M-3,-92 C-3,-96 -3,-99 -3,-102"/><path class="d" pathLength="1" d="M6,-93 C6,-97 6,-100 6,-103"/><path class="d" pathLength="1" d="M-3,-104 C-9,-108 -13,-114 -13,-121 C-13,-131 -6,-138 3,-138 C13,-138 19,-131 19,-123"/><path class="d" pathLength="1" d="M19,-123 C20,-120 21,-118 19,-117 C21,-116 21,-114 19,-113"/><path class="d" pathLength="1" d="M19,-113 C20,-110 18,-108 15,-108 C13,-105 10,-104 7,-103"/><path class="d" pathLength="1" d="M7,-103 C2,-102 -1,-103 -3,-104"/><path class="d" pathLength="1" d="M-13,-124 C-16,-134 -10,-142 1,-142 C12,-142 19,-134 18,-126"/><path class="d" pathLength="1" d="M-13,-129 C-15,-124 -15,-120 -13,-116"/><path class="d" pathLength="1" d="M-6,-127 C-4,-129 -2,-129 0,-127"/><path class="d" pathLength="1" d="M8,-131 C10,-133 13,-133 15,-131"/><circle class="f" style="--i:14" cx="11" cy="-124" r="1.6"/><path class="d" pathLength="1" d="M15,-116 C16,-115 16,-114 15,-114"/><path class="d" pathLength="1" d="M-17,-84 C-24,-79 -27,-72 -27,-64 C-26,-61 -27,-59 -28,-57"/><path class="d" pathLength="1" d="M17,-84 C24,-80 27,-72 24,-64 C22,-61 20,-60 18,-60"/><rect class="f" style="--i:15" x="4" y="-78" width="30" height="22" rx="1.5" transform="rotate(-6 19 -67)" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2.4"/><path class="d" pathLength="1" d="M9,-71 L29,-73"/><path class="d" pathLength="1" d="M9,-65 L26,-67"/></g></g></svg></figure>
+    <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl2)" font-size="20"><text x="126" y="44">5 min +</text><text x="694" y="372" text-anchor="end">under 2 min</text></g></g><rect width="760" height="500" filter="url(#inkGrain)" opacity=".32" style="mix-blend-mode:multiply"/><path class="floor" d="M28,452 C180,447 420,457 734,449"/></svg></figure>
 
         <button class="toggle" type="button" aria-expanded="false" aria-controls="p02">
           <span>What I did</span>
@@ -495,7 +496,7 @@
           <q>We are stuck at 8,000 users and growth is flat. What do we do?</q>
         </div>
 
-        <figure class="art"><svg viewBox="0 0 760 500" role="img" aria-label="A hand-drawn scene: before and after, with the same figure walking through it"><rect width="760" height="500" fill="var(--art-bg)"/><rect width="760" height="500" fill="url(#surface-3)"/><g class="stage" transform="translate(40,-6) scale(0.9)"><g class="wash" filter="url(#inkWash)">
+        <figure class="art"><svg viewBox="0 0 760 500" role="img" aria-label="A hand-drawn scene: before and after, with the same figure walking through it"><rect width="760" height="500" fill="var(--art-bg)"/><rect width="760" height="500" fill="url(#surface-3)"/><g class="stage" transform="translate(40,-40) scale(0.78)"><g class="wash" filter="url(#inkWash)">
       <path class="f" style="--i:0" d="M34,230 C40,140 128,96 206,118 C284,140 312,216 294,286 C276,356 168,386 92,358 C42,340 28,294 34,230 Z" fill="var(--wash-a)" opacity=".72"/>
       <path class="f" style="--i:1" d="M470,240 C466,152 560,100 638,120 C716,140 742,222 724,292 C706,364 602,388 528,362 C478,346 472,300 470,240 Z" fill="var(--wash-b)" opacity=".68"/>
     </g><g filter="url(#inkWobble)" fill="none" stroke="var(--ink)" strokeLinecap="round" strokeLinejoin="round" stroke-width="3.4">
@@ -521,7 +522,7 @@
     <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl2)" font-size="21">
       <text x="88" y="330">8,000</text><text x="642" y="76">24,000</text><text x="360" y="320">900 from referrals</text>
     </g>
-    <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl2)" font-size="15"><text x="70" y="40">flat, then not flat</text></g></g><rect width="760" height="500" filter="url(#inkGrain)" opacity=".32" style="mix-blend-mode:multiply"/><path class="floor" d="M28,452 C180,447 420,457 734,449"/><g class="fig" transform="translate(470,452) scale(0.92)"><g class="figm" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><ellipse class="sh" cx="0" cy="1" rx="24" ry="4"/><path class="d" pathLength="1" d="M-7,-44 C-9,-34 -10,-24 -11,-14 C-12,-9 -12,-6 -12,-3"/><path class="d" pathLength="1" d="M7,-44 C10,-35 11,-25 12,-15 C12,-10 12,-6 12,-3"/><path class="d" pathLength="1" d="M-12,-3 C-16,-2 -20,-1 -23,0 C-20,1 -16,1 -12,0"/><path class="d" pathLength="1" d="M12,-3 C17,-2 21,-1 24,0 C21,1 16,1 12,0"/><path class="d" pathLength="1" d="M-18,-86 C-21,-72 -21,-58 -19,-45 C-8,-42 8,-42 19,-45 C21,-58 21,-72 18,-86"/><path class="d" pathLength="1" d="M-18,-86 C-10,-90 -3,-91 0,-91 C3,-91 10,-90 18,-86"/><path class="d" pathLength="1" d="M-2,-90 C-3,-83 -3,-75 -1,-68"/><path class="d" pathLength="1" d="M3,-90 C4,-84 4,-77 2,-71"/><path class="d" pathLength="1" d="M-3,-92 C-3,-96 -3,-99 -3,-102"/><path class="d" pathLength="1" d="M6,-93 C6,-97 6,-100 6,-103"/><path class="d" pathLength="1" d="M-3,-104 C-9,-108 -13,-114 -13,-121 C-13,-131 -6,-138 3,-138 C13,-138 19,-131 19,-123"/><path class="d" pathLength="1" d="M19,-123 C20,-120 21,-118 19,-117 C21,-116 21,-114 19,-113"/><path class="d" pathLength="1" d="M19,-113 C20,-110 18,-108 15,-108 C13,-105 10,-104 7,-103"/><path class="d" pathLength="1" d="M7,-103 C2,-102 -1,-103 -3,-104"/><path class="d" pathLength="1" d="M-13,-124 C-16,-134 -10,-142 1,-142 C12,-142 19,-134 18,-126"/><path class="d" pathLength="1" d="M-13,-129 C-15,-124 -15,-120 -13,-116"/><path class="d" pathLength="1" d="M-6,-127 C-4,-129 -2,-129 0,-127"/><path class="d" pathLength="1" d="M8,-131 C10,-133 13,-133 15,-131"/><circle class="f" style="--i:14" cx="11" cy="-124" r="1.6"/><path class="d" pathLength="1" d="M15,-116 C16,-115 16,-114 15,-114"/><path class="d" pathLength="1" d="M-17,-84 C-25,-79 -30,-72 -28,-64 C-25,-61 -19,-62 -16,-66"/><path class="d" pathLength="1" d="M17,-84 C25,-88 30,-95 34,-102 C36,-105 37,-108 38,-111"/><path class="d" pathLength="1" d="M38,-111 C38,-113 38,-115 38,-117"/></g></g></svg></figure>
+    <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl2)" font-size="15"><text x="70" y="40">flat, then not flat</text></g></g><rect width="760" height="500" filter="url(#inkGrain)" opacity=".32" style="mix-blend-mode:multiply"/><path class="floor" d="M28,452 C180,447 420,457 734,449"/></svg></figure>
 
         <button class="toggle" type="button" aria-expanded="false" aria-controls="p03">
           <span>What I did</span>
@@ -558,7 +559,7 @@
           <q>We pay too much for each user and lose too many of them. Find out where it goes wrong.</q>
         </div>
 
-        <figure class="art"><svg viewBox="0 0 760 500" role="img" aria-label="A hand-drawn scene: before and after, with the same figure walking through it"><rect width="760" height="500" fill="var(--art-bg)"/><rect width="760" height="500" fill="url(#surface-4)"/><g class="stage" transform="translate(40,-6) scale(0.9)"><g class="wash" filter="url(#inkWash)">
+        <figure class="art"><svg viewBox="0 0 760 500" role="img" aria-label="A hand-drawn scene: before and after, with the same figure walking through it"><rect width="760" height="500" fill="var(--art-bg)"/><rect width="760" height="500" fill="url(#surface-4)"/><g class="stage" transform="translate(40,-40) scale(0.78)"><g class="wash" filter="url(#inkWash)">
       <path class="f" style="--i:0" d="M34,230 C40,140 128,96 206,118 C284,140 312,216 294,286 C276,356 168,386 92,358 C42,340 28,294 34,230 Z" fill="var(--wash-a)" opacity=".72"/>
       <path class="f" style="--i:1" d="M470,240 C466,152 560,100 638,120 C716,140 742,222 724,292 C706,364 602,388 528,362 C478,346 472,300 470,240 Z" fill="var(--wash-b)" opacity=".68"/>
     </g><g filter="url(#inkWobble)" fill="none" stroke="var(--ink)" strokeLinecap="round" strokeLinejoin="round" stroke-width="3.4">
@@ -589,7 +590,7 @@
       <path class="d" pathLength="1" style="--i:15" d="M690,120 C694,128 704,130 710,120" stroke-width="2.6"/>
     </g>
     <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl1)" font-size="22"><text x="44" y="46">before</text><text x="596" y="60">after</text></g>
-    <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl2)" font-size="20"><text x="286" y="316">the leak</text></g></g><rect width="760" height="500" filter="url(#inkGrain)" opacity=".32" style="mix-blend-mode:multiply"/><path class="floor" d="M28,452 C180,447 420,457 734,449"/><g class="fig" transform="translate(508,452) scale(0.92)"><g class="figm" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><ellipse class="sh" cx="0" cy="1" rx="24" ry="4"/><path class="d" pathLength="1" d="M-7,-44 C-9,-34 -10,-24 -11,-14 C-12,-9 -12,-6 -12,-3"/><path class="d" pathLength="1" d="M7,-44 C10,-35 11,-25 12,-15 C12,-10 12,-6 12,-3"/><path class="d" pathLength="1" d="M-12,-3 C-16,-2 -20,-1 -23,0 C-20,1 -16,1 -12,0"/><path class="d" pathLength="1" d="M12,-3 C17,-2 21,-1 24,0 C21,1 16,1 12,0"/><path class="d" pathLength="1" d="M-18,-86 C-21,-72 -21,-58 -19,-45 C-8,-42 8,-42 19,-45 C21,-58 21,-72 18,-86"/><path class="d" pathLength="1" d="M-18,-86 C-10,-90 -3,-91 0,-91 C3,-91 10,-90 18,-86"/><path class="d" pathLength="1" d="M-2,-90 C-3,-83 -3,-75 -1,-68"/><path class="d" pathLength="1" d="M3,-90 C4,-84 4,-77 2,-71"/><path class="d" pathLength="1" d="M-3,-92 C-3,-96 -3,-99 -3,-102"/><path class="d" pathLength="1" d="M6,-93 C6,-97 6,-100 6,-103"/><path class="d" pathLength="1" d="M-3,-104 C-9,-108 -13,-114 -13,-121 C-13,-131 -6,-138 3,-138 C13,-138 19,-131 19,-123"/><path class="d" pathLength="1" d="M19,-123 C20,-120 21,-118 19,-117 C21,-116 21,-114 19,-113"/><path class="d" pathLength="1" d="M19,-113 C20,-110 18,-108 15,-108 C13,-105 10,-104 7,-103"/><path class="d" pathLength="1" d="M7,-103 C2,-102 -1,-103 -3,-104"/><path class="d" pathLength="1" d="M-13,-124 C-16,-134 -10,-142 1,-142 C12,-142 19,-134 18,-126"/><path class="d" pathLength="1" d="M-13,-129 C-15,-124 -15,-120 -13,-116"/><path class="d" pathLength="1" d="M-6,-127 C-4,-129 -2,-129 0,-127"/><path class="d" pathLength="1" d="M8,-131 C10,-133 13,-133 15,-131"/><circle class="f" style="--i:14" cx="11" cy="-124" r="1.6"/><path class="d" pathLength="1" d="M15,-116 C16,-115 16,-114 15,-114"/><path class="d" pathLength="1" d="M-17,-84 C-24,-78 -28,-70 -30,-62 C-31,-58 -32,-55 -33,-52"/><path class="d" pathLength="1" d="M17,-84 C24,-90 27,-97 22,-104 C20,-107 17,-109 14,-110"/><circle class="d" pathLength="1" cx="-38" cy="-46" r="8"/><path class="d" pathLength="1" d="M-33,-52 L-30,-58"/></g></g></svg></figure>
+    <g font-family="Georgia,serif" font-style="italic" fill="var(--lbl2)" font-size="20"><text x="286" y="316">the leak</text></g></g><rect width="760" height="500" filter="url(#inkGrain)" opacity=".32" style="mix-blend-mode:multiply"/><path class="floor" d="M28,452 C180,447 420,457 734,449"/></svg></figure>
 
         <button class="toggle" type="button" aria-expanded="false" aria-controls="p04">
           <span>What I did</span>
@@ -657,6 +658,8 @@
     </div>
   </section>
 </main>
+
+<div class="walker" aria-hidden="true"><svg viewBox="-60 -152 120 160" focusable="false"><g class="walkerBody"><ellipse class="sh" cx="0" cy="1" rx="22" ry="4" fill="var(--ink)" opacity=".10" stroke="none"/><g class="leg legA"><path d="M-7,-44 C-9,-34 -10,-24 -11,-14 C-12,-9 -12,-6 -12,-3"/><path d="M-12,-3 C-16,-2 -20,-1 -23,0 C-20,1 -16,1 -12,0"/></g><g class="leg legB"><path d="M7,-44 C10,-35 11,-25 12,-15 C12,-10 12,-6 12,-3"/><path d="M12,-3 C17,-2 21,-1 24,0 C21,1 16,1 12,0"/></g><path d="M-18,-86 C-21,-72 -21,-58 -19,-45 C-8,-42 8,-42 19,-45 C21,-58 21,-72 18,-86"/><path d="M-18,-86 C-10,-90 -3,-91 0,-91 C3,-91 10,-90 18,-86"/><path d="M-2,-90 C-3,-83 -3,-75 -1,-68"/><path d="M3,-90 C4,-84 4,-77 2,-71"/><path d="M-3,-92 C-3,-96 -3,-99 -3,-102"/><path d="M6,-93 C6,-97 6,-100 6,-103"/><path d="M-3,-104 C-9,-108 -13,-114 -13,-121 C-13,-131 -6,-138 3,-138 C13,-138 19,-131 19,-123"/><path d="M19,-123 C20,-120 21,-118 19,-117 C21,-116 21,-114 19,-113"/><path d="M19,-113 C20,-110 18,-108 15,-108 C13,-105 10,-104 7,-103"/><path d="M7,-103 C2,-102 -1,-103 -3,-104"/><path d="M-13,-124 C-16,-134 -10,-142 1,-142 C12,-142 19,-134 18,-126"/><path d="M-13,-129 C-15,-124 -15,-120 -13,-116"/><path d="M-6,-127 C-4,-129 -2,-129 0,-127"/><path d="M8,-131 C10,-133 13,-133 15,-131"/><circle cx="11" cy="-124" r="1.6" fill="var(--ink)" stroke="none"/><path d="M15,-116 C16,-115 16,-114 15,-114"/><path d="M-17,-84 C-24,-79 -27,-72 -26,-65 C-25,-62 -25,-60 -26,-58"/><path d="M17,-84 C24,-80 29,-74 32,-68 C33,-65 34,-63 35,-61"/><path d="M30,-78 L58,-78 L58,-58 L30,-58 Z" fill="var(--paper)" stroke-width="2.4"/><path d="M30,-78 L44,-68 L58,-78" stroke-width="2.4"/></g></svg></div>
 
 <footer>
   <div class="wrap">
@@ -733,8 +736,54 @@
         sc.style.setProperty('--p', p.toFixed(3));
         if (p > 0.04) sc.classList.add('in');
       });
+      walk(vh);
       ticking = false;
     }
+
+    // the walker: one drawn person on the page's floor line, driven by whole-document progress
+    var walker = document.querySelector('.walker');
+    var legA = document.querySelector('.walker .legA');
+    var legB = document.querySelector('.walker .legB');
+    function walk(vh) {
+      if (!walker) return;
+      var W = window.innerWidth, narrow = W < 720;
+      var xMin = narrow ? W * 0.18 : W * 0.12;
+      var xMax = narrow ? W * 0.93 : W * 0.90;
+
+      // scene anchors: floor line and centre of each scene, in viewport coordinates
+      var f = [], c = [];
+      progScenes.forEach(function (sc) {
+        var art = sc.querySelector('.art') || sc;
+        var fl = art.querySelector('.floor');
+        var r = fl ? fl.getBoundingClientRect() : art.getBoundingClientRect();
+        var b = sc.getBoundingClientRect();
+        f.push(r.top + 2);
+        c.push(b.top + b.height / 2);
+      });
+      var n = f.length;
+      if (!n) return;
+
+      // pv: 0 at the first scene's centre, 1 at the last
+      var pv = (c[0] === c[n - 1]) ? 0 : (vh * 0.5 - c[0]) / (c[n - 1] - c[0]);
+      pv = Math.max(0, Math.min(1, pv));
+
+      var segs = n - 1, t = pv * segs, i = Math.min(segs - 1, Math.floor(t)), lt = t - i;
+      var x, y;
+      if (pv <= 0) { x = xMin; y = f[0]; }
+      else if (pv >= 1) { x = xMax; y = f[n - 1]; }
+      else if (lt < 0.62) { x = xMin + (lt / 0.62) * (xMax - xMin); y = f[i]; }
+      else { x = xMax; y = f[i] + ((lt - 0.62) / 0.38) * (f[i + 1] - f[i]); }
+
+      var aw = (progScenes[0].querySelector('.art') || progScenes[0]).getBoundingClientRect().width || 824;
+      var sc = Math.max(0.44, Math.min(1, (aw / 824) * 0.95));
+      walker.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + sc + ')';
+      if (!reduce && legA && legB) {
+        var swing = Math.sin(pv * 46) * 13;
+        legA.style.transform = 'rotate(' + swing.toFixed(2) + 'deg)';
+        legB.style.transform = 'rotate(' + (-swing).toFixed(2) + 'deg)';
+      }
+    }
+
     function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
