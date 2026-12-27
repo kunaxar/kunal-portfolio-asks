@@ -160,7 +160,16 @@
   /* the walker, inside the scene, on the scene's own ground */
   .actor{position:absolute;left:0;bottom:var(--floor);height:var(--walker);z-index:7;
     transform:translate3d(calc(var(--wx,0) * 1px),calc(var(--bob,0) * 1px),0);will-change:transform}
-  .actor img{position:absolute;left:0;bottom:0;display:block;height:100%;width:auto}
+  .actor img{position:absolute;left:0;bottom:0;display:block;height:100%;width:auto;
+    filter:saturate(.95) contrast(.97)}
+  .actor::after{content:"";position:absolute;left:6%;right:6%;bottom:-1.5%;height:13%;z-index:-1;
+    background:radial-gradient(50% 50% at 50% 50%,rgba(58,48,34,.42),rgba(58,48,34,.16) 55%,rgba(58,48,34,0) 78%);
+    filter:blur(3px)}
+  .actor::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:110px 110px;
+    -webkit-mask-image:var(--grain);-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat;
+    mask-image:var(--grain);mask-size:100% 100%;mask-repeat:no-repeat}
   .actor .body{clip-path:inset(0 0 33% 0)}
   .actor .foot{clip-path:inset(64% 0 0 0);transform-origin:50% 62%;
     transform:translateY(calc(var(--fy,0) * 1px)) rotate(calc(var(--fr,0) * 1deg))}
@@ -169,9 +178,11 @@
     bottom:calc(var(--walker) + 6vh);max-width:660px}
   .copy::before{content:"";position:absolute;z-index:-1;pointer-events:none;
     inset:-11vh -8vw -6vh -9vw;background:rgba(245,242,234,.99);filter:blur(50px)}
-  .scene .meta{display:flex;flex-wrap:wrap;gap:0 8px;align-items:center;
+  .scene .meta{position:relative;display:flex;flex-wrap:wrap;gap:0 8px;align-items:center;
     font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
     color:var(--muted);margin:0 0 11px}
+  .scene .meta::before{content:"";position:absolute;z-index:-1;inset:-9px -16px;
+    background:rgba(245,242,234,.86);filter:blur(11px);border-radius:8px}
   .scene .meta .idx{color:var(--ink)}
   .scene .meta .dot{opacity:.45}
   .ask{margin:0 0 13px}
@@ -272,10 +283,11 @@
     background-size:260px 260px}
 
   @media (max-width:720px){
-    :root{--track:460svh;--walker:17vh;--floor:2vh}
+    :root{--track:460svh;--walker:15vh;--floor:4.5vh}
+    .l1,.l2,.l3{scale:1.04}
     .layer{inset:0}
     .copy{bottom:calc(var(--walker) + 3vh);left:18px;right:18px;max-width:none}
-    .copy::before{inset:-5vh -6vw}
+    .copy::before{inset:-9vh -8vw -5vh -9vw;filter:blur(44px)}
     .scene .meta{font-size:10.5px;gap:0 6px}
     .scene .meta .dot{display:none}
     .ask q{font-size:clamp(19px,5.6vw,26px)}
@@ -389,7 +401,7 @@
       <div class="shade"></div>
       <div class="act a1"><span class="ring"></span><span class="wax"></span></div>
       <canvas class="motes" aria-hidden="true"></canvas>
-      <div class="actor" aria-hidden="true"><img class="body" src="assets/w1.webp" alt="" /><img class="foot" src="assets/w1.webp" alt="" /></div>
+      <div class="actor" aria-hidden="true" style="--grain:url(assets/w1.webp)"><img class="body" src="assets/w1.webp" alt="" /><img class="foot" src="assets/w1.webp" alt="" /></div>
       <div class="copy">
         <div class="meta"><span class="idx">01</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Lumber · BuilderFAX</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Publisher workbench</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>2026</span></div>
         <div class="ask"><span class="who">The ask</span><q>Publishers still issue credentials on paper. Take the publisher side and make it software.</q></div>
@@ -413,7 +425,7 @@
           <span class="tick" style="left:14%;top:52%"></span><span class="tick" style="left:14%;top:66%"></span></div>
       </div></div>
       <canvas class="motes" aria-hidden="true"></canvas>
-      <div class="actor" aria-hidden="true"><img class="body" src="assets/w2.webp" alt="" /><img class="foot" src="assets/w2.webp" alt="" /></div>
+      <div class="actor" aria-hidden="true" style="--grain:url(assets/w2.webp)"><img class="body" src="assets/w2.webp" alt="" /><img class="foot" src="assets/w2.webp" alt="" /></div>
       <div class="copy">
         <div class="meta"><span class="idx">02</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Lumber · BuilderFAX</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Profile setup</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>2026</span></div>
         <div class="ask"><span class="who">The ask</span><q>Getting a worker set up takes over five minutes of typing before the app does anything for them. Get that down.</q></div>
@@ -432,7 +444,7 @@
       <div class="shade"></div>
       <div class="act a3"><div class="fill"></div></div>
       <canvas class="motes" aria-hidden="true"></canvas>
-      <div class="actor" aria-hidden="true"><img class="body" src="assets/w3.webp" alt="" /><img class="foot" src="assets/w3.webp" alt="" /></div>
+      <div class="actor" aria-hidden="true" style="--grain:url(assets/w3.webp)"><img class="body" src="assets/w3.webp" alt="" /><img class="foot" src="assets/w3.webp" alt="" /></div>
       <div class="copy">
         <div class="meta"><span class="idx">03</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Lumber · Consumer app</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Growth</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>2026</span></div>
         <div class="ask"><span class="who">The ask</span><q>We are stuck at 8,000 users and growth is flat. What do we do?</q></div>
@@ -458,7 +470,7 @@
         <span class="coin"></span><span class="coin"></span><span class="coin"></span><span class="coin"></span>
       </div>
       <canvas class="motes" aria-hidden="true"></canvas>
-      <div class="actor" aria-hidden="true"><img class="body" src="assets/w4.webp" alt="" /><img class="foot" src="assets/w4.webp" alt="" /></div>
+      <div class="actor" aria-hidden="true" style="--grain:url(assets/w4.webp)"><img class="body" src="assets/w4.webp" alt="" /><img class="foot" src="assets/w4.webp" alt="" /></div>
       <div class="copy">
         <div class="meta"><span class="idx">04</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Emendo AI</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Acquisition and retention</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>2025</span></div>
         <div class="ask"><span class="who">The ask</span><q>We pay too much for each user and lose too many of them. Find out where it goes wrong.</q></div>
