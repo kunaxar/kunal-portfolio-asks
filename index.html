@@ -180,8 +180,8 @@
 
   /* the drawing draws itself when the scene comes into view */
   /* scroll-scrubbed: every mark is a function of the scene's progress, so it draws and un-draws */
-  html.js .art svg .d{stroke-dasharray:1; stroke-dashoffset:calc(1 - clamp(0, calc((var(--p,0) - var(--i,0) * .045) / .30), 1))}
-  html.js .art svg .f{opacity:clamp(0, calc((var(--p,0) - var(--i,0) * .045 - .06) / .10), 1)}
+  html.js .art svg .d{stroke-dasharray:1; stroke-dashoffset:calc(1 - clamp(0, calc((var(--p,0) - var(--t,0) * .5) / .45), 1))}
+  html.js .art svg .f{opacity:clamp(0, calc((var(--p,0) - var(--t,0) * .45 - .04) / .30), 1)}
   .art svg .floor{fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round; opacity:.4}
   html.js .art svg .figm{opacity:clamp(0, calc((var(--p,0) - .26) / .12), 1);
     transform:translateX(calc((1 - clamp(0, calc((var(--p,0) - .26) / .24), 1)) * -40px))}
@@ -710,13 +710,25 @@
 
     // scroll progress per scene drives the figure and the wash
     var progScenes = [].slice.call(document.querySelectorAll('article.scene'));
+    // stagger is normalised per scene so the last mark lands exactly at p = 1
+    progScenes.forEach(function (sc) {
+      var marks = [].slice.call(sc.querySelectorAll('[style*="--i:"]'));
+      var n = 0;
+      marks.forEach(function (m) { var v = parseInt((m.getAttribute('style') || '').match(/--i:\s*(\d+)/) ? (m.getAttribute('style') || '').match(/--i:\s*(\d+)/)[1] : '0', 10); if (v > n) n = v; });
+      if (!n) n = 1;
+      marks.forEach(function (m) {
+        var v = parseInt((m.getAttribute('style') || '').match(/--i:\s*(\d+)/) ? (m.getAttribute('style') || '').match(/--i:\s*(\d+)/)[1] : '0', 10);
+        m.style.setProperty('--t', (v / n).toFixed(4));
+      });
+    });
+
     var ticking = false;
     function paint() {
       var vh = window.innerHeight || 800;
       progScenes.forEach(function (sc) {
         var art = sc.querySelector('.art') || sc;
         var r = art.getBoundingClientRect();
-        var p = (vh * 0.9 - r.top) / (vh * 0.75);
+        var p = (vh - r.top) / (vh * 0.7);
         p = Math.max(0, Math.min(1, p));
         sc.style.setProperty('--p', p.toFixed(3));
         if (p > 0.04) sc.classList.add('in');
