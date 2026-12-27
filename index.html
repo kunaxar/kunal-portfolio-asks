@@ -171,6 +171,9 @@
   .flow .note{font-size:13.5px; color:var(--muted); margin-top:6px}
   .flow .cap{font-family:var(--mono); font-size:11.5px; color:var(--muted); letter-spacing:.04em; margin-top:12px; line-height:1.5}
 
+  .art{margin:18px 0 2px}
+  .art svg{display:block; width:100%; height:auto; border-radius:10px; background:#F7F1E3}
+  .ink-defs{position:absolute; width:0; height:0; overflow:hidden}
   .big{
     display:flex; flex-wrap:wrap; gap:14px 26px; align-items:baseline;
     margin:0 0 20px; padding:18px 0 16px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
@@ -233,6 +236,21 @@
 </style>
 </head>
 <body>
+<svg class="ink-defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <filter id="inkWash" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="inkWobble" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.013" numOctaves="2" seed="9" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="inkGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" seed="5" result="n"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.55"/></feComponentTransfer>
+    </filter>
+  </defs>
+</svg>
+
 
 <div class="bar">
   <div class="wrap">
@@ -283,7 +301,6 @@
       <h2>Every one of these started as somebody else's sentence.</h2>
       <p class="sub">Not a portfolio of things I felt like building. Four asks that landed on my desk, and what came out.</p>
 
-      <!-- SCENE 1 -->
       <article class="scene">
         <div class="meta">
           <span class="idx">01</span><span class="dot">·</span>
@@ -296,35 +313,56 @@
           <q>Publishers still issue credentials on paper. Take the publisher side and make it software.</q>
         </div>
 
-        <button class="toggle" type="button" aria-expanded="false" aria-controls="p1">
+        <figure class="art"><svg viewBox="0 0 760 400" role="img" aria-label="Before and after, drawn by hand"><rect width="760" height="400" fill="#F7F1E3"/><g filter="url(#inkWash)">
+      <path d="M34,230 C40,140 128,96 206,118 C284,140 312,216 294,286 C276,356 168,386 92,358 C42,340 28,294 34,230 Z" fill="#C6D6C1" opacity=".72"/>
+      <path d="M470,240 C466,152 560,100 638,120 C716,140 742,222 724,292 C706,364 602,388 528,362 C478,346 472,300 470,240 Z" fill="#EBCBA4" opacity=".68"/>
+    </g><g filter="url(#inkWobble)" fill="none" stroke="#221E1A" strokeLinecap="round" strokeLinejoin="round" stroke-width="3.4">
+      <path d="M34,286 C104,276 186,274 242,280 L248,392 C186,402 100,404 30,394 Z" fill="#FBF6EA"/>
+      <path d="M48,258 C118,248 200,246 256,252 L262,364 C200,374 114,376 44,366 Z" fill="#FDF9F0"/>
+      <path d="M62,118 C130,108 208,106 264,112 L270,246 C208,256 122,258 56,248 Z" fill="#FFFDF6"/>
+      <path d="M92,150 C142,144 200,142 250,146" stroke-width="2.6"/>
+      <path d="M92,172 C134,167 182,165 226,168" stroke-width="2.6"/>
+      <path d="M92,194 C122,190 152,188 178,190" stroke-width="2.6"/>
+      <path d="M92,232 C106,218 116,242 130,228 C144,214 152,238 168,226 C180,217 188,232 198,228" stroke-width="2.8"/>
+      <circle cx="238" cy="222" r="19" stroke-width="2.8"/>
+      <path d="M230,222 C233,229 240,232 246,224" stroke-width="2.6"/>
+      <path d="M20,214 L74,158 L86,170 L32,226 Z" fill="#E8DCC2" stroke-width="3"/>
+      <path d="M288,270 L376,264 L382,326 L294,332 Z" fill="#FBF6EA"/>
+      <path d="M288,270 L332,302 L376,264"/>
+      <path d="M294,378 L382,372 L388,434 L300,440 Z" fill="#FBF6EA"/>
+      <path d="M294,378 L338,410 L382,372"/>
+      <circle cx="392" cy="368" r="17" stroke-width="2.8"/>
+      <path d="M392,358 L392,369 L400,373" stroke-width="2.6"/>
+      <path d="M414,226 C432,222 448,222 466,224" stroke-width="3.6"/>
+      <path d="M456,212 L470,225 L456,238" stroke-width="3.6"/>
+      <path d="M482,104 C572,96 660,96 730,102 L734,410 C660,416 570,416 478,408 Z" fill="#FFFDF6"/>
+      <path d="M482,146 C572,139 660,139 732,144"/>
+      <circle cx="506" cy="124" r="4" fill="#221E1A" stroke="none"/>
+      <circle cx="522" cy="124" r="4" fill="#221E1A" stroke="none"/>
+      <circle cx="538" cy="124" r="4" fill="#221E1A" stroke="none"/>
+      <path d="M512,206 C574,198 640,198 700,204 L704,318 C642,324 574,324 508,318 Z" fill="#FBF6EA"/>
+      <path d="M534,236 C578,232 630,232 672,235" stroke-width="2.6"/>
+      <path d="M534,258 C568,255 606,255 636,257" stroke-width="2.6"/>
+      <path d="M534,280 C560,278 584,278 604,280" stroke-width="2.6"/>
+      <circle cx="678" cy="296" r="17" stroke-width="2.8"/>
+      <path d="M670,296 C673,303 681,306 687,298" stroke-width="2.6"/>
+      <path d="M512,348 L604,344 L608,380 L516,384 Z" fill="#E9DCC0"/>
+    </g>
+    <g font-family="Georgia,serif" font-style="italic" fill="#8B8272" font-size="17"><text x="36" y="92">before</text><text x="482" y="84">after</text></g>
+    <g font-family="Georgia,serif" font-style="italic" fill="#6C6455" font-size="15"><text x="528" y="370">paid</text></g><rect width="760" height="400" filter="url(#inkGrain)" opacity=".4" style="mix-blend-mode:multiply"/></svg></figure>
+
+        <button class="toggle" type="button" aria-expanded="false" aria-controls="p01">
           <span>What I did</span>
           <span class="chev" aria-hidden="true">↓</span>
         </button>
 
-        <div class="panel" id="p1" hidden>
+        <div class="panel" id="p01" hidden>
           <p>I sat with the paper path first: a form, a signature, a certificate made as a PDF, an email to the worker, and a re-send when someone lost it. Five handoffs for one credential.</p>
           <p>Then I built the publisher side of the workbench from zero, so a publisher issues a credential in one flow instead of four tools.</p>
-          <p>I kept my scope to the publisher side. The rest of the product was other people's work, and I do not claim it.</p>
-
-          <div class="flow">
-            <p class="row-label">Before</p>
-            <div class="chips">
-              <span class="chip">Form</span><span class="arw">→</span>
-              <span class="chip">Sign</span><span class="arw">→</span>
-              <span class="chip">Make a PDF</span><span class="arw">→</span>
-              <span class="chip">Email it</span><span class="arw">→</span>
-              <span class="chip">Re-send it</span>
-            </div>
-            <p class="row-label">After</p>
-            <div class="chips after">
-              <span class="chip solid">Issue a credential</span><span class="arw">→</span>
-              <span class="chip outline">Publisher pays</span>
-            </div>
-            <p class="cap">Redrawn from my own notes, not a screenshot.</p>
-          </div>
+          <p>I kept my scope to the publisher side. The rest of the product was other people’s work, and I do not claim it.</p>
 
           <div class="big">
-            <div class="n"><span data-count="4">4</span><small>paying B2B publishers, up from zero</small></div>
+            <div class="n">4<small>paying B2B publishers, up from zero</small></div>
           </div>
 
           <dl class="slip">
@@ -335,7 +373,6 @@
         </div>
       </article>
 
-      <!-- SCENE 2 -->
       <article class="scene">
         <div class="meta">
           <span class="idx">02</span><span class="dot">·</span>
@@ -348,23 +385,62 @@
           <q>Getting a worker set up takes over five minutes of typing before the app does anything for them. Get that down.</q>
         </div>
 
-        <button class="toggle" type="button" aria-expanded="false" aria-controls="p2">
+        <figure class="art"><svg viewBox="0 0 760 400" role="img" aria-label="Before and after, drawn by hand"><rect width="760" height="400" fill="#F7F1E3"/><g filter="url(#inkWash)">
+      <path d="M34,230 C40,140 128,96 206,118 C284,140 312,216 294,286 C276,356 168,386 92,358 C42,340 28,294 34,230 Z" fill="#C6D6C1" opacity=".72"/>
+      <path d="M470,240 C466,152 560,100 638,120 C716,140 742,222 724,292 C706,364 602,388 528,362 C478,346 472,300 470,240 Z" fill="#EBCBA4" opacity=".68"/>
+    </g><g filter="url(#inkWobble)" fill="none" stroke="#221E1A" strokeLinecap="round" strokeLinejoin="round" stroke-width="3.4">
+      <path d="M40,58 C110,50 200,48 262,54 L268,330 C204,338 112,340 36,332 Z" fill="#FDF9F0"/>
+      <g stroke-width="2.4">
+        <path d="M62,92 C104,88 156,88 196,90"/><path d="M62,124 C96,120 140,120 172,122"/>
+        <path d="M62,156 C110,152 160,152 200,154"/><path d="M62,188 C94,185 132,185 160,187"/>
+        <path d="M62,220 C112,216 166,216 206,218"/><path d="M62,252 C98,249 140,249 172,251"/>
+        <path d="M62,284 C106,281 152,281 188,283"/>
+      </g>
+      <circle cx="56" cy="92" r="4" fill="#221E1A" stroke="none"/><circle cx="56" cy="124" r="4" fill="#221E1A" stroke="none"/>
+      <circle cx="56" cy="156" r="4" fill="#221E1A" stroke="none"/><circle cx="56" cy="188" r="4" fill="#221E1A" stroke="none"/>
+      <circle cx="56" cy="220" r="4" fill="#221E1A" stroke="none"/><circle cx="56" cy="252" r="4" fill="#221E1A" stroke="none"/>
+      <circle cx="56" cy="284" r="4" fill="#221E1A" stroke="none"/>
+      <path d="M196,196 L214,150 L226,162 L208,208 Z" fill="#E8DCC2" stroke-width="3"/>
+      <circle cx="286" cy="96" r="26" stroke-width="3"/>
+      <path d="M286,78 L286,98 L300,106" stroke-width="2.8"/>
+      <path d="M330,206 C348,202 362,202 380,204" stroke-width="3.6"/>
+      <path d="M370,192 L384,205 L370,218" stroke-width="3.6"/>
+      <path d="M404,96 C440,88 486,88 520,94 L524,286 C486,292 440,292 400,286 Z" fill="#FFFDF6"/>
+      <g stroke-width="2.4">
+        <path d="M422,126 C452,123 484,123 504,125"/><path d="M422,154 C446,152 470,152 490,154"/>
+        <path d="M422,182 C450,180 476,180 498,182"/><path d="M422,210 C444,208 466,208 484,210"/>
+        <path d="M422,238 C452,236 480,236 502,238"/>
+      </g>
+      <rect x="422" y="102" width="34" height="14" rx="3" fill="#E8DCC2" stroke-width="2.4"/>
+      <path d="M548,206 C566,202 580,202 598,204" stroke-width="3.6"/>
+      <path d="M588,192 L602,205 L588,218" stroke-width="3.6"/>
+      <path d="M622,90 C672,84 716,84 744,88 L746,318 C716,322 672,322 618,316 Z" fill="#FFFDF6"/>
+      <g stroke-width="2.4">
+        <path d="M640,124 C668,121 700,121 720,123"/><path d="M640,154 C664,152 690,152 710,154"/>
+        <path d="M640,184 C668,182 696,182 716,184"/><path d="M640,214 C664,212 690,212 708,214"/>
+      </g>
+      <g stroke-width="2.8">
+        <path d="M660,244 C666,252 674,254 682,244"/><path d="M660,274 C666,282 674,284 682,274"/>
+      </g>
+      <circle cx="700" cy="248" r="13" stroke-width="2.6"/>
+      <path d="M694,248 C697,254 703,256 707,249" stroke-width="2.4"/>
+      <circle cx="700" cy="278" r="13" stroke-width="2.6"/>
+      <path d="M694,278 C697,284 703,286 707,279" stroke-width="2.4"/>
+      <circle cx="726" cy="352" r="22" stroke-width="3"/>
+      <path d="M726,338 L726,354 L738,360" stroke-width="2.8"/>
+    </g>
+    <g font-family="Georgia,serif" font-style="italic" fill="#8B8272" font-size="17"><text x="42" y="42">before</text><text x="622" y="72">after</text></g>
+    <g font-family="Georgia,serif" font-style="italic" fill="#6C6455" font-size="15"><text x="238" y="136">5 min +</text><text x="694" y="392">under 2 min</text></g><rect width="760" height="400" filter="url(#inkGrain)" opacity=".4" style="mix-blend-mode:multiply"/></svg></figure>
+
+        <button class="toggle" type="button" aria-expanded="false" aria-controls="p02">
           <span>What I did</span>
           <span class="chev" aria-hidden="true">↓</span>
         </button>
 
-        <div class="panel" id="p2" hidden>
+        <div class="panel" id="p02" hidden>
           <p>A worker profile has six things to fill: credentials, work experience, education, skills, an about section, and the basic details. Done by hand, that is a typing job before the worker has seen anything useful.</p>
           <p>So the setup path starts with an import. The worker hands over a resume, the profile fills itself, and they are in.</p>
           <p>Setup went from over five minutes to under two.</p>
-
-          <div class="flow">
-            <div class="bars">
-              <div class="bar-row"><span class="k">Before</span><span class="bar bar-before" style="width:100%"></span><span class="v r">5 min +</span></div>
-              <div class="bar-row"><span class="k">After</span><span class="bar bar-after" style="width:37%"></span><span class="v b">under 2 min</span></div>
-            </div>
-            <p class="note">Time from opening the app to a finished profile.</p>
-          </div>
 
           <div class="big">
             <div class="n">5+ → &lt;2<small>minutes to set up a worker profile</small></div>
@@ -378,7 +454,6 @@
         </div>
       </article>
 
-      <!-- SCENE 3 -->
       <article class="scene">
         <div class="meta">
           <span class="idx">03</span><span class="dot">·</span>
@@ -391,23 +466,43 @@
           <q>We are stuck at 8,000 users and growth is flat. What do we do?</q>
         </div>
 
-        <button class="toggle" type="button" aria-expanded="false" aria-controls="p3">
+        <figure class="art"><svg viewBox="0 0 760 400" role="img" aria-label="Before and after, drawn by hand"><rect width="760" height="400" fill="#F7F1E3"/><g filter="url(#inkWash)">
+      <path d="M34,230 C40,140 128,96 206,118 C284,140 312,216 294,286 C276,356 168,386 92,358 C42,340 28,294 34,230 Z" fill="#C6D6C1" opacity=".72"/>
+      <path d="M470,240 C466,152 560,100 638,120 C716,140 742,222 724,292 C706,364 602,388 528,362 C478,346 472,300 470,240 Z" fill="#EBCBA4" opacity=".68"/>
+    </g><g filter="url(#inkWobble)" fill="none" stroke="#221E1A" strokeLinecap="round" strokeLinejoin="round" stroke-width="3.4">
+      <path d="M70,344 L720,344"/>
+      <path d="M70,344 L70,60"/>
+      <path d="M92,296 C140,292 200,290 268,290 C300,289 320,278 356,262 C420,232 520,150 690,96" stroke-width="4"/>
+      <g stroke-width="2.6" fill="#F7F1E3">
+        <circle cx="110" cy="294" r="6"/><circle cx="146" cy="292" r="6"/><circle cx="182" cy="291" r="6"/>
+        <circle cx="218" cy="290" r="6"/><circle cx="252" cy="290" r="6"/>
+      </g>
+      <g stroke-width="2.6" fill="#C6D6C1">
+        <circle cx="392" cy="240" r="7"/><circle cx="424" cy="216" r="7"/><circle cx="458" cy="192" r="7"/>
+        <circle cx="494" cy="168" r="7"/><circle cx="532" cy="146" r="7"/><circle cx="572" cy="126" r="7"/>
+      </g>
+      <path d="M352,262 C372,250 376,244 384,238" stroke-width="2.4" stroke-dasharray="6 7"/>
+      <path d="M352,262 C372,268 378,268 386,266" stroke-width="2.4" stroke-dasharray="6 7"/>
+      <path d="M470,268 C500,258 520,240 536,222" stroke-width="2.2" stroke-dasharray="5 7"/>
+      <path d="M470,268 C498,278 514,282 534,280" stroke-width="2.2" stroke-dasharray="5 7"/>
+      <circle cx="470" cy="268" r="8" stroke-width="2.6"/>
+      <path d="M690,96 L700,88" stroke-width="3"/>
+      <circle cx="690" cy="96" r="7" fill="#221E1A" stroke="none"/>
+    </g>
+    <g font-family="Georgia,serif" font-style="italic" fill="#6C6455" font-size="16">
+      <text x="88" y="330">8,000</text><text x="642" y="76">24,000</text><text x="360" y="320">900 from referrals</text>
+    </g>
+    <g font-family="Georgia,serif" font-style="italic" fill="#8B8272" font-size="15"><text x="70" y="40">flat, then not flat</text></g><rect width="760" height="400" filter="url(#inkGrain)" opacity=".4" style="mix-blend-mode:multiply"/></svg></figure>
+
+        <button class="toggle" type="button" aria-expanded="false" aria-controls="p03">
           <span>What I did</span>
           <span class="chev" aria-hidden="true">↓</span>
         </button>
 
-        <div class="panel" id="p3" hidden>
+        <div class="panel" id="p03" hidden>
           <p>The lever we picked was a referral programme. Simple enough that a user could explain it to one friend without being taught.</p>
           <p>I ran it from launch and watched the first month closely. 900 users came in through it.</p>
           <p>The base went from 8,000 to 24,000 over that period.</p>
-
-          <div class="flow">
-            <div class="bars">
-              <div class="bar-row"><span class="k">Start</span><span class="bar bar-grey" style="width:33%"></span><span class="v m">8,000</span></div>
-              <div class="bar-row"><span class="k">Later</span><span class="bar bar-after" style="width:100%"></span><span class="v b">24,000</span></div>
-            </div>
-            <p class="note">900 of the 24,000 came in through referrals, in the programme's first month.</p>
-          </div>
 
           <div class="big">
             <div class="n">8k → 24k<small>users</small></div>
@@ -422,7 +517,6 @@
         </div>
       </article>
 
-      <!-- SCENE 4 -->
       <article class="scene">
         <div class="meta">
           <span class="idx">04</span><span class="dot">·</span>
@@ -435,26 +529,48 @@
           <q>We pay too much for each user and lose too many of them. Find out where it goes wrong.</q>
         </div>
 
-        <button class="toggle" type="button" aria-expanded="false" aria-controls="p4">
+        <figure class="art"><svg viewBox="0 0 760 400" role="img" aria-label="Before and after, drawn by hand"><rect width="760" height="400" fill="#F7F1E3"/><g filter="url(#inkWash)">
+      <path d="M34,230 C40,140 128,96 206,118 C284,140 312,216 294,286 C276,356 168,386 92,358 C42,340 28,294 34,230 Z" fill="#C6D6C1" opacity=".72"/>
+      <path d="M470,240 C466,152 560,100 638,120 C716,140 742,222 724,292 C706,364 602,388 528,362 C478,346 472,300 470,240 Z" fill="#EBCBA4" opacity=".68"/>
+    </g><g filter="url(#inkWobble)" fill="none" stroke="#221E1A" strokeLinecap="round" strokeLinejoin="round" stroke-width="3.4">
+      <circle cx="112" cy="150" r="28"/>
+      <path d="M60,286 C64,232 86,206 112,206 C138,206 160,232 164,286"/>
+      <path d="M176,118 C214,110 258,110 292,116 L296,164 C258,170 214,170 172,164 Z" fill="#FFFDF6"/>
+      <path d="M176,118 L162,132 L176,140"/>
+      <path d="M200,136 C230,133 262,133 280,135" stroke-width="2.4"/>
+      <path d="M176,182 C210,176 250,176 282,180" stroke-width="2.8"/>
+      <path d="M300,212 C332,206 366,206 394,210 L392,258 C362,262 330,262 298,258 Z" fill="#FBF6EA"/>
+      <path d="M298,258 L282,272 L298,278"/>
+      <path d="M320,230 C346,227 372,227 386,229" stroke-width="2.4"/>
+      <path d="M300,86 L372,80 L352,180 L318,180 Z" fill="#FFFDF6"/>
+      <path d="M318,180 L334,206 L352,180"/>
+      <g stroke-width="2.6" fill="#221E1A">
+        <circle cx="342" cy="228" r="5"/><circle cx="362" cy="252" r="5"/><circle cx="330" cy="266" r="5"/>
+      </g>
+      <path d="M410,206 C430,202 446,202 464,204" stroke-width="3.6"/>
+      <path d="M454,192 L468,205 L454,218" stroke-width="3.6"/>
+      <path d="M492,80 L724,80 L664,232 L552,232 Z" fill="#FFFDF6"/>
+      <path d="M552,232 L664,232 L640,300 L576,300 Z" fill="#FBF6EA"/>
+      <path d="M536,222 L682,222" stroke-width="4"/>
+      <path d="M596,300 L596,318" stroke-width="4"/>
+      <g stroke-width="2.6" fill="#C6D6C1">
+        <circle cx="600" cy="338" r="7"/><circle cx="626" cy="338" r="7"/><circle cx="652" cy="338" r="7"/>
+      </g>
+      <circle cx="700" cy="120" r="20" stroke-width="2.8"/>
+      <path d="M690,120 C694,128 704,130 710,120" stroke-width="2.6"/>
+    </g>
+    <g font-family="Georgia,serif" font-style="italic" fill="#8B8272" font-size="17"><text x="44" y="46">before</text><text x="596" y="60">after</text></g>
+    <g font-family="Georgia,serif" font-style="italic" fill="#6C6455" font-size="15"><text x="286" y="316">the leak</text></g><rect width="760" height="400" filter="url(#inkGrain)" opacity=".4" style="mix-blend-mode:multiply"/></svg></figure>
+
+        <button class="toggle" type="button" aria-expanded="false" aria-controls="p04">
           <span>What I did</span>
           <span class="chev" aria-hidden="true">↓</span>
         </button>
 
-        <div class="panel" id="p4" hidden>
+        <div class="panel" id="p04" hidden>
           <p>I started with the customers, not the dashboard. Fifteen-plus interviews, because a chart can tell you what is happening and not why.</p>
           <p>Then I worked the two ends those interviews pointed at: what we paid to bring someone in, and what happened to them in their first stretch on the product.</p>
           <p>Acquisition cost came down 70%. Paying users went up 25%. Churn came down 20%.</p>
-
-          <div class="flow">
-            <p class="row-label">How it went</p>
-            <div class="chips">
-              <span class="chip">15+ interviews</span><span class="arw">→</span>
-              <span class="chip">Find the leak</span><span class="arw">→</span>
-              <span class="chip">Fix it</span><span class="arw">→</span>
-              <span class="chip solid">Measure again</span>
-            </div>
-            <p class="cap">Redrawn from my own notes, not a screenshot.</p>
-          </div>
 
           <div class="big">
             <div class="n">−70%<small>cost of acquiring a customer</small></div>
