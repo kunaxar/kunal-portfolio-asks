@@ -125,180 +125,139 @@
   .slip dd{margin:0; font-size:15.5px; color:#2A2A30}
 
   
-  /* ===== four scenes: layered plates on long sticky tracks ===== */
+  :root{--track:1500svh;--walker:27svh}
   html{scrollbar-gutter:stable}
-  :root{
-    --track:620svh; --walker:26vh; --floor:5vh;
-    --sky:#F7F3EA;
-  }
-  body{background:var(--sky);transition:background-color .6s linear}
-  main{position:relative}
-  .scene{position:relative;height:var(--track)}
-  .stage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;background:var(--paper)}
-
-  .world.mob{display:none}
-  .world{position:absolute;inset:0;
-    }
-  .layer{position:absolute;inset:0;pointer-events:none;will-change:transform}
-  .layer img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
-  .l1{transform:translate3d(0,calc((.5 - var(--p,0)) * 3.5vh),0) scale(1.15)}
-  .l2{transform:translate3d(calc((.5 - var(--p,0)) * 3.2vw),0,0) scale(1.15)}
-  .l3{transform:translate3d(calc((.5 - var(--p,0)) * 6vw),calc((.5 - var(--p,0)) * 5vh),0) scale(1.15)}
-
-  /* time of day, laid over the art */
-  .light{position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:soft-light;opacity:.75}
-  .t1{background:linear-gradient(115deg,rgba(255,214,150,.85),rgba(255,238,205,.25) 45%,rgba(120,140,170,.18))}
-  .t2{background:linear-gradient(115deg,rgba(255,226,170,.6),rgba(255,240,214,.2) 50%,rgba(120,140,170,.22))}
-  .t3{background:linear-gradient(150deg,rgba(255,186,120,.7),rgba(196,150,150,.35) 55%,rgba(70,90,130,.3))}
-  .t4{background:linear-gradient(150deg,rgba(60,74,110,.55),rgba(40,52,86,.45) 60%,rgba(20,26,44,.5))}
-
-  .shade{position:absolute;inset:0;z-index:4;pointer-events:none;
-    background:linear-gradient(to top,rgba(245,242,234,.55) 0%,rgba(245,242,234,.22) 22%,
-      rgba(245,242,234,.06) 38%,rgba(245,242,234,0) 52%)}
-
-  .motes{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.85}
-
-  /* the walker, inside the scene, on the scene's own ground */
-  .actor{position:absolute;left:0;bottom:var(--floor);height:var(--walker);z-index:7;
-    transform:translate3d(calc(var(--wx,0) * 1px),calc(var(--bob,0) * 1px),0);will-change:transform}
-  .actor img{position:absolute;left:0;bottom:0;display:block;height:100%;width:auto;
-    filter:saturate(.95) contrast(.97)}
-  .actor::after{content:"";position:absolute;left:6%;right:6%;bottom:-1.5%;height:13%;z-index:-1;
-    background:radial-gradient(50% 50% at 50% 50%,rgba(58,48,34,.42),rgba(58,48,34,.16) 55%,rgba(58,48,34,0) 78%);
+  .journey{position:relative;height:var(--track)}
+  .stage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;background:#F7F2E6}
+  .world{position:absolute;inset:0;overflow:hidden}
+  .strip{position:absolute;left:0;bottom:0;will-change:transform;pointer-events:none}
+  .strip img{display:block;width:auto;max-width:none}
+  .s-world{z-index:2}
+  .s-ground{z-index:4}
+  .station{position:absolute;left:0;bottom:0;will-change:transform;pointer-events:none;z-index:5}
+  .station .sp{position:absolute}
+  .actor{position:absolute;left:0;bottom:0;height:var(--walker);z-index:7;will-change:transform}
+  .actor img{position:absolute;left:0;bottom:0;display:block;height:100%;width:auto}
+  .actor .foot{clip-path:inset(64% 0 0 0);transform-origin:50% 62%;will-change:transform}
+  .actor .body{clip-path:inset(0 0 33% 0);will-change:transform}
+  .actor .sh{position:absolute;left:2%;right:2%;bottom:-2%;height:12%;z-index:-1;
+    background:radial-gradient(50% 50% at 50% 50%,rgba(48,40,28,.5),rgba(48,40,28,.18) 55%,rgba(48,40,28,0) 78%);
     filter:blur(3px)}
-  .actor::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size:110px 110px;
-    -webkit-mask-image:var(--grain);-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat;
-    mask-image:var(--grain);mask-size:100% 100%;mask-repeat:no-repeat}
-  .actor .body{clip-path:inset(0 0 33% 0)}
-  .actor .foot{clip-path:inset(64% 0 0 0);transform-origin:50% 62%;
-    transform:translateY(calc(var(--fy,0) * 1px)) rotate(calc(var(--fr,0) * 1deg))}
-
-  .copy{position:absolute;opacity:var(--co,1);z-index:8;left:max(22px,6vw);right:max(22px,6vw);
-    bottom:calc(var(--walker) + 6vh);max-width:660px}
-  .copy::before{content:"";position:absolute;z-index:-1;pointer-events:none;
-    inset:-11vh -8vw -6vh -9vw;background:rgba(245,242,234,.99);filter:blur(50px)}
-  .scene .meta{position:relative;display:flex;flex-wrap:wrap;gap:0 8px;align-items:center;
-    font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
-    color:var(--muted);margin:0 0 11px}
-  .scene .meta::before{content:"";position:absolute;z-index:-1;inset:-9px -16px;
-    background:rgba(245,242,234,.86);filter:blur(11px);border-radius:8px}
-  .scene .meta .idx{color:var(--ink)}
-  .scene .meta .dot{opacity:.45}
-  .ask{margin:0 0 13px}
-  .ask .who{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--rust);margin-bottom:10px}
-  .ask q{display:block;quotes:none;font-family:var(--serif);font-style:italic;font-weight:400;
-    font-size:clamp(18px,1.95vw,26px);line-height:1.26;letter-spacing:-.005em;max-width:40ch}
-  .ask q::before,.ask q::after{content:""}
-  .stat-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 11px;margin:0 0 15px}
-  .stat-line .n{font-family:var(--serif);font-weight:600;font-size:clamp(19px,1.9vw,25px);
-    letter-spacing:-.01em;font-variant-numeric:lining-nums}
-  .stat-line .l{font-size:14px;color:var(--muted);max-width:30ch;line-height:1.35}
-  button.more{font-family:var(--sans);font-size:13.5px;font-weight:500;color:var(--ink);
-    background:transparent;border:1px solid rgba(21,21,26,.34);border-radius:999px;
-    padding:8px 16px;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
-  button.more:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-  button.more:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-
-  /* ---- the one action per scene ---- */
-  .act{position:absolute;z-index:5;pointer-events:none}
-
-  /* 01 the wax seal stamps down */
-  .a1{left:49.4%;top:42.5%;width:3.1vw;height:3.1vw;transform:translate(-50%,-50%)}
-  .a1 .cover{position:absolute;inset:-38%;border-radius:50%;
-    background:radial-gradient(closest-side,#F1EAD8 0 58%,rgba(241,234,216,.75) 76%,rgba(241,234,216,0) 100%)}
-  .a1 .ring{position:absolute;inset:0;border:1.5px solid rgba(140,59,46,.5);border-radius:50%;
-    opacity:0;transform:scale(.5)}
-  .a1 .wax{position:absolute;inset:0;border-radius:50%;
-    background:radial-gradient(circle at 40% 34%,#A54A34,#8A3A2C 58%,#6E2A22);
-    border-radius:47% 53% 52% 48%/52% 48% 52% 48%;
-    box-shadow:0 2px 4px rgba(60,20,14,.42),inset 0 0 0 1px rgba(122,52,42,.7);
-    opacity:0;transform:translateY(-40px)}
-  .on .a1 .wax{opacity:1;transform:translateY(0);
-    transition:opacity .12s linear,transform .30s cubic-bezier(.6,0,.9,.55)}
-  .on .a1 .ring{animation:stampring 1.1s ease-out .16s 1 both}
-  @keyframes stampring{0%{opacity:.75;transform:scale(.35)}70%{opacity:.22;transform:scale(1.5)}100%{opacity:0;transform:scale(1.8)}}
-
-  /* 02 the clipboard flips to a completed form */
-  .a2{left:64%;top:32%;width:17vw;height:22vh;perspective:1200px}
-  .a2 .card{position:absolute;inset:0;transform-style:preserve-3d;opacity:0;
-    transform:rotateY(14deg) rotate(-4deg);
-    transition:transform 1.05s cubic-bezier(.5,.05,.25,1),opacity .25s linear}
-  .on .a2 .card{opacity:1;transform:rotateY(-172deg) rotate(-4deg)}
-  .a2 .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:6px;
-    background:linear-gradient(160deg,#F8F3E7,#F2ECDD);
-    box-shadow:0 8px 18px rgba(60,50,40,.18),inset 0 0 0 1px rgba(140,128,108,.35)}
-  .a2 .face.back{transform:rotateY(180deg)}
-  .a2 .face i{position:absolute;left:14%;right:14%;height:1px;background:rgba(90,86,80,.28)}
-  .a2 .face.back i{background:rgba(90,86,80,.22)}
-  .a2 .tick{position:absolute;width:9px;height:9px;border:1.4px solid #6C7F55;border-radius:2px}
-  .a2 .tick::after{content:"";position:absolute;left:1px;top:-3px;width:7px;height:4px;
-    border-left:1.6px solid #5C7A48;border-bottom:1.6px solid #5C7A48;transform:rotate(-45deg)}
-
-  /* 03 the growth wash fills under the curve */
-  .a3{left:36%;top:26%;width:54%;height:44%}
-  .a3 .fill{position:absolute;inset:0;opacity:0;
-    background:radial-gradient(58% 64% at 42% 96%,rgba(74,110,160,.42) 0%,rgba(74,110,160,.26) 42%,
-      rgba(74,110,160,.08) 66%,rgba(74,110,160,0) 84%);
-    transform:scale(.86);transform-origin:42% 96%;
-    transition:opacity 1.2s ease-out,transform 1.6s cubic-bezier(.3,.9,.2,1)}
-  .on .a3 .fill{opacity:1;transform:scale(1)}
-
-  /* 04 the funnel cracks and coins fall */
-  .a4{left:45%;top:14%;width:16vw;height:24vh}
-  .a4 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-  .a4 path{fill:none;stroke:#2A2620;stroke-width:1.6;stroke-linecap:round;
-    stroke-dasharray:120;stroke-dashoffset:120;transition:stroke-dashoffset .9s ease-out}
-  .on .a4 path{stroke-dashoffset:0}
-  .a4 .coin{position:absolute;left:52%;top:34%;width:10px;height:10px;border-radius:50%;
-    background:radial-gradient(circle at 35% 30%,#E8C87A,#B98F3E 70%,#8A6728);
-    box-shadow:0 1px 3px rgba(60,40,10,.35);opacity:0}
-  .on .a4 .coin{animation:coinfall 1.9s cubic-bezier(.45,.05,.85,.6) infinite}
-  .on .a4 .coin:nth-child(3){animation-delay:.35s}
-  .on .a4 .coin:nth-child(4){animation-delay:.7s}
-  .on .a4 .coin:nth-child(5){animation-delay:1.05s}
-  @keyframes coinfall{0%{opacity:0;transform:translate(0,0) rotate(0)}
-    12%{opacity:1}100%{opacity:0;transform:translate(14px,34vh) rotate(180deg)}}
-
-  /* the sheet that opens over a scene */
-  .sheet{position:fixed;inset:0;z-index:60;background:var(--paper);overflow-y:auto;overscroll-behavior:contain;
-    transform:translateY(101%);visibility:hidden;transition:transform .55s cubic-bezier(.22,.68,.24,1),visibility .55s}
-  .sheet.on{transform:none;visibility:visible}
-  .sheet-in{max-width:680px;margin:0 auto;padding:0 22px 96px}
-  .sheet-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;
-    gap:14px;padding:14px 0 12px;background:var(--paper);border-bottom:1px solid var(--line)}
-  .sheet-bar .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-  button.x{font-family:var(--sans);font-size:14px;background:transparent;border:1px solid rgba(21,21,26,.3);
-    border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--ink)}
-  button.x:hover{background:var(--ink);color:var(--paper)}
-  .prose{padding:26px 0 4px}
-  .prose p{font-size:17.5px;line-height:1.62;margin:0 0 18px;color:#26262B}
-  .prose p:last-child{margin-bottom:22px}
-  html.locked{overflow:hidden}
-
-  body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.055;
-    mix-blend-mode:multiply;
+  .light{position:absolute;inset:0;z-index:6;pointer-events:none;mix-blend-mode:soft-light;will-change:opacity}
+  .veil{position:absolute;inset:0;z-index:8;pointer-events:none;mix-blend-mode:multiply;will-change:opacity}
+  .motes{position:absolute;inset:0;z-index:10;pointer-events:none;opacity:.9}
+  .grain{position:absolute;inset:0;z-index:11;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
     background-size:260px 260px}
+  .cards{position:absolute;inset:0;z-index:12;pointer-events:none}
+  .card{position:absolute;left:max(20px,4.2vw);bottom:max(16px,6.5vh);width:min(470px,35vw);
+    opacity:0;will-change:opacity,transform;padding:20px 22px 18px;border-radius:2px;
+    background:rgba(247,243,234,.985);
+    box-shadow:0 26px 54px -24px rgba(38,30,18,.55),0 1px 0 rgba(255,255,255,.75) inset,
+      0 0 0 1px rgba(120,108,88,.16);transform-origin:0 100%}
+  .card .field{position:absolute;inset:-16px;z-index:-1;border-radius:4px;
+    background:radial-gradient(60% 60% at 50% 50%,rgba(247,243,234,.55),rgba(247,243,234,0) 72%)}
+  .card .meta{position:relative;display:flex;flex-wrap:wrap;gap:0 8px;align-items:center;
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 10px}
+  .card .meta .idx{color:var(--ink)}
+  .card .meta .dot{opacity:.45}
+  .card .ask{margin:0 0 11px}
+  .card .who{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--rust);margin-bottom:8px}
+  .card q{display:block;quotes:none;font-family:var(--serif);font-style:italic;font-weight:400;
+    font-size:clamp(16px,1.65vw,23px);line-height:1.27;letter-spacing:-.005em;max-width:32ch}
+  .card q::before,.card q::after{content:""}
+  .card .stat-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0 0 13px}
+  .card .stat-line .n{font-family:var(--serif);font-weight:600;font-size:clamp(17px,1.7vw,22px);letter-spacing:-.01em}
+  .card .stat-line .l{font-size:13px;color:var(--muted);max-width:26ch;line-height:1.34}
+  .card button.more{pointer-events:auto;font-size:12.5px;padding:7px 14px}
 
-  @media (max-width:720px){
-    :root{--track:460svh;--walker:15vh;--floor:8.5vh}
-    .world.desk{display:none}
-    .world.mob{display:block}
-    .l1,.l2,.l3{scale:1.02}
-    .mob .layer img{object-position:center top}
-    .layer{inset:0}
-    .copy{bottom:calc(var(--walker) + 3vh);left:18px;right:18px;max-width:none}
-    .copy::before{inset:-5vh -7vw -5vh -8vw;background:rgba(245,242,234,.975);filter:blur(28px)}
-    .scene .meta{font-size:8.6px;gap:0 5px;letter-spacing:.09em;max-width:none}
-    .scene .meta .dot{display:none}
-    .ask q{font-size:clamp(19px,5.6vw,26px)}
-    .a1{left:44%;top:24%;width:8vw;height:8vw}
-    .a2{left:50%;top:31%;width:50vw;height:24vh}
-    .a3{left:38%;top:21%;width:58%;height:32%}
-    .a4{left:53%;top:23%;width:38vw;height:26vh}
+  /* ---- station 1: whiteboard ---- */
+  .note{position:absolute;width:6.2%;height:10%;border-radius:1.5px;will-change:transform;
+    box-shadow:0 2px 5px rgba(52,44,30,.22),inset 0 0 0 1px rgba(120,108,86,.14)}
+  .note::after{content:"";position:absolute;inset:0;border-radius:1.5px;
+    background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,0) 55%,rgba(90,74,50,.10))}
+  .note i{position:absolute;left:14%;right:14%;height:1.5px;border-radius:2px;background:rgba(64,56,42,.3)}
+  .marker{position:absolute;width:1.4%;height:.85%;border-radius:45% 45% 40% 40%;will-change:transform;
+    box-shadow:0 1px 2px rgba(50,42,28,.3)}
+  .sheets3 .sh3{position:absolute;width:4.4%;height:5.6%;border-radius:1px;background:#FCF8EC;
+    box-shadow:0 2px 4px rgba(52,44,30,.2),inset 0 0 0 1px rgba(120,108,86,.25);will-change:transform}
+
+  /* ---- station 2: jira ---- */
+  .tcard{position:absolute;border-radius:2.5px;background:#FBF7EB;will-change:transform;
+    box-shadow:0 3px 7px rgba(52,44,30,.20),inset 0 0 0 1px rgba(120,108,88,.38)}
+  .tcard i{position:absolute;left:11%;right:11%;height:1.5px;border-radius:2px;background:rgba(70,62,48,.26)}
+  .tcard b{position:absolute;left:11%;width:16%;height:1.5px;border-radius:2px;background:rgba(140,59,46,.55)}
+  .tchip{position:absolute;will-change:transform;border-radius:999px;background:rgba(247,243,234,.96);
+    box-shadow:0 2px 5px rgba(52,44,30,.2),inset 0 0 0 1px rgba(120,108,88,.4);
+    font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:#8C3B2E;
+    display:grid;place-items:center;will-change:transform}
+
+  /* ---- station 3: shipped screen ---- */
+  .ui{position:absolute;left:37.3%;top:10.2%;width:41.6%;height:37.6%;overflow:hidden;will-change:opacity}
+  .ui .col{position:absolute;top:6%;bottom:6%;border-radius:2px;background:rgba(253,250,242,.95);
+    box-shadow:inset 0 0 0 1px rgba(96,86,70,.5)}
+  .ui .hd{position:absolute;top:2%;left:3%;right:3%;height:6%;border-radius:2px;background:rgba(140,59,46,.16)}
+  .ui .cd{position:absolute;border-radius:2px;background:#FCF9F0;
+    box-shadow:0 1px 2px rgba(52,44,30,.2),inset 0 0 0 1px rgba(96,86,70,.45);will-change:transform}
+  .ui .cd i{position:absolute;left:12%;right:12%;height:1.2px;background:rgba(70,62,48,.24)}
+  .ui .cur{position:absolute;width:1.4%;height:3.4%;background:rgba(40,36,30,.75);will-change:transform}
+
+  /* ---- station 4: metrics ---- */
+  .chart{position:absolute;left:31.6%;top:8.3%;width:26.3%;height:31.1%}
+  .chart svg{display:block;width:100%;height:100%;overflow:visible}
+  .chart .ln{fill:none;stroke:#41628F;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .chart .dot{fill:#4E6E9C}
+  .cnum{position:absolute;left:31.8%;top:4.2%;font-family:var(--serif);font-weight:600;
+    font-size:clamp(15px,1.5vw,21px);color:#2B2B31;letter-spacing:-.01em;will-change:opacity}
+  .drip{position:absolute;width:.34%;height:.55%;border-radius:50%;background:#6B5A3E;will-change:transform,opacity}
+
+  /* ---- station 5: the fix ---- */
+  .patch{position:absolute;will-change:transform,opacity;border-radius:46% 54% 50% 50%/54% 46% 54% 46%;
+    background:linear-gradient(150deg,#B9BCC0,#8E9398);box-shadow:inset 0 0 0 1px rgba(70,74,80,.5),0 1px 3px rgba(30,32,36,.3)}
+  .patch::after{content:"";position:absolute;inset:16%;border-radius:50%;background:rgba(255,255,255,.18)}
+  .stream{position:absolute;will-change:transform,opacity}
+
+  /* ---- verdict slip: a card pulled out of the scene ---- */
+  .sheet{position:fixed;left:50%;top:50%;z-index:70;width:min(780px,88vw);max-height:80vh;overflow-y:auto;
+    background:var(--paper);border-radius:3px;
+    box-shadow:0 40px 80px -34px rgba(36,28,18,.6),0 1px 0 rgba(255,255,255,.7) inset;
+    opacity:0;visibility:hidden;transform:translate(-50%,-46%) rotate(-.5deg) scale(.97);
+    transition:opacity .28s ease,transform .34s cubic-bezier(.22,.7,.24,1),visibility .34s}
+  .sheet.on{opacity:1;visibility:visible;transform:translate(-50%,-50%) rotate(0) scale(1)}
+  .sheet::before{content:"";position:absolute;left:50%;top:-11px;width:120px;height:22px;transform:translateX(-50%) rotate(-1.2deg);
+    background:rgba(226,214,188,.85);box-shadow:0 1px 3px rgba(50,42,28,.18)}
+  .sheet-in{max-width:none;margin:0;padding:0 30px 34px}
+  .sheet-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;
+    gap:14px;padding:16px 0 12px;background:var(--paper);border-bottom:1px solid var(--line)}
+  .sheet-bar .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .prose{padding:22px 0 2px}
+  .prose p{font-size:16.5px;line-height:1.6;margin:0 0 15px;color:#26262B}
+  .prose p:last-child{margin-bottom:18px}
+  html.locked{overflow:hidden}
+
+  /* ---- the ending: the journey lands ---- */
+  .end{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:#20242F}
+  .end>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+  .end .veil2{position:absolute;inset:0;background:linear-gradient(to top,rgba(18,20,30,.86),rgba(24,26,38,.45) 55%,rgba(30,32,44,.6))}
+  .end .panel{position:relative;z-index:2;width:min(760px,88vw);padding:38px 40px 34px;background:rgba(247,243,234,.97);
+    border-radius:3px;box-shadow:0 40px 90px -30px rgba(0,0,0,.65);transform:rotate(-.35deg)}
+  .end h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,3.6vw,52px);line-height:1.02;
+    letter-spacing:-.02em;margin:0 0 12px;color:var(--ink)}
+  .end .k{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--rust);display:block;margin:0 0 14px}
+  .end p{font-size:16.5px;line-height:1.55;color:#2A2A30;margin:0 0 22px;max-width:52ch}
+  .end .links{display:flex;flex-wrap:wrap;gap:10px}
+  .end .links a{font-family:var(--sans);font-size:13.5px;font-weight:500;text-decoration:none;color:var(--ink);
+    border:1px solid rgba(21,21,26,.34);border-radius:999px;padding:9px 17px}
+  .end .links a.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .end .links a:hover{background:var(--ink);color:var(--paper)}
+
+  @media (max-width:820px){
+    :root{--track:900svh;--walker:22svh}
+    .card{width:min(420px,84vw);left:14px;right:14px;bottom:max(14px,5vh)}
+    .card q{font-size:clamp(15px,4.1vw,19px)}
+    .end .panel{padding:28px 24px}
   }
 /* beat */
   .beat{
@@ -388,108 +347,34 @@
 
 
 <main>
+
   <section class="sec" id="work">
     <div class="wrap">
-      <div class="sec-head"><span class="k">01 — 04</span></div>
+      <div class="sec-head"><span class="k">01 &mdash; 04</span></div>
       <h2>Every one of these started as somebody else's sentence.</h2>
       <p class="sub">Not a portfolio of things I felt like building. Four asks that landed on my desk, and what came out.</p>
     </div>
   </section>
 
-  <section class="scene" id="scene1">
-    <div class="stage">
-      <div class="world desk"><div class="layer l1"><img src="assets/bg1.webp" alt="A hand-drawn publisher's desk: a crooked stack of paper forms and envelopes, a rubber stamp and ink pad, a bound stack of certificates sealed with wax, a closed laptop and a wall clock, on cream paper." decoding="async" /></div>
-      <div class="layer l2" aria-hidden="true"><img src="assets/mid1.webp" alt="" decoding="async" /></div>
-      <div class="layer l3" aria-hidden="true"><img src="assets/fg1.webp" alt="" decoding="async" /></div></div>
-      <div class="world mob"><div class="layer l1"><img src="assets/mq1.webp" alt="" decoding="async" /></div><div class="layer l2" aria-hidden="true"><img src="assets/mmid1.webp" alt="" decoding="async" /></div><div class="layer l3" aria-hidden="true"><img src="assets/mfg1.webp" alt="" decoding="async" /></div></div>
-      <div class="light t1"></div>
-      <div class="shade"></div>
-      <div class="act a1"><span class="ring"></span><span class="wax"></span></div>
-      <canvas class="motes" aria-hidden="true"></canvas>
-      <div class="actor" aria-hidden="true" style="--grain:url(assets/w1.webp)"><img class="body" src="assets/w1.webp" alt="" /><img class="foot" src="assets/w1.webp" alt="" /></div>
-      <div class="copy">
-        <div class="meta"><span class="idx">01</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Lumber · BuilderFAX</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Publisher workbench</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>2026</span></div>
-        <div class="ask"><span class="who">The ask</span><q>Publishers still issue credentials on paper. Take the publisher side and make it software.</q></div>
-        <p class="stat-line"><span class="n">0 → 4</span><span class="l">paying B2B publishers</span></p>
-        <button class="more" type="button" data-sheet="sh1">What I did <span aria-hidden="true">&rarr;</span></button>
-      </div>
-    </div>
-  </section>
+<section class="journey" id="journey"><div class="stage"><div class="world"><div class="strip s-world"><img src="assets/strip-world.webp" alt="A hand-drawn walk through a studio: a whiteboard, a kanban board, a desk with a monitor, a wall of charts, and a funnel sheet at dusk." decoding="async" /></div><div class="strip s-ground"><img src="assets/strip-ground.webp" alt="" aria-hidden="true" decoding="async" /></div><div class="station st1" data-i="0"><div class="note" data-i="0" style="left:31%;top:14%;background:#F2E3A8"><i style="top:28%"></i><i style="top:46%"></i><i style="top:64%"></i></div><div class="note" data-i="1" style="left:38%;top:19%;background:#EFCFC2"><i style="top:28%"></i><i style="top:46%"></i><i style="top:64%"></i></div><div class="note" data-i="2" style="left:44%;top:13%;background:#CFDCE4"><i style="top:28%"></i><i style="top:46%"></i><i style="top:64%"></i></div><div class="note" data-i="3" style="left:33%;top:26%;background:#D9E0C4"><i style="top:28%"></i><i style="top:46%"></i><i style="top:64%"></i></div><div class="note" data-i="4" style="left:41%;top:31%;background:#F2E3A8"><i style="top:28%"></i><i style="top:46%"></i><i style="top:64%"></i></div><div class="note" data-i="5" style="left:47%;top:25%;background:#EFCFC2"><i style="top:28%"></i><i style="top:46%"></i><i style="top:64%"></i></div><div class="note" data-i="6" style="left:36%;top:38%;background:#CFDCE4"><i style="top:28%"></i><i style="top:46%"></i><i style="top:64%"></i></div><div class="marker" style="left:52%;top:57.4%;background:#8C3B2E"></div><div class="marker" style="left:56.5%;top:57.6%;background:#3E5C7A"></div><div class="sh3" style="left:64%;top:49%"></div><div class="sh3" style="left:65%;top:48%"></div><div class="sh3" style="left:66%;top:47%"></div><div class="sh3" style="left:67%;top:47%"></div></div><div class="station st2" data-i="1"><div class="tcard" data-k="long" style="left:19.5%;top:19%;width:14.5%;height:34%"><b style="top:9%"></b><i style="top:20%"></i><i style="top:28%"></i><i style="top:36%"></i><i style="top:44%"></i><i style="top:52%"></i><i style="top:60%"></i><i style="top:68%"></i><i style="top:76%"></i><i style="top:84%"></i></div><div class="tcard" data-k="half" style="left:19.5%;top:19%;width:14.5%;height:15%;opacity:0"><b style="top:16%"></b><i style="top:44%"></i><i style="top:64%"></i><i style="top:82%"></i></div><div class="tcard" data-k="moved" style="left:19.5%;top:19%;width:14.5%;height:15%;opacity:0"><b style="top:16%"></b><i style="top:44%"></i><i style="top:64%"></i><i style="top:82%"></i></div><div class="tchip" data-k="timer" style="left:0;top:0;width:7%;height:5%">5+</div></div><div class="station st3" data-i="2"><div class="ui" data-k="ui"><div class="col" style="left:2%;width:30%"></div><div class="col" style="left:35%;width:30%"></div><div class="col" style="left:68%;width:30%"></div><div class="hd"></div><div class="cd" style="left:4%;top:14%;width:24%;height:12%"><i style="top:32%"></i><i style="top:66%"></i></div><div class="cd" style="left:4%;top:32%;width:24%;height:12%"><i style="top:32%"></i><i style="top:66%"></i></div><div class="cd" style="left:4%;top:50%;width:24%;height:12%"><i style="top:32%"></i><i style="top:66%"></i></div><div class="cd" style="left:37%;top:14%;width:24%;height:12%"><i style="top:32%"></i><i style="top:66%"></i></div><div class="cd" style="left:37%;top:32%;width:24%;height:12%"><i style="top:32%"></i><i style="top:66%"></i></div><div class="cd" style="left:70%;top:14%;width:24%;height:12%"><i style="top:32%"></i><i style="top:66%"></i></div><div class="cd" style="left:70%;top:32%;width:24%;height:12%"><i style="top:32%"></i><i style="top:66%"></i></div><div class="cd" style="left:70%;top:50%;width:24%;height:12%"><i style="top:32%"></i><i style="top:66%"></i></div><div class="cur"></div></div><div class="sh3" style="left:3%;top:45%"></div><div class="sh3" style="left:4%;top:44%"></div><div class="sh3" style="left:5%;top:44%"></div><div class="sh3" style="left:7%;top:43%"></div><div class="sh3" style="left:8%;top:43%"></div></div><div class="station st4" data-i="3"><div class="chart"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="ln" d="M1 97 L26 92 C44 88 58 66 72 36 C82 16 92 8 99 4"/><circle class="dot" cx="99" cy="4" r="2.4"/></svg></div><div class="cnum" data-k="cnum">8,000</div><div class="drip" style="left:82%;top:34%"></div><div class="drip" style="left:83%;top:35%"></div><div class="drip" style="left:84%;top:37%"></div><div class="drip" style="left:82%;top:38%"></div><div class="drip" style="left:83%;top:40%"></div><div class="drip" style="left:84%;top:41%"></div><div class="drip" style="left:82%;top:43%"></div></div><div class="station st5" data-i="4"><div class="patch" data-k="patch" style="left:71.9%;top:23.5%;width:3.6%;height:5%"></div><div class="drip" data-k="s5" style="left:72%;top:28%"></div><div class="drip" data-k="s5" style="left:72%;top:29%"></div><div class="drip" data-k="s5" style="left:73%;top:30%"></div><div class="drip" data-k="s5" style="left:74%;top:32%"></div><div class="drip" data-k="s5" style="left:72%;top:33%"></div><div class="drip" data-k="s5" style="left:72%;top:35%"></div><div class="drip" data-k="s5" style="left:73%;top:36%"></div><div class="drip" data-k="s5" style="left:74%;top:37%"></div><div class="drip" data-k="s5" style="left:72%;top:39%"></div></div><div class="actor" aria-hidden="true"><span class="sh"></span><img class="body" src="assets/w1.webp" alt="" /><img class="foot" src="assets/w1.webp" alt="" /></div><div class="light"></div><div class="veil"></div><canvas class="motes" aria-hidden="true"></canvas><div class="grain"></div><div class="cards"><div class="card" data-i="0"><div class="field"></div><div class="meta"><span class="idx">01</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Lumber · BuilderFAX</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Publisher workbench</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>2026</span></div><div class="ask"><span class="who">The ask</span><q>Publishers still issue credentials on paper. Take the publisher side and make it software.</q></div><p class="stat-line"><span class="n">0 → 4</span><span class="l">paying B2B publishers</span></p><button class="more" type="button" data-sheet="sh1">What I did <span aria-hidden="true">&rarr;</span></button></div><div class="card" data-i="1"><div class="field"></div><div class="meta"><span class="idx">02</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Lumber · BuilderFAX</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Profile setup</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>2026</span></div><div class="ask"><span class="who">The ask</span><q>Getting a worker set up takes over five minutes of typing before the app does anything for them. Get that down.</q></div><p class="stat-line"><span class="n">5+ → &lt;2</span><span class="l">minutes to set up a worker profile</span></p><button class="more" type="button" data-sheet="sh2">What I did <span aria-hidden="true">&rarr;</span></button></div><div class="card" data-i="0"><div class="field"></div><div class="meta"><span class="idx">01</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Lumber · BuilderFAX</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Publisher workbench</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>2026</span></div><p class="stat-line"><span class="n">0 → 4</span><span class="l">paying B2B publishers</span></p><button class="more" type="button" data-sheet="sh1">What I did <span aria-hidden="true">&rarr;</span></button></div><div class="card" data-i="2"><div class="field"></div><div class="meta"><span class="idx">03</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Lumber · Consumer app</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Growth</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>2026</span></div><div class="ask"><span class="who">The ask</span><q>We are stuck at 8,000 users and growth is flat. What do we do?</q></div><p class="stat-line"><span class="n">8k → 24k</span><span class="l">users</span></p><button class="more" type="button" data-sheet="sh3">What I did <span aria-hidden="true">&rarr;</span></button></div><div class="card" data-i="3"><div class="field"></div><div class="meta"><span class="idx">04</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Emendo AI</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Acquisition and retention</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>2025</span></div><div class="ask"><span class="who">The ask</span><q>We pay too much for each user and lose too many of them. Find out where it goes wrong.</q></div><p class="stat-line"><span class="n">−70%</span><span class="l">cost of acquiring a customer</span></p><button class="more" type="button" data-sheet="sh4">What I did <span aria-hidden="true">&rarr;</span></button></div></div></div></div></section>
 
-  <section class="scene" id="scene2">
-    <div class="stage">
-      <div class="world desk"><div class="layer l1"><img src="assets/bg2.webp" alt="A hand-drawn worker's profile: a pinned sheet with ruled fields and a portrait box, a clipboard with a pencil on it, a stack of loose forms, a cup of tea, on cream paper." decoding="async" /></div>
-      <div class="layer l2" aria-hidden="true"><img src="assets/mid2.webp" alt="" decoding="async" /></div>
-      <div class="layer l3" aria-hidden="true"><img src="assets/fg2.webp" alt="" decoding="async" /></div></div>
-      <div class="world mob"><div class="layer l1"><img src="assets/mq2.webp" alt="" decoding="async" /></div><div class="layer l2" aria-hidden="true"><img src="assets/mmid2.webp" alt="" decoding="async" /></div><div class="layer l3" aria-hidden="true"><img src="assets/mfg2.webp" alt="" decoding="async" /></div></div>
-      <div class="light t2"></div>
-      <div class="shade"></div>
-      <div class="act a2"><div class="card">
-        <div class="face front"><i style="top:26%"></i><i style="top:40%"></i><i style="top:54%"></i><i style="top:68%"></i></div>
-        <div class="face back"><i style="top:26%"></i><i style="top:40%"></i><i style="top:54%"></i><i style="top:68%"></i>
-          <span class="tick" style="left:14%;top:24%"></span><span class="tick" style="left:14%;top:38%"></span>
-          <span class="tick" style="left:14%;top:52%"></span><span class="tick" style="left:14%;top:66%"></span></div>
-      </div></div>
-      <canvas class="motes" aria-hidden="true"></canvas>
-      <div class="actor" aria-hidden="true" style="--grain:url(assets/w2.webp)"><img class="body" src="assets/w2.webp" alt="" /><img class="foot" src="assets/w2.webp" alt="" /></div>
-      <div class="copy">
-        <div class="meta"><span class="idx">02</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Lumber · BuilderFAX</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Profile setup</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>2026</span></div>
-        <div class="ask"><span class="who">The ask</span><q>Getting a worker set up takes over five minutes of typing before the app does anything for them. Get that down.</q></div>
-        <p class="stat-line"><span class="n">5+ → &lt;2</span><span class="l">minutes to set up a worker profile</span></p>
-        <button class="more" type="button" data-sheet="sh2">What I did <span aria-hidden="true">&rarr;</span></button>
-      </div>
+<section class="end" id="end">
+  <img src="assets/strip-world.webp" alt="" aria-hidden="true" />
+  <div class="veil2"></div>
+  <div class="panel">
+    <span class="k">Kunal Vardani · product</span>
+    <h2>Four messy processes.<br />Four first versions shipped.</h2>
+    <p>A paper credential process, a five minute profile setup, a user base that had stopped growing, and a leaking paid funnel. If you have one of these on your desk, that is the conversation.</p>
+    <div class="links">
+      <a class="pri" href="https://cal.com/talk-with-kunal/15min">Book 15 minutes</a>
+      <a href="mailto:vardanikunal2004@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/kunalvardani">LinkedIn</a>
     </div>
-  </section>
-
-  <section class="scene" id="scene3">
-    <div class="stage">
-      <div class="world desk"><div class="layer l1"><img src="assets/bg3.webp" alt="A hand-drawn growth chart on a paper wall: an inked axis and a line that runs flat for a while and then climbs steeply, with a potted plant and a leaning ladder beside it." decoding="async" /></div>
-      <div class="layer l2" aria-hidden="true"><img src="assets/mid3.webp" alt="" decoding="async" /></div>
-      <div class="layer l3" aria-hidden="true"><img src="assets/fg3.webp" alt="" decoding="async" /></div></div>
-      <div class="world mob"><div class="layer l1"><img src="assets/mq3.webp" alt="" decoding="async" /></div><div class="layer l2" aria-hidden="true"><img src="assets/mmid3.webp" alt="" decoding="async" /></div><div class="layer l3" aria-hidden="true"><img src="assets/mfg3.webp" alt="" decoding="async" /></div></div>
-      <div class="light t3"></div>
-      <div class="shade"></div>
-      <div class="act a3"><div class="fill"></div></div>
-      <canvas class="motes" aria-hidden="true"></canvas>
-      <div class="actor" aria-hidden="true" style="--grain:url(assets/w3.webp)"><img class="body" src="assets/w3.webp" alt="" /><img class="foot" src="assets/w3.webp" alt="" /></div>
-      <div class="copy">
-        <div class="meta"><span class="idx">03</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Lumber · Consumer app</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Growth</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>2026</span></div>
-        <div class="ask"><span class="who">The ask</span><q>We are stuck at 8,000 users and growth is flat. What do we do?</q></div>
-        <p class="stat-line"><span class="n">8k → 24k</span><span class="l">users</span></p>
-        <button class="more" type="button" data-sheet="sh3">What I did <span aria-hidden="true">&rarr;</span></button>
-      </div>
-    </div>
-  </section>
-
-  <section class="scene" id="scene4">
-    <div class="stage">
-      <div class="world desk"><div class="layer l1"><img src="assets/bg4.webp" alt="A hand-drawn funnel on paper, cracked at one side, with drops and coins escaping into a bucket below and a magnifying glass lying beside it." decoding="async" /></div>
-      <div class="layer l2" aria-hidden="true"><img src="assets/mid4.webp" alt="" decoding="async" /></div>
-      <div class="layer l3" aria-hidden="true"><img src="assets/fg4.webp" alt="" decoding="async" /></div></div>
-      <div class="world mob"><div class="layer l1"><img src="assets/mq4.webp" alt="" decoding="async" /></div><div class="layer l2" aria-hidden="true"><img src="assets/mmid4.webp" alt="" decoding="async" /></div><div class="layer l3" aria-hidden="true"><img src="assets/mfg4.webp" alt="" decoding="async" /></div></div>
-      <div class="light t4"></div>
-      <div class="shade"></div>
-      <div class="act a4">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M50 8 L44 26 L52 33 L45 47 L54 55 L47 70"/>
-          <path d="M52 33 L64 40"/>
-          <path d="M45 47 L34 52"/>
-        </svg>
-        <span class="coin"></span><span class="coin"></span><span class="coin"></span><span class="coin"></span>
-      </div>
-      <canvas class="motes" aria-hidden="true"></canvas>
-      <div class="actor" aria-hidden="true" style="--grain:url(assets/w4.webp)"><img class="body" src="assets/w4.webp" alt="" /><img class="foot" src="assets/w4.webp" alt="" /></div>
-      <div class="copy">
-        <div class="meta"><span class="idx">04</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Emendo AI</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>Acquisition and retention</span><span class="dot">·</span><span>·</span><span class="dot">·</span><span>2025</span></div>
-        <div class="ask"><span class="who">The ask</span><q>We pay too much for each user and lose too many of them. Find out where it goes wrong.</q></div>
-        <p class="stat-line"><span class="n">−70%</span><span class="l">cost of acquiring a customer</span></p>
-        <button class="more" type="button" data-sheet="sh4">What I did <span aria-hidden="true">&rarr;</span></button>
-      </div>
-    </div>
-  </section>
+  </div>
+</section>
 
   <div class="wrap">
-    <div class="beat">
+<div class="beat">
         <p>Before the products: I got a fest running again after five years, and built an alumni directory with about seventy juniors.</p>
         <span>That is where I learned to ask people for things and then actually deliver them.</span>
       </div>
@@ -499,7 +384,6 @@
   
   </div>
 </main>
-
 <section class="sec" id="range">
     <div class="wrap">
       <div class="sec-head"><span class="k">Also</span></div>
@@ -536,8 +420,14 @@
     </div>
   </section>
 
+<footer>
+  <div class="wrap">
+    <span>Kunal Vardani · Jaipur, India</span>
+    <span>Built by me, December 2026. No logos, customer names or customer data appear on this page.</span>
+  </div>
+</footer>
 
-<div class="sheet" id="sh1" role="dialog" aria-modal="true" aria-label="Scene 1: what I did">
+<div class="sheet" id="sh1" role="dialog" aria-modal="true" aria-label="Station 1: the detail">
   <div class="sheet-in">
     <div class="sheet-bar"><span class="k">01 · · · Lumber · BuilderFAX · · · Publisher workbench · · · 2026</span><button class="x" type="button" data-close>Close</button></div>
     <div class="prose"><p>I sat with the paper path first: a form, a signature, a certificate made as a PDF, an email to the worker, and a re-send when someone lost it. Five handoffs for one credential.</p><p>Then I built the publisher side of the workbench from zero, so a publisher issues a credential in one flow instead of four tools.</p><p>I kept my scope to the publisher side. The rest of the product was other people’s work, and I do not claim it.</p></div>
@@ -545,8 +435,7 @@
     <dl class="slip"><div class="row"><dt>The call</dt><dd>Scope myself to the publisher side, where the credential actually gets created, rather than adding features to the side that already worked.</dd></div><div class="row"><dt>My part</dt><dd>The publisher side, from zero to shipped. Not the whole product, and not the worker side.</dd></div><div class="row"><dt>Where it breaks</dt><dd>It is a B2B workflow tool, so there is no habit loop to show. And these numbers are as of my last day there.</dd></div></dl>
   </div>
 </div>
-
-<div class="sheet" id="sh2" role="dialog" aria-modal="true" aria-label="Scene 2: what I did">
+<div class="sheet" id="sh2" role="dialog" aria-modal="true" aria-label="Station 2: the detail">
   <div class="sheet-in">
     <div class="sheet-bar"><span class="k">02 · · · Lumber · BuilderFAX · · · Profile setup · · · 2026</span><button class="x" type="button" data-close>Close</button></div>
     <div class="prose"><p>A worker profile has six things to fill: credentials, work experience, education, skills, an about section, and the basic details. Done by hand, that is a typing job before the worker has seen anything useful.</p><p>So the setup path starts with an import. The worker hands over a resume, the profile fills itself, and they are in.</p><p>Setup went from over five minutes to under two.</p></div>
@@ -554,8 +443,7 @@
     <dl class="slip"><div class="row"><dt>The call</dt><dd>Put the import at the front of setup, so the profile fills itself before the worker types anything.</dd></div><div class="row"><dt>My part</dt><dd>The import flow and the setup path it lands in. The model behind it is not mine to explain.</dd></div><div class="row"><dt>Where it breaks</dt><dd>The number measures time, not accuracy. A fast import that fills the wrong field is not a win.</dd></div></dl>
   </div>
 </div>
-
-<div class="sheet" id="sh3" role="dialog" aria-modal="true" aria-label="Scene 3: what I did">
+<div class="sheet" id="sh3" role="dialog" aria-modal="true" aria-label="Station 3: the detail">
   <div class="sheet-in">
     <div class="sheet-bar"><span class="k">03 · · · Lumber · Consumer app · · · Growth · · · 2026</span><button class="x" type="button" data-close>Close</button></div>
     <div class="prose"><p>The lever we picked was a referral programme. Simple enough that a user could explain it to one friend without being taught.</p><p>I ran it from launch and watched the first month closely. 900 users came in through it.</p><p>The base went from 8,000 to 24,000 over that period.</p></div>
@@ -563,8 +451,7 @@
     <dl class="slip"><div class="row"><dt>The call</dt><dd>Put the growth bet on a referral programme, and keep it simple enough for one user to explain to one friend.</dd></div><div class="row"><dt>My part</dt><dd>The referral programme, from launch.</dd></div><div class="row"><dt>Where it breaks</dt><dd>The base grew for more than one reason. I can claim the referral piece and the 900, not the whole curve.</dd></div></dl>
   </div>
 </div>
-
-<div class="sheet" id="sh4" role="dialog" aria-modal="true" aria-label="Scene 4: what I did">
+<div class="sheet" id="sh4" role="dialog" aria-modal="true" aria-label="Station 4: the detail">
   <div class="sheet-in">
     <div class="sheet-bar"><span class="k">04 · · · Emendo AI · · · Acquisition and retention · · · 2025</span><button class="x" type="button" data-close>Close</button></div>
     <div class="prose"><p>I started with the customers, not the dashboard. Fifteen-plus interviews, because a chart can tell you what is happening and not why.</p><p>Then I worked the two ends those interviews pointed at: what we paid to bring someone in, and what happened to them in their first stretch on the product.</p><p>Acquisition cost came down 70%. Paying users went up 25%. Churn came down 20%.</p></div>
@@ -573,182 +460,228 @@
   </div>
 </div>
 
-<footer>
-  <div class="wrap">
-    <span>Kunal Vardani · Jaipur, India</span>
-    <span>Built by me, December 2026. No logos, customer names or customer data appear on this page.</span>
-  </div>
-</footer>
-
 <script>
 (function(){
-  var root=document.documentElement;
-  root.classList.remove('nojs');root.classList.add('js');
+  var root=document.documentElement; root.classList.remove('nojs'); root.classList.add('js');
+  var J=document.getElementById('journey'); if(!J) return;
+  var stage=J.querySelector('.stage'), world=J.querySelector('.s-world'), ground=J.querySelector('.s-ground');
+  var stations=[].slice.call(J.querySelectorAll('.station'));
+  var cards=[].slice.call(J.querySelectorAll('.card'));
+  var actor=J.querySelector('.actor'), light=J.querySelector('.light'), veil=J.querySelector('.veil');
+  var canvas=J.querySelector('.motes'), ctx=canvas.getContext('2d');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var scenes=[].slice.call(document.querySelectorAll('.scene'));
-  var stages=scenes.map(function(s){return s.querySelector('.stage');});
-  var actors=scenes.map(function(s){return s.querySelector('.actor');});
-  var N=scenes.length, tops=[], tracks=[], i;
-
-  /* spring: stiffness 220, damping 40, mass 0.6 (overdamped, no snap, same feel both ways) */
-  var K=220, C=40, M=0.6;
-  var pos=[], vel=[], tgt=[], shown=[];
-  for(i=0;i<N;i++){pos.push(0);vel.push(0);tgt.push(0);shown.push(0);}
+  var cur=0, last=0, phase=0, m={top:0,h:1,vw:0,vh:0,sc:1,segW:0,segH:0,band:0};
 
   function clamp(v,a,b){return v<a?a:(v>b?b:v);}
   function lerp(a,b,t){return a+(b-a)*t;}
-  function hex(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
-  var SKY=['#F8F4EB','#F5F2EA','#EFE6D8','#E4E1DC'].map(hex);
+  function sm(t){return t*t*(3-2*t);}
+  function sg(p,a,b){var t=(p-a)/(b-a);return t<0?0:(t>1?1:t);}
+  function mix(a,b,t){return [lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)];}
+  function rgb(c){return 'rgb('+Math.round(c[0])+','+Math.round(c[1])+','+Math.round(c[2])+')';}
 
   function measure(){
-    var vh=window.innerHeight;
-    for(var k=0;k<N;k++){
-      var r=scenes[k].getBoundingClientRect();
-      tops[k]=r.top+window.pageYOffset;
-      tracks[k]=Math.max(1,scenes[k].offsetHeight-vh);
+    var r=J.getBoundingClientRect();
+    m.top=r.top+window.pageYOffset; m.h=J.offsetHeight;
+    m.vw=window.innerWidth; m.vh=window.innerHeight;
+    m.sc=Math.max(m.vw/1672, m.vh/941);
+    m.segW=1672*m.sc; m.segH=941*m.sc; m.band=230*m.sc;
+    var sw=7560*m.sc;
+    world.style.width=sw+'px'; world.style.height=m.segH+'px';
+    ground.style.width=sw+'px'; ground.style.height=m.band+'px';
+    for(var i=0;i<stations.length;i++){ stations[i].style.width=m.segW+'px'; stations[i].style.height=m.segH+'px'; }
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    canvas.width=Math.round(m.vw*dpr); canvas.height=Math.round(m.vh*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    makeMotes();
+  }
+
+  var motes=[];
+  function makeMotes(){
+    motes=[]; var n=Math.round(m.vw/26)||60;
+    for(var i=0;i<n;i++) motes.push({x:Math.random()*m.vw,y:Math.random()*m.vh,
+      r:.6+Math.random()*1.7,vx:(Math.random()-.5)*.16,vy:-(.04+Math.random()*.16),
+      a:.10+Math.random()*.26,ph:Math.random()*6.28});
+  }
+  function drawMotes(dt,tint){
+    ctx.clearRect(0,0,m.vw,m.vh);
+    for(var i=0;i<motes.length;i++){
+      var p=motes[i]; p.x+=p.vx*dt*60; p.y+=p.vy*dt*60;
+      if(p.y<-6){p.y=m.vh+6;p.x=Math.random()*m.vw;}
+      if(p.x<-6)p.x=m.vw+6; if(p.x>m.vw+6)p.x=-6;
+      var tw=.6+.4*Math.sin(phase*.9+p.ph);
+      ctx.beginPath(); ctx.fillStyle='rgba('+tint[0]+','+tint[1]+','+tint[2]+','+(p.a*tw).toFixed(3)+')';
+      ctx.arc(p.x,p.y,p.r,0,6.2832); ctx.fill();
     }
   }
 
-  /* ---- ambient motes, one canvas per scene ---- */
-  var canvases=scenes.map(function(s){return s.querySelector('.motes');});
-  var motes=canvases.map(function(c,k){
-    var ctx=c.getContext('2d'), list=[], w=0, h=0, dpr=Math.min(2,window.devicePixelRatio||1);
-    function size(){
-      var r=c.getBoundingClientRect();
-      w=r.width;h=r.height;
-      c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
-      ctx.setTransform(dpr,0,0,dpr,0,0);
-    }
-    size();
-    var n=Math.round(w/34)||40;
-    for(var j=0;j<n;j++){
-      list.push({x:Math.random()*w,y:Math.random()*h,r:.6+Math.random()*1.7,
-        vx:(Math.random()-.5)*.16,vy:-(.04+Math.random()*.14),
-        a:.12+Math.random()*.3,ph:Math.random()*6.28});
-    }
-    return {c:c,ctx:ctx,list:list,size:size,get w(){return w;},get h(){return h;}};
-  });
-  var MOTE_TINT=[[120,96,60],[116,94,58],[110,84,64],[92,96,120]];
+  var STOPS=[
+    {p:0.00, sky:[247,242,230], warm:[255,206,148], wo:0.55, vc:[120,90,60], vo:0.05, tint:[120,96,60]},
+    {p:0.25, sky:[251,247,238], warm:[255,236,196], wo:0.42, vc:[120,90,60], vo:0.02, tint:[118,98,64]},
+    {p:0.50, sky:[247,243,232], warm:[255,222,172], wo:0.40, vc:[110,86,66], vo:0.04, tint:[116,96,66]},
+    {p:0.75, sky:[238,226,210], warm:[255,172,116], wo:0.52, vc:[92,74,96],  vo:0.14, tint:[106,88,78]},
+    {p:1.00, sky:[46,52,70],    warm:[96,116,168], wo:0.46, vc:[26,32,54],  vo:0.46, tint:[128,132,160]}
+  ];
+  function lightAt(p){
+    var i=0; while(i<STOPS.length-2 && p>STOPS[i+1].p) i++;
+    var a=STOPS[i], b=STOPS[i+1], t=clamp((p-a.p)/(b.p-a.p),0,1);
+    return {sky:mix(a.sky,b.sky,t), warm:mix(a.warm,b.warm,t), wo:lerp(a.wo,b.wo,t),
+            vc:mix(a.vc,b.vc,t), vo:lerp(a.vo,b.vo,t), tint:mix(a.tint,b.tint,t)};
+  }
 
-  function drawMotes(k,t){
-    var m=motes[k]; if(!m.w) return;
-    var ctx=m.ctx, list=m.list, w=m.w, h=m.h, tint=MOTE_TINT[k];
-    ctx.clearRect(0,0,w,h);
-    for(var j=0;j<list.length;j++){
-      var p=list[j];
-      p.x+=p.vx; p.y+=p.vy;
-      if(p.y<-6){p.y=h+6;p.x=Math.random()*w;}
-      if(p.x<-6)p.x=w+6; if(p.x>w+6)p.x=-6;
-      var tw=.55+.45*Math.sin(t*.0009+p.ph);
-      ctx.beginPath();
-      ctx.fillStyle='rgba('+tint[0]+','+tint[1]+','+tint[2]+','+(p.a*tw).toFixed(3)+')';
-      ctx.arc(p.x,p.y,p.r,0,6.2832);
-      ctx.fill();
+  var notes=[].slice.call(J.querySelectorAll('.note'));
+  var NOTES_T=[[60,12],[72,12],[84,12],[60,26],[72,26],[84,26],[60,40]];
+  var markers=[].slice.call(J.querySelectorAll('.marker'));
+  var sh3=[].slice.call(J.querySelectorAll('.sh3'));
+  var longC=J.querySelector('[data-k=long]'), halfC=J.querySelector('[data-k=half]'), movedC=J.querySelector('[data-k=moved]'), timer=J.querySelector('[data-k=timer]');
+  var ui=J.querySelector('[data-k=ui]'), uicards=[].slice.call(J.querySelectorAll('.ui .cd')), uicur=J.querySelector('.ui .cur');
+  var ln=J.querySelector('.chart .ln'), cnum=J.querySelector('[data-k=cnum]');
+  var patch=J.querySelector('[data-k=patch]');
+  var dr4=[].slice.call(J.querySelectorAll('.st4 .drip'));
+  var dr5=[].slice.call(J.querySelectorAll('.st5 .drip'));
+  var LEN=ln?ln.getTotalLength():1;
+  if(ln){ln.style.strokeDasharray=LEN;ln.style.strokeDashoffset=LEN;}
+  function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+
+  function beat1(q){
+    for(var i=0;i<notes.length;i++){
+      var el=notes[i], tgt=NOTES_T[i%NOTES_T.length];
+      var x0=parseFloat(el.style.left), y0=parseFloat(el.style.top);
+      var t=sm(sg(q,0.05+i*0.055,0.55+i*0.055));
+      var dx=(tgt[0]-x0)/100*m.segW, dy=(tgt[1]-y0)/100*m.segH;
+      var flut=Math.sin(phase*1.6+i)*1.6;
+      el.style.transform='translate3d('+(dx*t).toFixed(2)+'px,'+(dy*t+flut).toFixed(2)+'px,0) rotate('+((-4+i*1.6)+t*(-2)+flut*0.6).toFixed(2)+'deg)';
+    }
+    for(var k=0;k<markers.length;k++){
+      markers[k].style.transform='translate3d('+(Math.sin(phase*.7+k*2)*3.2).toFixed(2)+'px,0,0) rotate('+(Math.sin(phase*.5+k)*2).toFixed(2)+'deg)';
+    }
+    for(var s=0;s<sh3.length;s++){
+      sh3[s].style.transform='translate3d('+(Math.sin(phase*.5+s*1.7)*2).toFixed(2)+'px,'+(-2*sm(sg(q,0.1+s*0.05,0.6))).toFixed(2)+'px,0)';
     }
   }
 
-  var last=0, acc=0, onScreen=[];
-  function physics(h){
-    for(var k=0;k<N;k++){
-      var a=(K*(tgt[k]-pos[k])-C*vel[k])/M;
-      vel[k]+=a*h; pos[k]+=vel[k]*h;
-      if(Math.abs(tgt[k]-pos[k])<0.0003&&Math.abs(vel[k])<0.0003){pos[k]=tgt[k];vel[k]=0;}
+  function beat2(q){
+    var split=sm(sg(q,0.30,0.62));
+    longC.style.opacity=(1-sm(sg(q,0.30,0.46))).toFixed(3);
+    halfC.style.opacity=split.toFixed(3);
+    movedC.style.opacity=split.toFixed(3);
+    var mv=sm(sg(q,0.42,0.86));
+    halfC.style.transform='translate3d(0,0,0) scaleY('+(0.42+0.58*split).toFixed(3)+')';
+    movedC.style.transform='translate3d('+(0.18*m.segW*mv).toFixed(2)+'px,'+(0.20*m.segH*mv).toFixed(2)+'px,0)';
+    var tx=0.195*m.segW+0.022*m.segW, ty=0.19*m.segH+0.34*m.segH*(1-split)+0.015*m.segH;
+    timer.style.transform='translate3d('+(tx+0.18*m.segW*mv).toFixed(2)+'px,'+ty.toFixed(2)+'px,0)';
+    var t=clamp(q,0,1);
+    timer.textContent = t<0.34 ? '5+' : (t>0.88 ? '<2' : Math.max(2,Math.round(lerp(5,2,(t-0.34)/0.54)))+'m');
+  }
+
+  function beat3(q){
+    ui.style.opacity=sm(sg(q,0.10,0.42)).toFixed(3);
+    for(var i=0;i<uicards.length;i++){
+      var t=sm(sg(q,0.22+i*0.035,0.46+i*0.035));
+      uicards[i].style.transform='translate3d(0,'+((1-t)*10).toFixed(2)+'px,0) scale('+(0.6+0.4*t).toFixed(3)+')';
+      uicards[i].style.opacity=t.toFixed(3);
+    }
+    var cy=6+18*((Math.sin(phase*0.55)*0.5+0.5));
+    var blink=(Math.sin(phase*3.1)>-0.2)?1:0;
+    uicur.style.transform='translate3d('+(34+40*(0.5+0.5*Math.sin(phase*0.42))).toFixed(2)+'%,'+(cy*1.6).toFixed(2)+'%,0)';
+    uicur.style.opacity=blink;
+    for(var s=0;s<sh3.length;s++){
+      var tt=sm(sg(q,0.06+s*0.06,0.44+s*0.06));
+      var x0=3+s*1.4, y0=45-s*0.4;
+      var dx=(34-x0)/100*m.segW, dy=(10+(s%3)*8-y0)/100*m.segH;
+      sh3[s].style.transform='translate3d('+(dx*tt).toFixed(2)+'px,'+(dy*tt).toFixed(2)+'px,0) rotate('+(tt*12).toFixed(2)+'deg)';
+      sh3[s].style.opacity=(1-sm(sg(q,0.50+s*0.05,0.66))).toFixed(3);
     }
   }
+
+  function beat4(q){
+    var t=sm(sg(q,0.10,0.86));
+    if(ln) ln.style.strokeDashoffset=(LEN*(1-t)).toFixed(2);
+    if(cnum) cnum.textContent=fmt(lerp(8000,24000,t));
+    for(var i=0;i<dr4.length;i++){
+      var a=0.06+i*0.055, b=a+0.30;
+      var u=clamp((q-a)/(b-a),0,1), fall=u*u;
+      dr4[i].style.transform='translate3d(0,'+(fall*11).toFixed(2)+'%,0)';
+      dr4[i].style.opacity=(u<=0?0:(u>=1?0:Math.min(1,u*6)*(1-Math.max(0,(u-0.8)/0.2)))).toFixed(3);
+    }
+  }
+
+  function beat5(q){
+    var pt=sm(sg(q,0.30,0.62));
+    patch.style.transform='translate3d(0,0,0) scale('+(0.4+0.6*pt).toFixed(3)+')';
+    patch.style.opacity=pt.toFixed(3);
+    var narrow=sm(sg(q,0.42,0.88));
+    for(var i=0;i<dr5.length;i++){
+      var a=0.05+i*0.045, b=a+0.34;
+      var u=clamp((q-a)/(b-a),0,1), fall=u*u;
+      var spread=(i%4-1.5);
+      var x=spread*(1-narrow)*3.4;
+      dr5[i].style.transform='translate3d('+x.toFixed(2)+'%,'+(fall*13).toFixed(2)+'%,0)';
+      var keep=(i===4)?1:(1-narrow*0.92);
+      dr5[i].style.opacity=(u<=0||u>=1?0:Math.min(1,u*6)*keep).toFixed(3);
+    }
+  }
+
+  var BEATS=[beat1,beat2,beat3,beat4,beat5];
+  var WIN=[[0.00,0.13],[0.14,0.28],[0.38,0.54],[0.62,0.78],[0.86,1.00]];
+  var CARDS=WIN;
+
   function frame(now){
-    var elapsed=last?Math.min(.1,(now-last)/1000):.016; last=now;
-    var vh=window.innerHeight, y=window.pageYOffset;
-    var active=-1, best=0;
-    for(var k=0;k<N;k++){ tgt[k]=clamp((y-tops[k])/tracks[k],0,1); }
-    if(reduce){ for(var kr=0;kr<N;kr++){pos[kr]=tgt[kr];vel[kr]=0;} }
-    else { acc+=elapsed; var hh=1/120, guard=0; while(acc>=hh&&guard<30){physics(hh);acc-=hh;guard++;} if(guard>=30)acc=0; }
-    for(var k=0;k<N;k++){
-      var p=pos[k];
-      stages[k].style.setProperty('--p',p.toFixed(4));
-      /* copy: visible on arrival, gone while the scene plays, back at the end */
-      var co = p<=0.055 ? 1-clamp(p/0.055,0,1) : (p<0.90 ? 0 : clamp((p-0.90)/0.09,0,1));
-      stages[k].style.setProperty('--co',co.toFixed(3));
-
-      /* the walker: stepped frames, foot planted while the body bobs, tied to progress */
-      var walk=clamp(p,0,1);
-      var W=innerWidth;
-      actors[k].style.setProperty('--wx',lerp(0.17*W,1.02*W,walk).toFixed(1));
-      var STEPS=26;
-      var ph=Math.floor(walk*STEPS), alt=ph%2;
-      actors[k].style.setProperty('--bob',(alt?-1.3:1.3).toFixed(2));
-      var foot=actors[k].querySelector('.foot');
-      foot.style.setProperty('--fr',(alt?3.6:-3.6).toFixed(2));
-      foot.style.setProperty('--fy',(alt?-1.6:1.6).toFixed(2));
-
-      /* one action per scene, on his arrival, reversible on rewind */
-      if(p>0.52) scenes[k].classList.add('on');
-      else if(p<0.40) scenes[k].classList.remove('on');
-
-      /* which scene owns the viewport, for the sky */
-      var vis=clamp(1-Math.abs((y+vh*0.5)-(tops[k]+scenes[k].offsetHeight*0.5))/(scenes[k].offsetHeight*0.6),0,1);
-      if(vis>best){best=vis;active=k;}
+    var dt=last?Math.min(0.1,(now-last)/1000):0.016; last=now;
+    var y=window.pageYOffset;
+    var target=clamp((y-m.top)/Math.max(1,m.h-m.vh),0,1);
+    var k=reduce?1:(1-Math.pow(1-0.11,dt*60));
+    cur+=(target-cur)*k;
+    if(Math.abs(target-cur)<0.00002) cur=target;
+    phase+=dt*3.1;
+    var p=cur;
+    var stripLeft=m.vw/2-(836+5888*p)*m.sc;
+    world.style.transform='translate3d('+stripLeft.toFixed(2)+'px,0,0)';
+    ground.style.transform='translate3d('+(stripLeft*1.06).toFixed(2)+'px,0,0)';
+    for(var i=0;i<stations.length;i++){
+      stations[i].style.transform='translate3d('+(stripLeft+i*1472*m.sc).toFixed(2)+'px,0,0)';
+      var q=clamp((p-WIN[i][0])/(WIN[i][1]-WIN[i][0]),0,1);
+      BEATS[i](q);
     }
-    if(active>=0){
-      var a2=SKY[active], prev=SKY[Math.max(0,active-1)];
-      var tt=clamp((y-tops[active])/Math.max(1,tracks[active]),0,1);
-      var mix=tt<0.12?lerp(0,1,tt/0.12):1;
-      var col='rgb('+Math.round(lerp(prev[0],a2[0],mix))+','+Math.round(lerp(prev[1],a2[1],mix))+','+Math.round(lerp(prev[2],a2[2],mix))+')';
-      document.body.style.backgroundColor=col;
+    var wx=lerp(0.44,0.64,p)*m.vw;
+    var bob=Math.sin(phase*2.0)*1.7, sw=Math.sin(phase*2.0)*4.2;
+    actor.style.transform='translate3d('+wx.toFixed(2)+'px,'+(-m.band*0.30+bob).toFixed(2)+'px,0)';
+    var foot=actor.querySelector('.foot'), body=actor.querySelector('.body');
+    if(foot) foot.style.transform='rotate('+sw.toFixed(2)+'deg)';
+    if(body) body.style.transform='translate3d(0,'+(bob*0.35).toFixed(2)+'px,0)';
+    for(var c=0;c<cards.length;c++){
+      var w0=CARDS[c][0], w1=CARDS[c][1];
+      var o=Math.min(sm(sg(p,w0-0.02,w0+0.012)), 1-sm(sg(p,w1-0.012,w1+0.02)));
+      cards[c].style.opacity=o.toFixed(3);
+      cards[c].style.transform='translate3d(0,'+((1-o)*8).toFixed(2)+'px,0)';
+      cards[c].style.pointerEvents=o>0.5?'auto':'none';
+      cards[c].style.visibility=o>0.02?'visible':'hidden';
     }
-    for(var k2=0;k2<N;k2++){
-      if(onScreen[k2]!==false) drawMotes(k2,now);
-    }
+    var L=lightAt(p);
+    stage.style.backgroundColor=rgb(L.sky);
+    light.style.background='linear-gradient(104deg,'+rgb(L.warm)+' 0%,rgba(255,246,232,0) 58%,rgba(120,140,180,.55) 100%)';
+    light.style.opacity=L.wo.toFixed(3);
+    veil.style.backgroundColor=rgb(L.vc);
+    veil.style.opacity=L.vo.toFixed(3);
+    drawMotes(dt,L.tint);
     requestAnimationFrame(frame);
   }
 
-  /* only animate motes for scenes near the viewport */
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        var k=scenes.indexOf(e.target);
-        if(k>=0) onScreen[k]=e.isIntersecting;
-      });
-    },{rootMargin:'40% 0px'});
-    scenes.forEach(function(s){io.observe(s);});
-  }
-
-  var lockY=0;
-  function openSheet(id){
-    var sh=document.getElementById(id); if(!sh) return;
-    lockY=window.pageYOffset;
-    root.classList.add('locked');
-    document.body.style.top=(-lockY)+'px';
-    document.body.style.position='fixed';
-    document.body.style.width='100%';
-    sh.classList.add('on');
-    sh.scrollTop=0;
-    var btn=sh.querySelector('button.x'); if(btn) btn.focus({preventScroll:true});
-  }
-  function closeSheet(sh){
-    sh.classList.remove('on');
-    root.classList.remove('locked');
-    document.body.style.position='';
-    document.body.style.top='';
-    document.body.style.width='';
-    window.scrollTo(0,lockY);
-  }
+  var open=null;
+  function closeSheet(){ if(!open) return; open.classList.remove('on'); root.classList.remove('locked'); open=null; }
   document.addEventListener('click',function(e){
-    var b=e.target.closest?e.target.closest('button.more'):null;
-    if(b){openSheet(b.getAttribute('data-sheet'));return;}
-    var c=e.target.closest?e.target.closest('[data-close]'):null;
-    if(c){var s=c.closest('.sheet');if(s)closeSheet(s);}
+    var b=e.target.closest?e.target.closest('[data-sheet]'):null;
+    if(b){ var el=document.getElementById(b.getAttribute('data-sheet'));
+      if(el){ if(open) open.classList.remove('on'); open=el; el.classList.add('on'); root.classList.add('locked'); }
+      return; }
+    if(e.target.closest&&e.target.closest('[data-close]')) return closeSheet();
+    if(open && e.target===open) closeSheet();
   });
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'){var s=document.querySelector('.sheet.on');if(s)closeSheet(s);}
-  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeSheet(); });
 
-  function remeasure(){measure();motes.forEach(function(m){m.size();});}
-  measure();
-  addEventListener('resize',remeasure,{passive:true});
-  addEventListener('orientationchange',function(){setTimeout(remeasure,200);},{passive:true});
-  addEventListener('load',remeasure);
-  requestAnimationFrame(frame);
+  var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(measure,120);});
+  measure(); requestAnimationFrame(frame);
 })();
 </script>
+
 </body>
 </html>
