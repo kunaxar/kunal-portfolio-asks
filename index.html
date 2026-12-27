@@ -313,7 +313,7 @@
           <q>Publishers still issue credentials on paper. Take the publisher side and make it software.</q>
         </div>
 
-        <figure class="art"><svg viewBox="0 0 760 400" role="img" aria-label="Before and after, drawn by hand"><rect width="760" height="400" fill="#F7F1E3"/><g filter="url(#inkWash)">
+        <figure class="art"><svg viewBox="0 0 760 450" role="img" aria-label="Before and after, drawn by hand"><rect width="760" height="450" fill="#F7F1E3"/><g filter="url(#inkWash)">
       <path d="M34,230 C40,140 128,96 206,118 C284,140 312,216 294,286 C276,356 168,386 92,358 C42,340 28,294 34,230 Z" fill="#C6D6C1" opacity=".72"/>
       <path d="M470,240 C466,152 560,100 638,120 C716,140 742,222 724,292 C706,364 602,388 528,362 C478,346 472,300 470,240 Z" fill="#EBCBA4" opacity=".68"/>
     </g><g filter="url(#inkWobble)" fill="none" stroke="#221E1A" strokeLinecap="round" strokeLinejoin="round" stroke-width="3.4">
@@ -348,8 +348,8 @@
       <path d="M670,296 C673,303 681,306 687,298" stroke-width="2.6"/>
       <path d="M512,348 L604,344 L608,380 L516,384 Z" fill="#E9DCC0"/>
     </g>
-    <g font-family="Georgia,serif" font-style="italic" fill="#8B8272" font-size="17"><text x="36" y="92">before</text><text x="482" y="84">after</text></g>
-    <g font-family="Georgia,serif" font-style="italic" fill="#6C6455" font-size="15"><text x="528" y="370">paid</text></g><rect width="760" height="400" filter="url(#inkGrain)" opacity=".4" style="mix-blend-mode:multiply"/></svg></figure>
+    <g font-family="Georgia,serif" font-style="italic" fill="#5E5749" font-size="22"><text x="36" y="92">before</text><text x="482" y="84">after</text></g>
+    <g font-family="Georgia,serif" font-style="italic" fill="#4A4438" font-size="20"><text x="528" y="370">paid</text></g><rect width="760" height="450" filter="url(#inkGrain)" opacity=".4" style="mix-blend-mode:multiply"/></svg></figure>
 
         <button class="toggle" type="button" aria-expanded="false" aria-controls="p01">
           <span>What I did</span>
@@ -429,8 +429,8 @@
       <circle cx="726" cy="352" r="22" stroke-width="3"/>
       <path d="M726,338 L726,354 L738,360" stroke-width="2.8"/>
     </g>
-    <g font-family="Georgia,serif" font-style="italic" fill="#8B8272" font-size="17"><text x="42" y="42">before</text><text x="622" y="72">after</text></g>
-    <g font-family="Georgia,serif" font-style="italic" fill="#6C6455" font-size="15"><text x="238" y="136">5 min +</text><text x="694" y="392">under 2 min</text></g><rect width="760" height="400" filter="url(#inkGrain)" opacity=".4" style="mix-blend-mode:multiply"/></svg></figure>
+    <g font-family="Georgia,serif" font-style="italic" fill="#5E5749" font-size="22"><text x="42" y="42">before</text><text x="622" y="72">after</text></g>
+    <g font-family="Georgia,serif" font-style="italic" fill="#4A4438" font-size="20"><text x="126" y="66">5 min +</text><text x="694" y="372" text-anchor="end">under 2 min</text></g><rect width="760" height="400" filter="url(#inkGrain)" opacity=".4" style="mix-blend-mode:multiply"/></svg></figure>
 
         <button class="toggle" type="button" aria-expanded="false" aria-controls="p02">
           <span>What I did</span>
@@ -489,7 +489,7 @@
       <path d="M690,96 L700,88" stroke-width="3"/>
       <circle cx="690" cy="96" r="7" fill="#221E1A" stroke="none"/>
     </g>
-    <g font-family="Georgia,serif" font-style="italic" fill="#6C6455" font-size="16">
+    <g font-family="Georgia,serif" font-style="italic" fill="#4A4438" font-size="21">
       <text x="88" y="330">8,000</text><text x="642" y="76">24,000</text><text x="360" y="320">900 from referrals</text>
     </g>
     <g font-family="Georgia,serif" font-style="italic" fill="#8B8272" font-size="15"><text x="70" y="40">flat, then not flat</text></g><rect width="760" height="400" filter="url(#inkGrain)" opacity=".4" style="mix-blend-mode:multiply"/></svg></figure>
@@ -559,8 +559,8 @@
       <circle cx="700" cy="120" r="20" stroke-width="2.8"/>
       <path d="M690,120 C694,128 704,130 710,120" stroke-width="2.6"/>
     </g>
-    <g font-family="Georgia,serif" font-style="italic" fill="#8B8272" font-size="17"><text x="44" y="46">before</text><text x="596" y="60">after</text></g>
-    <g font-family="Georgia,serif" font-style="italic" fill="#6C6455" font-size="15"><text x="286" y="316">the leak</text></g><rect width="760" height="400" filter="url(#inkGrain)" opacity=".4" style="mix-blend-mode:multiply"/></svg></figure>
+    <g font-family="Georgia,serif" font-style="italic" fill="#5E5749" font-size="22"><text x="44" y="46">before</text><text x="596" y="60">after</text></g>
+    <g font-family="Georgia,serif" font-style="italic" fill="#4A4438" font-size="20"><text x="286" y="316">the leak</text></g><rect width="760" height="400" filter="url(#inkGrain)" opacity=".4" style="mix-blend-mode:multiply"/></svg></figure>
 
         <button class="toggle" type="button" aria-expanded="false" aria-controls="p04">
           <span>What I did</span>
@@ -665,6 +665,20 @@
         }
       });
     });
+
+    // ink lines stay visible at phone width
+    var artSvgs = document.querySelectorAll('.art svg');
+    function inkWeight() {
+      var f = window.innerWidth < 560 ? 1.3 : 1;
+      artSvgs.forEach(function (s) {
+        s.querySelectorAll('[stroke-width]').forEach(function (el) {
+          if (!el.dataset.w0) el.dataset.w0 = el.getAttribute('stroke-width');
+          el.setAttribute('stroke-width', (parseFloat(el.dataset.w0) * f).toFixed(2));
+        });
+      });
+    }
+    inkWeight();
+    window.addEventListener('resize', inkWeight);
 
     // nothing counts, nothing loads twice, no tracking
   })();
