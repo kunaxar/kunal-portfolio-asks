@@ -747,8 +747,10 @@
     function walk(vh) {
       if (!walker) return;
       var W = window.innerWidth, narrow = W < 720;
-      var xMin = narrow ? W * 0.18 : W * 0.12;
-      var xMax = narrow ? W * 0.93 : W * 0.90;
+      var band = (progScenes[0].querySelector('.art') || progScenes[0]).getBoundingClientRect();
+      var xMin = band.left + band.width * 0.10;
+      var xMax = band.left + band.width * 0.88;
+      var xEdge = Math.min(W - 12, band.right + 10);
 
       // scene anchors: floor line and centre of each scene, in viewport coordinates
       var f = [], c = [];
@@ -771,8 +773,9 @@
       var x, y;
       if (pv <= 0) { x = xMin; y = f[0]; }
       else if (pv >= 1) { x = xMax; y = f[n - 1]; }
+      else if (lt >= 0.62 && xEdge < xMax) { x = xEdge; y = f[i] + ((lt - 0.62) / 0.38) * (f[i + 1] - f[i]); }
       else if (lt < 0.62) { x = xMin + (lt / 0.62) * (xMax - xMin); y = f[i]; }
-      else { x = xMax; y = f[i] + ((lt - 0.62) / 0.38) * (f[i + 1] - f[i]); }
+      else { x = Math.max(xEdge, xMax); y = f[i] + ((lt - 0.62) / 0.38) * (f[i + 1] - f[i]); }
 
       var aw = (progScenes[0].querySelector('.art') || progScenes[0]).getBoundingClientRect().width || 824;
       var sc = Math.max(0.44, Math.min(1, (aw / 824) * 0.95));
