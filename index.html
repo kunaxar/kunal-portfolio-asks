@@ -136,6 +136,7 @@
   .scene{position:relative;height:var(--track)}
   .stage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;background:var(--paper)}
 
+  .world.mob{display:none}
   .world{position:absolute;inset:0;
     }
   .layer{position:absolute;inset:0;pointer-events:none;will-change:transform}
@@ -283,18 +284,21 @@
     background-size:260px 260px}
 
   @media (max-width:720px){
-    :root{--track:460svh;--walker:15vh;--floor:4.5vh}
-    .l1,.l2,.l3{scale:1.04}
+    :root{--track:460svh;--walker:15vh;--floor:8.5vh}
+    .world.desk{display:none}
+    .world.mob{display:block}
+    .l1,.l2,.l3{scale:1.02}
+    .mob .layer img{object-position:center top}
     .layer{inset:0}
     .copy{bottom:calc(var(--walker) + 3vh);left:18px;right:18px;max-width:none}
-    .copy::before{inset:-9vh -8vw -5vh -9vw;filter:blur(44px)}
-    .scene .meta{font-size:10.5px;gap:0 6px}
+    .copy::before{inset:-5vh -7vw -5vh -8vw;background:rgba(245,242,234,.975);filter:blur(28px)}
+    .scene .meta{font-size:8.6px;gap:0 5px;letter-spacing:.09em;max-width:none}
     .scene .meta .dot{display:none}
     .ask q{font-size:clamp(19px,5.6vw,26px)}
-    .a1{left:40%;top:44%;width:34vw;height:34vw}
-    .a2{left:52%;top:34%;width:46vw;height:22vh}
-    .a3{left:34%;top:28%;width:62%;height:34%}
-    .a4{left:38%;top:16%;width:44vw;height:22vh}
+    .a1{left:44%;top:24%;width:8vw;height:8vw}
+    .a2{left:50%;top:31%;width:50vw;height:24vh}
+    .a3{left:38%;top:21%;width:58%;height:32%}
+    .a4{left:53%;top:23%;width:38vw;height:26vh}
   }
 /* beat */
   .beat{
@@ -394,9 +398,10 @@
 
   <section class="scene" id="scene1">
     <div class="stage">
-      <div class="world"><div class="layer l1"><img src="assets/bg1.webp" alt="A hand-drawn publisher's desk: a crooked stack of paper forms and envelopes, a rubber stamp and ink pad, a bound stack of certificates sealed with wax, a closed laptop and a wall clock, on cream paper." decoding="async" /></div>
+      <div class="world desk"><div class="layer l1"><img src="assets/bg1.webp" alt="A hand-drawn publisher's desk: a crooked stack of paper forms and envelopes, a rubber stamp and ink pad, a bound stack of certificates sealed with wax, a closed laptop and a wall clock, on cream paper." decoding="async" /></div>
       <div class="layer l2" aria-hidden="true"><img src="assets/mid1.webp" alt="" decoding="async" /></div>
       <div class="layer l3" aria-hidden="true"><img src="assets/fg1.webp" alt="" decoding="async" /></div></div>
+      <div class="world mob"><div class="layer l1"><img src="assets/mq1.webp" alt="" decoding="async" /></div><div class="layer l2" aria-hidden="true"><img src="assets/mmid1.webp" alt="" decoding="async" /></div><div class="layer l3" aria-hidden="true"><img src="assets/mfg1.webp" alt="" decoding="async" /></div></div>
       <div class="light t1"></div>
       <div class="shade"></div>
       <div class="act a1"><span class="ring"></span><span class="wax"></span></div>
@@ -413,9 +418,10 @@
 
   <section class="scene" id="scene2">
     <div class="stage">
-      <div class="world"><div class="layer l1"><img src="assets/bg2.webp" alt="A hand-drawn worker's profile: a pinned sheet with ruled fields and a portrait box, a clipboard with a pencil on it, a stack of loose forms, a cup of tea, on cream paper." decoding="async" /></div>
+      <div class="world desk"><div class="layer l1"><img src="assets/bg2.webp" alt="A hand-drawn worker's profile: a pinned sheet with ruled fields and a portrait box, a clipboard with a pencil on it, a stack of loose forms, a cup of tea, on cream paper." decoding="async" /></div>
       <div class="layer l2" aria-hidden="true"><img src="assets/mid2.webp" alt="" decoding="async" /></div>
       <div class="layer l3" aria-hidden="true"><img src="assets/fg2.webp" alt="" decoding="async" /></div></div>
+      <div class="world mob"><div class="layer l1"><img src="assets/mq2.webp" alt="" decoding="async" /></div><div class="layer l2" aria-hidden="true"><img src="assets/mmid2.webp" alt="" decoding="async" /></div><div class="layer l3" aria-hidden="true"><img src="assets/mfg2.webp" alt="" decoding="async" /></div></div>
       <div class="light t2"></div>
       <div class="shade"></div>
       <div class="act a2"><div class="card">
@@ -437,9 +443,10 @@
 
   <section class="scene" id="scene3">
     <div class="stage">
-      <div class="world"><div class="layer l1"><img src="assets/bg3.webp" alt="A hand-drawn growth chart on a paper wall: an inked axis and a line that runs flat for a while and then climbs steeply, with a potted plant and a leaning ladder beside it." decoding="async" /></div>
+      <div class="world desk"><div class="layer l1"><img src="assets/bg3.webp" alt="A hand-drawn growth chart on a paper wall: an inked axis and a line that runs flat for a while and then climbs steeply, with a potted plant and a leaning ladder beside it." decoding="async" /></div>
       <div class="layer l2" aria-hidden="true"><img src="assets/mid3.webp" alt="" decoding="async" /></div>
       <div class="layer l3" aria-hidden="true"><img src="assets/fg3.webp" alt="" decoding="async" /></div></div>
+      <div class="world mob"><div class="layer l1"><img src="assets/mq3.webp" alt="" decoding="async" /></div><div class="layer l2" aria-hidden="true"><img src="assets/mmid3.webp" alt="" decoding="async" /></div><div class="layer l3" aria-hidden="true"><img src="assets/mfg3.webp" alt="" decoding="async" /></div></div>
       <div class="light t3"></div>
       <div class="shade"></div>
       <div class="act a3"><div class="fill"></div></div>
@@ -456,9 +463,10 @@
 
   <section class="scene" id="scene4">
     <div class="stage">
-      <div class="world"><div class="layer l1"><img src="assets/bg4.webp" alt="A hand-drawn funnel on paper, cracked at one side, with drops and coins escaping into a bucket below and a magnifying glass lying beside it." decoding="async" /></div>
+      <div class="world desk"><div class="layer l1"><img src="assets/bg4.webp" alt="A hand-drawn funnel on paper, cracked at one side, with drops and coins escaping into a bucket below and a magnifying glass lying beside it." decoding="async" /></div>
       <div class="layer l2" aria-hidden="true"><img src="assets/mid4.webp" alt="" decoding="async" /></div>
       <div class="layer l3" aria-hidden="true"><img src="assets/fg4.webp" alt="" decoding="async" /></div></div>
+      <div class="world mob"><div class="layer l1"><img src="assets/mq4.webp" alt="" decoding="async" /></div><div class="layer l2" aria-hidden="true"><img src="assets/mmid4.webp" alt="" decoding="async" /></div><div class="layer l3" aria-hidden="true"><img src="assets/mfg4.webp" alt="" decoding="async" /></div></div>
       <div class="light t4"></div>
       <div class="shade"></div>
       <div class="act a4">
